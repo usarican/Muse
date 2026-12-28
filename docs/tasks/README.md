@@ -8,7 +8,7 @@ Goal: two working days. Day 1 ends with frozen contracts, day 2 builds both UIs 
 | [T1](T1-first-commit.md) | First commit | – | me | ✅ |
 | [T2](T2-macos-xcode.md) | macOS 26.6 and Xcode 27 | – | me | ⏸ |
 | [T3](T3-project-docs.md) | Docs, specs, ADRs, agents, hooks | T1 | agent | ✅ |
-| [T4](T4-modules-koin.md) | Modules, version catalog, Koin | T3 | agent | ⬜ |
+| [T4](T4-modules-koin.md) | Modules, version catalog, Koin. Merged; emulator and Xcode checks open | T3 | agent | 🔵 |
 | [T5](T5-lint-ci.md) | detekt, ktlint, first CI job | T4 | me, by hand | ⬜ |
 | **Building blocks** | | | | |
 | [T6](T6-core-network.md) | `core:network` | T4 | agent | ⬜ |

@@ -8,9 +8,11 @@ Read: `architecture.md`, `libraries.md`
 - Remove the template's greeting code and example tests.
 
 Done when:
-- [ ] `./gradlew :androidApp:assembleDebug testAndroidHostTest` passes
+- [x] `./gradlew :androidApp:assembleDebug testAndroidHostTest` passes
 - [ ] The app starts on the emulator and shows an empty screen
-- [ ] No module depends on something the table does not allow
-- [ ] The Gradle and KSP points in `libraries.md` are settled
+- [x] No module depends on something the table does not allow
+- [x] The Gradle and KSP points in `libraries.md` are settled
 
-Note: the iOS targets need a Mac to compile. If this is done elsewhere, say so in the PR.
+Merged on 28 Dec 2026 with these checks still open. T4 becomes ✅ when they and the emulator box above are done:
+- [ ] The iOS app builds in Xcode, starts, and shows an empty screen (`iOSApp.swift` starts Koin)
+- [ ] `./gradlew :sharedLogic:iosSimulatorArm64Test` passes on a Mac

@@ -1,6 +1,7 @@
 rootProject.name = "Muse"
 
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google {
             mavenContent {
@@ -28,5 +29,10 @@ dependencyResolutionManagement {
 }
 
 include(":androidApp")
+include(":core:ai")
+include(":core:data")
+include(":core:database")
+include(":core:domain")
+include(":core:network")
+include(":presentation")
 include(":sharedLogic")
-include(":sharedUI")

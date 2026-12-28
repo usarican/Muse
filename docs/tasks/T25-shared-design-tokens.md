@@ -9,7 +9,7 @@ One source for every token, turned into Kotlin and Swift by a build step, so T9 
 - A Gradle task in `build-logic`, `generateDesignTokens`, writes `MuseTokens.kt` for `androidApp` and `MuseTokens.swift` for `iosApp`. Plain constants only: colours as ARGB with light and dark, sizes as numbers. Building `MuseTheme` from them stays in T9 and T10.
 - The generated files are committed, so Xcode builds without running Gradle. `checkDesignTokens` fails when they are out of date, and the CI job from T5 runs it.
 - `tokens.md` is generated from the same file.
-- The tokens do not go through the `SharedLogic` framework: `theme-code.md` keeps colours out of shared KMP code, and rule 6 lets only the `@Observable` wrappers import the framework.
+- The tokens do not go through the `SharedLogic` framework: `theme-code.md` keeps colours out of shared KMP code, and rule 6 does not let theme code import the framework.
 
 Done when:
 - [ ] Changing one value in the JSON and running the task changes the Kotlin file, the Swift file and `tokens.md`, and nothing else
