@@ -8,7 +8,7 @@ This file holds only what applies to every task. Details are in `docs/`: open th
 
 | When you | Read |
 | --- | --- |
-| pick up a task | `docs/tasks/README.md`, then its wave file |
+| pick up a task | `docs/tasks/README.md`, then its file, `docs/tasks/T<n>-….md` |
 | add or move a module, or touch a ViewModel | `docs/architecture.md` |
 | add or upgrade a dependency | `docs/libraries.md` |
 | touch network, cache, paging or errors | `docs/data.md` |

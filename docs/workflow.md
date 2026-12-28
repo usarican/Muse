@@ -14,7 +14,7 @@ Agents write most of the code. I decide, write or approve the specs, and check t
 ## In parallel
 
 - One agent per task, each in its own git worktree: `git worktree add ../muse-t6 -b t6-network`.
-- Only tasks in the same wave with no dependency between them.
+- Only tasks with no dependency between them: see the graph in [tasks/README.md](tasks/README.md).
 - `settings.gradle.kts`, `libs.versions.toml` and `docs/tasks/` are touched by everyone. Keep those edits small and rebase often.
 - After T13 the contracts in `presentation` are frozen. Changing one is its own PR.
 
