@@ -23,6 +23,7 @@ sealed interface FavoritesEffect { ShowUndo(title); NavigateToDiscover; Navigate
 - **Proposed:** removing one offers Undo.
 - Empty: "Start your own gallery", with a button to Discover.
 - Sort defaults to Recent and is remembered.
+- **Proposed:** Recent is last saved first. Artist is A to Z by the name as the museum writes it, so "Vincent van Gogh" is under V. Date is the year of the work, oldest first. Works without an artist or a year come last.
 
 ## Accepted when
 

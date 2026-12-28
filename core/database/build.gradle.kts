@@ -5,6 +5,10 @@ plugins {
 }
 
 kotlin {
+    compilerOptions {
+        // Room's database constructor is an expect object, which Kotlin still calls beta.
+        freeCompilerArgs.add("-Xexpect-actual-classes")
+    }
     sourceSets {
         commonMain.dependencies {
             implementation(project(":core:domain"))
@@ -24,6 +28,14 @@ dependencies {
     add("kspAndroid", libs.androidx.room.compiler)
     add("kspIosArm64", libs.androidx.room.compiler)
     add("kspIosSimulatorArm64", libs.androidx.room.compiler)
+}
+
+// Host tests run on a computer, but the Android artifact only has SQLite for Android devices.
+configurations.named("androidHostTestRuntimeClasspath") {
+    resolutionStrategy.dependencySubstitution {
+        substitute(module("androidx.sqlite:sqlite-bundled"))
+            .using(module(libs.androidx.sqlite.bundledJvm.get().toString()))
+    }
 }
 
 room3 {

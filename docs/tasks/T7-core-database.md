@@ -6,5 +6,9 @@ Read: `data.md`
 - Schema export is on and committed.
 
 Done when:
-- [ ] A Room build with KSP and Kotlin 2.5.0 passes (check this first)
-- [ ] In-memory tests cover order, transaction, favorite sort orders, and cache cleanup that keeps favorites
+- [x] A Room build with KSP and Kotlin 2.5.0 passes (check this first)
+- [x] In-memory tests cover order, transaction, favorite sort orders, and cache cleanup that keeps favorites
+
+Not checked, because no device or Mac was available:
+- [ ] The database opens on an Android device and on iOS. Nothing in the app uses it before T12
+- [ ] The tests pass on iOS: `./gradlew :core:database:iosSimulatorArm64Test`

@@ -46,6 +46,10 @@ Versions live in `gradle/libs.versions.toml`. This table says what we chose and 
 - **KSP 2.3.16 works with Kotlin 2.5.0.** A throwaway Room 3 database with a `Flow` and a `PagingSource` query compiled for Android, `iosArm64` and `iosSimulatorArm64`, and wrote its schema. `room3-paging` needs `@DaoReturnTypeConverters(PagingSourceDaoReturnTypeConverter::class)` on the DAO.
 - **minSdk is 26**, for the ML Kit Prompt API.
 
+## Settled in T7
+
+- **Room in host tests.** They run on a computer, so `core:database` swaps `sqlite-bundled` for `sqlite-bundled-jvm` there. Its `androidHostTest` also has its own `android.database.SQLException`, because the one in the test `android.jar` loses the message that Room's `@Upsert` reads. A module that opens Room in its own host tests, such as `core:data` in T12, needs both.
+
 ## Adding one
 
 1. Is it really needed? Coroutines and the standard library come first.
