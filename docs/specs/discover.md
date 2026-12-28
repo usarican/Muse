@@ -1,0 +1,42 @@
+# Discover
+
+Browse the collection: today's pick on top, an endless grid below.
+
+Screens: `design/screens/{ios,android}/discover*.webp`, `error-no-connection`, `error-refresh`, `error-next-page`
+
+## Contract
+
+```kotlin
+val artworks: Flow<PagingData<ArtworkUi>>
+
+data class DiscoverState(
+    val todaysPick: ArtworkUi?,
+    val content: Content,            // Loading, Ready, Error(UiText)
+    val banner: Banner?,             // Offline, RefreshFailed(savedAgo)
+    val isRefreshing: Boolean,
+)
+sealed interface DiscoverIntent { Refresh; Retry; OpenArtwork(id); OpenGuide(id) }
+sealed interface DiscoverEffect { NavigateToDetail(id, openGuide) }
+```
+
+## Behavior
+
+- **Proposed:** works come from `/artworks/search`, filtered to public domain works with an image. The plain listing cannot filter and is sorted by last update.
+- **Proposed:** today's pick is chosen once per local day from the first page and saved, so it stays the same all day, also offline.
+- The Guide button on today's pick is hidden when the Guide is `Unsupported`.
+- **Proposed:** the filter button in the header is left out of the first version. The design does not say what it opens.
+- Footer states and paging rules: [data.md](../data.md).
+
+## Accepted when
+
+- [ ] First launch online shows a skeleton, then content.
+- [ ] First launch offline shows the full-screen error, and Try again works once the network is back.
+- [ ] A later launch offline shows saved works at once, with the offline banner.
+- [ ] A failed refresh keeps the works and says how old they are.
+- [ ] A failed next page shows Retry in the footer and keeps the scroll position.
+- [ ] The next page starts loading 6 items before the end.
+- [ ] Coming back from Detail returns to the same position.
+
+## Tests
+
+ViewModel: loading, ready, error without cache, banner with cache, today's pick stable within a day and different after midnight. UI: each state above.
