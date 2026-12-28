@@ -26,4 +26,4 @@ If all five work, use Swift export. If not, use SKIE 0.10.17. If only step 4 fai
 To be written.
 
 ## Consequences
-Only the wrappers touch Kotlin, so changing our mind later costs the wrapper files, not the screens.
+Only the wrappers, `iOSApp.swift` and the Swift `ArtGuide` touch Kotlin, so changing our mind later costs those files, not the screens.

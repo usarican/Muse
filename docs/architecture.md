@@ -53,7 +53,7 @@ sealed interface DetailEffect { /* one-off: Share, … */ }
 
 - One `@Observable` wrapper per ViewModel. It reads state with `for await`, sends intents, cancels its task and clears the ViewModel in `deinit`.
 - Swift cannot call reified generics, so ViewModels come from `ViewModelProvider`, not from `get<T>()`.
-- `initKoin()` runs once at launch and receives the Swift `ArtGuide`.
+- `initKoin()` runs once at launch, in the `init()` of `iOSApp.swift`. T19 makes it receive the Swift `ArtGuide`.
 - How Kotlin reaches Swift is decided by the T11 spike: [ADR 0003](adr/0003-swift-interop.md).
 
 ## Navigation

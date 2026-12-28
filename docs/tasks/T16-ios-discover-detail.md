@@ -1,5 +1,5 @@
 # T16 · iOS Discover and Detail ⏸
-Also sets up `TabView`, the wrappers and `initKoin()`, so it merges before T17.
+Also sets up `TabView` and the wrappers, so it merges before T17.
 
 Read: the specs for these screens, `design/README.md` and the matching screens in `design/screens/`.
 
