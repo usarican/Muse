@@ -1,44 +1,35 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 
 plugins {
-    alias(libs.plugins.kotlinMultiplatform)
-    alias(libs.plugins.androidMultiplatformLibrary)
+    id("muse.kmp.library")
 }
 
 kotlin {
-    listOf(
-        iosArm64(),
-        iosSimulatorArm64()
-    ).forEach { iosTarget ->
-        iosTarget.binaries.framework {
+    targets.withType<KotlinNativeTarget>().configureEach {
+        binaries.framework {
             baseName = "SharedLogic"
             isStatic = true
-        }
-    }
-    android {
-        namespace = "com.ibrahimutkusarican.muse.sharedLogic"
-        compileSdk {
-            version = release(libs.versions.android.compileSdk.get().toInt()) {
-                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
-            }
-        }
-        minSdk = libs.versions.android.minSdk.get().toInt()
-        compilerOptions {
-            jvmTarget = JvmTarget.JVM_11
-        }
-        androidResources {
-            enable = true
-        }
-        withHostTest {
-            isIncludeAndroidResources = true
+            // The modules whose types Swift uses. The rest stays out of the framework's API.
+            export(dependencies.project(":core:ai"))
+            export(dependencies.project(":core:domain"))
+            export(dependencies.project(":presentation"))
         }
     }
     sourceSets {
         commonMain.dependencies {
-            // put your Multiplatform dependencies here
+            // Exported to Swift, so they have to be api.
+            api(project(":core:ai"))
+            api(project(":core:domain"))
+            api(project(":presentation"))
+            // implementation: androidApp must not see these.
+            implementation(project(":core:data"))
+            implementation(project(":core:database"))
+            implementation(project(":core:network"))
+            // api: sharedModules() returns Koin modules.
+            api(libs.koin.core)
         }
-        commonTest.dependencies {
-            implementation(libs.kotlin.test)
+        getByName("androidHostTest").dependencies {
+            implementation(libs.koin.test)
         }
     }
 }

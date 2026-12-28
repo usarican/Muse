@@ -4,7 +4,7 @@ Shared: domain, data, AI rules and ViewModels. Native: everything the user sees.
 
 ## Modules
 
-The template created `androidApp`, `sharedLogic`, `sharedUI` and `iosApp`. T4 turns that into:
+T4 turned the template into these modules. Gradle paths match the names: `core:domain` is `:core:domain`.
 
 | Module | Holds | May depend on |
 | --- | --- | --- |
@@ -19,7 +19,10 @@ The template created `androidApp`, `sharedLogic`, `sharedUI` and `iosApp`. T4 tu
 | `iosApp` | SwiftUI, `@Observable` wrappers, Foundation Models `ArtGuide` | the `SharedLogic` framework |
 
 - **`sharedLogic` stays.** Xcode already imports `SharedLogic`, so keeping it as the umbrella means no Xcode project change.
-- **`sharedUI` goes.** It is the Compose Multiplatform module. `androidApp` moves to Jetpack Compose.
+- **`sharedUI` is gone.** It was the Compose Multiplatform module. `androidApp` uses Jetpack Compose.
+- **Build setup is in `build-logic`.** Shared modules apply `muse.kmp.library`, the app applies `muse.android.application`. A module's own build file lists only its dependencies.
+- **`sharedLogic` hides what the apps must not use.** `core:ai`, `core:domain` and `presentation` are `api` and exported to Swift. `core:data`, `core:database` and `core:network` are `implementation`, so importing them in `androidApp` does not compile.
+- **Each module has one Koin module**, such as `networkModule`. `core:domain` has none, because it may not depend on Koin.
 - **`paging-common` in the domain is the one exception to "plain Kotlin".** A repository has to return `Flow<PagingData<Artwork>>`, and hiding that type would mean rebuilding it.
 
 ## A screen, end to end

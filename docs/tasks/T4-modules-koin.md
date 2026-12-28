@@ -8,9 +8,9 @@ Read: `architecture.md`, `libraries.md`
 - Remove the template's greeting code and example tests.
 
 Done when:
-- [ ] `./gradlew :androidApp:assembleDebug testAndroidHostTest` passes
+- [x] `./gradlew :androidApp:assembleDebug testAndroidHostTest` passes
 - [ ] The app starts on the emulator and shows an empty screen
-- [ ] No module depends on something the table does not allow
-- [ ] The Gradle and KSP points in `libraries.md` are settled
+- [x] No module depends on something the table does not allow
+- [x] The Gradle and KSP points in `libraries.md` are settled
 
 Note: the iOS targets need a Mac to compile. If this is done elsewhere, say so in the PR.
