@@ -53,7 +53,7 @@ Rules:
 3. In SwiftUI each item's `.onAppear` calls `onItemVisible(index)`. That must read `presenter[index]`, which triggers loading. `peek()` does not.
 4. `LoadState.Error` carries a `Throwable`, so the mediator wraps `DataError` in `DataErrorException` and `toFooter()` unwraps it.
 5. `RemoteMediator.initialize()` refreshes only when the data is past its cache age.
-6. The end is reached at `totalPages` **or** at the API's 10,000-record limit, whichever comes first.
+6. The end is reached at `totalPages` **or** at the API's 1,000-record search limit, whichever comes first.
 
 Fallback: if the iOS bridge does not work in the T11 spike, paging becomes a small state machine in the shared ViewModel. `Footer` and the screens stay the same.
 
@@ -76,6 +76,8 @@ sealed interface DataError {
 
 `core:network` maps Ktor exceptions, `core:database` maps SQLite ones. `presentation` maps `DataError` to `UiText`. `CancellationException` is always rethrown.
 
+Every connection problem that is not a timeout is `NoInternet`, also when the museum's server cannot be reached. An answer that is not JSON, such as a Wi-Fi login page, is `Serialization`.
+
 | Situation | What the user sees |
 | --- | --- |
 | No saved data, load fails | Full-screen error with Try again |
@@ -86,7 +88,7 @@ sealed interface DataError {
 
 ## Required tests
 
-- Mediator returns `endOfPaginationReached` on the last page and at the 10,000 limit (`MockEngine` + in-memory Room).
+- Mediator returns `endOfPaginationReached` on the last page and at the 1,000 limit (`MockEngine` + in-memory Room).
 - `toFooter()` produces all five states.
 - No network with saved data gives `Offline`.
 - `PagedArtworks` asks for page 2 when the last item becomes visible.
