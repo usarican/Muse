@@ -26,7 +26,7 @@ sealed interface SearchAction {
 ## Behavior
 
 - Smart search runs on submit, not while typing. Keyword search is debounced by 300 ms.
-- **Proposed:** the values of the remaining chips are joined and sent as `q`. Color as a real API filter comes later, once T6 has confirmed the `color` field.
+- **Proposed:** the values of the remaining chips are joined into one search. A work must contain all the words: see [api.md](../api.md). Color as a real API filter comes later; the `color` field exists, in HSL.
 - Removing a chip searches again. Removing the last one goes back to the start.
 - `interpret()` returns null or AI is not available: search by keywords, no chips, no amber.
 - No results: name the narrowest chip and offer to remove it, or to search by keywords.

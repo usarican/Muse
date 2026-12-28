@@ -79,7 +79,6 @@ class ArtworkApiTest {
 
         assertEquals("/api/v1/artworks/search", request.url.encodedPath)
         val parameters = request.url.parameters
-        assertEquals("cats & dogs", parameters["q"])
         assertEquals("3", parameters["page"])
         assertEquals("20", parameters["limit"])
         assertEquals("true", parameters["query[bool][must][0][term][is_public_domain]"])
@@ -87,9 +86,23 @@ class ArtworkApiTest {
     }
 
     @Test
-    fun `search without words sends no q`() = runTest {
-        assertFalse("q" in requestOf { it.search(null, page = 1, limit = 20) }.url.parameters)
-        assertFalse("q" in requestOf { it.search(" ", page = 1, limit = 20) }.url.parameters)
+    fun `search asks for works with all the words and the best matches first`() = runTest {
+        val parameters = requestOf { it.search("cats & dogs", page = 1, limit = 20) }.url.parameters
+
+        assertEquals("cats & dogs", parameters["q"])
+        assertEquals("cats & dogs", parameters["query[bool][must][2][simple_query_string][query]"])
+        assertEquals("and", parameters["query[bool][must][2][simple_query_string][default_operator]"])
+        assertEquals("NONE", parameters["query[bool][must][2][simple_query_string][flags]"])
+    }
+
+    @Test
+    fun `search without words only filters`() = runTest {
+        for (query in listOf(null, "", " ")) {
+            val parameters = requestOf { it.search(query, page = 1, limit = 20) }.url.parameters
+
+            assertFalse("q" in parameters)
+            assertFalse(parameters.names().any { "simple_query_string" in it })
+        }
     }
 
     @Test

@@ -12,8 +12,10 @@ interface ArtworkApi {
     suspend fun artworks(page: Int, limit: Int): DomainResult<ArtworkPageDto, DataError.Remote>
 
     /**
-     * Public domain works that have an image. [query] puts the best matches first; without it, the best-known works
-     * come first. The museum refuses anything past the first 1,000 results, whatever `totalPages` says.
+     * Public domain works that have an image. With a [query], only works that contain all of its words, best matches
+     * first. Without one, the best-known works come first.
+     *
+     * The museum refuses anything past the first 1,000 results, whatever `totalPages` says.
      */
     suspend fun search(query: String?, page: Int, limit: Int): DomainResult<ArtworkPageDto, DataError.Remote>
 

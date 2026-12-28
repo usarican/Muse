@@ -14,14 +14,26 @@ Base URL: `https://api.artic.edu/api/v1`
 
 Errors come as `{"status", "error", "detail"}` with the same HTTP status: 404 for an unknown id, 403 for a `limit` over 100 or a search page past the limit below.
 
-Search filter for public domain works with an image, which matched 59,293 works together with "water lilies":
+### Search
+
+Public domain works with an image, 59,293 of them:
 
 ```
 query[bool][must][0][term][is_public_domain]=true
 query[bool][must][1][exists][field]=image_id
 ```
 
-- **`q` ranks, it hardly filters.** "water lilies" puts the water lilies first, and tens of thousands of other works after them.
+With words, these are added. "water lilies" then finds 16 works:
+
+```
+q=water lilies
+query[bool][must][2][simple_query_string][query]=water lilies
+query[bool][must][2][simple_query_string][default_operator]=and
+query[bool][must][2][simple_query_string][flags]=NONE
+```
+
+- **`q` ranks, it does not filter.** Alone it returns every work, even for a word that does not exist, so "No results" could never appear. The second condition keeps only works that contain all the words. The price: a typo such as "picaso" finds nothing.
+- `flags=NONE` makes quotes and minus signs plain text.
 - Without `q` the museum's best-known works come first. Two identical requests gave the same order.
 
 ## Rules
