@@ -5,5 +5,5 @@ Read: `on-device-ai.md`
 - `FakeArtGuide` that streams saved text and can go through all four states.
 
 Done when:
-- [ ] Tests cover each prompt, broken JSON, an empty answer and cancelling a stream
-- [ ] Nothing here imports a platform API
+- [x] Tests cover each prompt, broken JSON, an empty answer and cancelling a stream
+- [x] Nothing here imports a platform API

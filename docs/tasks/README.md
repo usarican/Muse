@@ -13,7 +13,7 @@ Goal: two working days. Day 1 ends with frozen contracts, day 2 builds both UIs 
 | **Building blocks** | | | | |
 | [T6](T6-core-network.md) | `core:network` | T4 | agent | ⬜ |
 | [T7](T7-core-database.md) | `core:database` | T4 | agent | ⬜ |
-| [T8](T8-core-ai.md) | `core:ai` | T4 | agent | ⬜ |
+| [T8](T8-core-ai.md) | `core:ai` | T4 | agent | ✅ |
 | [T25](T25-shared-design-tokens.md) | Shared design tokens, generated for Kotlin and Swift | T4 | agent | ⬜ |
 | [T9](T9-android-theme.md) | Android theme and components | T25 | agent | ⬜ |
 | [T10](T10-ios-theme.md) | iOS theme and components | T2, T25 | agent | ⏸ |

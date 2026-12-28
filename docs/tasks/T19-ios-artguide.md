@@ -5,3 +5,4 @@ Read: `on-device-ai.md`
 - [ ] Text streams in the simulator with the Mac's model
 - [ ] `SearchIntent` comes from `@Generable`
 - [ ] Cancelling in Kotlin stops the Swift session
+- [ ] Koin provides it wrapped in `CheckedArtGuide`
