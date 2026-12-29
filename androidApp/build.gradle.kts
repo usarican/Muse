@@ -28,6 +28,7 @@ android {
 
 dependencies {
     implementation(project(":core:ai"))
+    implementation(project(":core:design"))
     implementation(project(":core:domain"))
     implementation(project(":presentation"))
     implementation(project(":sharedLogic"))
@@ -41,9 +42,4 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
     implementation(libs.koin.android)
-}
-
-// The app never builds with token files that are behind design-tokens/muse.tokens.json.
-tasks.named("preBuild") {
-    dependsOn(":checkDesignTokens")
 }

@@ -11,6 +11,7 @@ kotlin {
             isStatic = true
             // The modules whose types Swift uses. The rest stays out of the framework's API.
             export(dependencies.project(":core:ai"))
+            export(dependencies.project(":core:design"))
             export(dependencies.project(":core:domain"))
             export(dependencies.project(":presentation"))
         }
@@ -19,6 +20,7 @@ kotlin {
         commonMain.dependencies {
             // Exported to Swift, so they have to be api.
             api(project(":core:ai"))
+            api(project(":core:design"))
             api(project(":core:domain"))
             api(project(":presentation"))
             // implementation: androidApp must not see these.

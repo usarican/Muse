@@ -2,61 +2,59 @@
 
 > Starting point for T9 and T10. **Not compiled yet**: fix it against the real APIs, then delete this file, because the code becomes the source.
 
-Tokens map one-to-one to a `MuseTheme` on each platform. Put the Kotlin theme in `androidApp` (or a `ui-android` module); shared KMP code holds no colours, only the `ThemeMode` setting. Put the Swift theme in the iOS app target. `md-*` tokens become `ColorScheme` roles; `ios-*` tokens become `Color.muse…`.
-
-The values come from the generated `MuseTokens.kt` and `MuseTokens.swift`: no literal is copied here or into a theme. A token with a semantic name, such as `ai-text`, exists only under that name.
+Each platform turns the tokens in `core:design` into its own `MuseTheme`: the Kotlin theme in `androidApp`, the Swift theme in the iOS app target. No literal is copied here or into a theme. On iOS only the theme files import `SharedLogic`; Views use `Color.muse…` and `Font.muse…`.
 
 ## Android: Compose `MuseTheme`
 
 ```kotlin
-// MuseColors.kt: md-* tokens
+// MuseColors.kt: AndroidColors
 val MuseLightScheme = lightColorScheme(
-    primary = Color(MuseTokens.Light.PRIMARY),
-    onPrimary = Color(MuseTokens.Light.ON_PRIMARY),
-    primaryContainer = Color(MuseTokens.Light.PRIMARY_CONTAINER),
-    onPrimaryContainer = Color(MuseTokens.Light.ON_PRIMARY_CONTAINER),
-    tertiary = Color(MuseTokens.Light.AI_TEXT),
-    onTertiary = Color(MuseTokens.Light.ON_TERTIARY),
-    tertiaryContainer = Color(MuseTokens.Light.AI_CONTAINER),
-    onTertiaryContainer = Color(MuseTokens.Light.ON_AI_CONTAINER),
-    background = Color(MuseTokens.Light.BACKGROUND),
-    surface = Color(MuseTokens.Light.BACKGROUND),
-    onSurface = Color(MuseTokens.Light.TEXT_PRIMARY),
-    onSurfaceVariant = Color(MuseTokens.Light.TEXT_SECONDARY),
-    surfaceContainerLow = Color(MuseTokens.Light.SURFACE_CONTAINER_LOW),
-    surfaceContainer = Color(MuseTokens.Light.SURFACE_CONTAINER),
-    surfaceContainerHigh = Color(MuseTokens.Light.SURFACE_CONTAINER_HIGH),
-    outline = Color(MuseTokens.Light.OUTLINE),
-    outlineVariant = Color(MuseTokens.Light.OUTLINE_VARIANT),
-    error = Color(MuseTokens.Light.ERROR),
-    errorContainer = Color(MuseTokens.Light.ERROR_CONTAINER),
+    primary = Color(AndroidColors.primary.light),
+    onPrimary = Color(AndroidColors.onPrimary.light),
+    primaryContainer = Color(AndroidColors.primaryContainer.light),
+    onPrimaryContainer = Color(AndroidColors.onPrimaryContainer.light),
+    tertiary = Color(AndroidColors.aiText.light),
+    onTertiary = Color(AndroidColors.onTertiary.light),
+    tertiaryContainer = Color(AndroidColors.aiContainer.light),
+    onTertiaryContainer = Color(AndroidColors.onAiContainer.light),
+    background = Color(AndroidColors.background.light),
+    surface = Color(AndroidColors.background.light),
+    onSurface = Color(AndroidColors.textPrimary.light),
+    onSurfaceVariant = Color(AndroidColors.textSecondary.light),
+    surfaceContainerLow = Color(AndroidColors.surfaceContainerLow.light),
+    surfaceContainer = Color(AndroidColors.surfaceContainer.light),
+    surfaceContainerHigh = Color(AndroidColors.surfaceContainerHigh.light),
+    outline = Color(AndroidColors.outline.light),
+    outlineVariant = Color(AndroidColors.outlineVariant.light),
+    error = Color(AndroidColors.error.light),
+    errorContainer = Color(AndroidColors.errorContainer.light),
 )
 
 val MuseDarkScheme = darkColorScheme(
-    primary = Color(MuseTokens.Dark.PRIMARY),
-    onPrimary = Color(MuseTokens.Dark.ON_PRIMARY),
-    primaryContainer = Color(MuseTokens.Dark.PRIMARY_CONTAINER),
-    onPrimaryContainer = Color(MuseTokens.Dark.ON_PRIMARY_CONTAINER),
-    tertiary = Color(MuseTokens.Dark.AI_TEXT),
-    onTertiary = Color(MuseTokens.Dark.ON_TERTIARY),
-    tertiaryContainer = Color(MuseTokens.Dark.AI_CONTAINER),
-    onTertiaryContainer = Color(MuseTokens.Dark.ON_AI_CONTAINER),
-    background = Color(MuseTokens.Dark.BACKGROUND),
-    surface = Color(MuseTokens.Dark.BACKGROUND),
-    onSurface = Color(MuseTokens.Dark.TEXT_PRIMARY),
-    onSurfaceVariant = Color(MuseTokens.Dark.TEXT_SECONDARY),
-    surfaceContainerLow = Color(MuseTokens.Dark.SURFACE_CONTAINER_LOW),
-    surfaceContainer = Color(MuseTokens.Dark.SURFACE_CONTAINER),
-    surfaceContainerHigh = Color(MuseTokens.Dark.SURFACE_CONTAINER_HIGH),
-    outline = Color(MuseTokens.Dark.OUTLINE),
-    outlineVariant = Color(MuseTokens.Dark.OUTLINE_VARIANT),
-    error = Color(MuseTokens.Dark.ERROR),
-    errorContainer = Color(MuseTokens.Dark.ERROR_CONTAINER),
+    primary = Color(AndroidColors.primary.dark),
+    onPrimary = Color(AndroidColors.onPrimary.dark),
+    primaryContainer = Color(AndroidColors.primaryContainer.dark),
+    onPrimaryContainer = Color(AndroidColors.onPrimaryContainer.dark),
+    tertiary = Color(AndroidColors.aiText.dark),
+    onTertiary = Color(AndroidColors.onTertiary.dark),
+    tertiaryContainer = Color(AndroidColors.aiContainer.dark),
+    onTertiaryContainer = Color(AndroidColors.onAiContainer.dark),
+    background = Color(AndroidColors.background.dark),
+    surface = Color(AndroidColors.background.dark),
+    onSurface = Color(AndroidColors.textPrimary.dark),
+    onSurfaceVariant = Color(AndroidColors.textSecondary.dark),
+    surfaceContainerLow = Color(AndroidColors.surfaceContainerLow.dark),
+    surfaceContainer = Color(AndroidColors.surfaceContainer.dark),
+    surfaceContainerHigh = Color(AndroidColors.surfaceContainerHigh.dark),
+    outline = Color(AndroidColors.outline.dark),
+    outlineVariant = Color(AndroidColors.outlineVariant.dark),
+    error = Color(AndroidColors.error.dark),
+    errorContainer = Color(AndroidColors.errorContainer.dark),
 )
 
-@Immutable data class MuseExtraColors(val guideSurface: Color) // md-guide-surface
-val MuseLightExtras = MuseExtraColors(guideSurface = Color(MuseTokens.Light.GUIDE_SURFACE))
-val MuseDarkExtras = MuseExtraColors(guideSurface = Color(MuseTokens.Dark.GUIDE_SURFACE))
+@Immutable data class MuseExtraColors(val guideSurface: Color)
+val MuseLightExtras = MuseExtraColors(guideSurface = Color(AndroidColors.guideSurface.light))
+val MuseDarkExtras = MuseExtraColors(guideSurface = Color(AndroidColors.guideSurface.dark))
 val LocalMuseColors = staticCompositionLocalOf { MuseLightExtras }
 
 // AI roles never follow the artwork.
@@ -69,47 +67,47 @@ fun ColorScheme.withLockedAi(base: ColorScheme) = copy(
 ```
 
 ```kotlin
-// MuseShapes.kt: md-shape-* tokens
+// MuseShapes.kt: AndroidRadius
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 val MuseShapes = Shapes(
-    extraSmall = RoundedCornerShape(MuseTokens.Radius.SHAPE_EXTRA_SMALL.dp),
-    small = RoundedCornerShape(MuseTokens.Radius.SHAPE_SMALL.dp),
-    medium = RoundedCornerShape(MuseTokens.Radius.SHAPE_MEDIUM.dp),
-    large = RoundedCornerShape(MuseTokens.Radius.SHAPE_LARGE.dp),
-    largeIncreased = RoundedCornerShape(MuseTokens.Radius.SHAPE_LARGE_INCREASED.dp),
-    extraLarge = RoundedCornerShape(MuseTokens.Radius.SHAPE_EXTRA_LARGE.dp),
-    extraLargeIncreased = RoundedCornerShape(MuseTokens.Radius.SHAPE_EXTRA_LARGE_INCREASED.dp),
-    extraExtraLarge = RoundedCornerShape(MuseTokens.Radius.SHAPE_EXTRA_EXTRA_LARGE.dp),
+    extraSmall = RoundedCornerShape(AndroidRadius.extraSmall.dp),
+    small = RoundedCornerShape(AndroidRadius.small.dp),
+    medium = RoundedCornerShape(AndroidRadius.medium.dp),
+    large = RoundedCornerShape(AndroidRadius.large.dp),
+    largeIncreased = RoundedCornerShape(AndroidRadius.largeIncreased.dp),
+    extraLarge = RoundedCornerShape(AndroidRadius.extraLarge.dp),
+    extraLargeIncreased = RoundedCornerShape(AndroidRadius.extraLargeIncreased.dp),
+    extraExtraLarge = RoundedCornerShape(AndroidRadius.extraExtraLarge.dp),
 )
 fun artworkTileShape(mirror: Boolean): RoundedCornerShape {
-    val large = MuseTokens.Radius.SHAPE_ARTWORK_TILE.dp
-    val small = MuseTokens.Radius.SHAPE_MEDIUM.dp
+    val large = AndroidRadius.artworkTile.dp
+    val small = AndroidRadius.medium.dp
     return if (mirror) RoundedCornerShape(topStart = small, topEnd = large, bottomEnd = small, bottomStart = large)
     else RoundedCornerShape(topStart = large, topEnd = small, bottomEnd = large, bottomStart = small)
 }
 ```
 
 ```kotlin
-// MuseType.kt: MuseTokens.Type
+// MuseType.kt: AndroidType
 val InstrumentSerif = FontFamily(Font(R.font.instrument_serif_regular))
 val RobotoFlex = FontFamily(Font(R.font.roboto_flex)) // variable font
 
-fun style(family: FontFamily, size: Int, line: Int, weight: Int, tracking: Double) = TextStyle(
-    fontFamily = family,
+fun TypeToken.toTextStyle(font: FontFamily) = TextStyle(
+    fontFamily = font,
     fontSize = size.sp,
-    lineHeight = line.sp,
+    lineHeight = lineHeight.sp,
     fontWeight = FontWeight(weight),
     letterSpacing = tracking.sp,
 )
 
 val MuseTypography = Typography(
-    displayLarge = MuseTokens.Type.TitleLarge.run { style(InstrumentSerif, SIZE, LINE_HEIGHT, WEIGHT, TRACKING) },
-    headlineLarge = MuseTokens.Type.TitleArtwork.run { style(InstrumentSerif, SIZE, LINE_HEIGHT, WEIGHT, TRACKING) },
-    headlineMedium = MuseTokens.Type.TitleSection.run { style(InstrumentSerif, SIZE, LINE_HEIGHT, WEIGHT, TRACKING) },
-    bodyLarge = MuseTokens.Type.Body.run { style(RobotoFlex, SIZE, LINE_HEIGHT, WEIGHT, TRACKING) },
-    titleMedium = MuseTokens.Type.TitleMedium.run { style(RobotoFlex, SIZE, LINE_HEIGHT, WEIGHT, TRACKING) },
-    labelLarge = MuseTokens.Type.LabelLarge.run { style(RobotoFlex, SIZE, LINE_HEIGHT, WEIGHT, TRACKING) },
-    labelMedium = MuseTokens.Type.LabelMedium.run { style(RobotoFlex, SIZE, LINE_HEIGHT, WEIGHT, TRACKING) },
+    displayLarge = AndroidType.titleLarge.toTextStyle(InstrumentSerif),
+    headlineLarge = AndroidType.titleArtwork.toTextStyle(InstrumentSerif),
+    headlineMedium = AndroidType.titleSection.toTextStyle(InstrumentSerif),
+    bodyLarge = AndroidType.body.toTextStyle(RobotoFlex),
+    titleMedium = AndroidType.titleMedium.toTextStyle(RobotoFlex),
+    labelLarge = AndroidType.labelLarge.toTextStyle(RobotoFlex),
+    labelMedium = AndroidType.labelMedium.toTextStyle(RobotoFlex),
 )
 ```
 
@@ -147,47 +145,53 @@ fun MuseTheme(
 ## iOS: SwiftUI `MuseTheme`
 
 ```swift
-// MuseColor.swift: ios-* tokens
+// MuseColor.swift: IosColors
+import SharedLogic
+import SwiftUI
+
 extension Color {
-    /// 0xAARRGGBB, as in MuseTokens.
-    init(argb: UInt32) {
+    /// 0xAARRGGBB, as in ColorToken.
+    init(argb: Int64) {
         self.init(.sRGB, red: Double((argb >> 16) & 0xFF) / 255,
                   green: Double((argb >> 8) & 0xFF) / 255,
                   blue: Double(argb & 0xFF) / 255,
                   opacity: Double(argb >> 24) / 255)
     }
     /// Follows the active color scheme, so views never branch on it.
-    init(light: UInt32, dark: UInt32) {
-        self.init(uiColor: UIColor { UIColor(Color(argb: $0.userInterfaceStyle == .dark ? dark : light)) })
+    init(_ token: ColorToken) {
+        self.init(uiColor: UIColor { UIColor(Color(argb: $0.userInterfaceStyle == .dark ? token.dark : token.light)) })
     }
 
-    static let museBackground = Color(light: MuseTokens.Light.background, dark: MuseTokens.Dark.background)
-    static let museText = Color(light: MuseTokens.Light.textPrimary, dark: MuseTokens.Dark.textPrimary)
-    static let museSecondary = Color(light: MuseTokens.Light.textSecondary, dark: MuseTokens.Dark.textSecondary)
-    static let museTertiary = Color(light: MuseTokens.Light.tertiary, dark: MuseTokens.Dark.tertiary)
-    static let museHairline = Color(light: MuseTokens.Light.hairline, dark: MuseTokens.Dark.hairline)
-    static let museFill = Color(light: MuseTokens.Light.fill, dark: MuseTokens.Dark.fill)
-    static let museFavorite = Color(light: MuseTokens.Light.favorite, dark: MuseTokens.Dark.favorite)
-    static let museFavoriteOnArt = Color(light: MuseTokens.Light.favoriteOnArt, dark: MuseTokens.Dark.favoriteOnArt)
-    static let museOnArt = Color(light: MuseTokens.Light.onArt, dark: MuseTokens.Dark.onArt)
-    static let museAI = Color(light: MuseTokens.Light.aiText, dark: MuseTokens.Dark.aiText)
-    static let museAIFill = Color(light: MuseTokens.Light.aiFill, dark: MuseTokens.Dark.aiFill)
-    static let museOnAI = Color(light: MuseTokens.Light.onAi, dark: MuseTokens.Dark.onAi)
-    static let museAITintFill = Color(light: MuseTokens.Light.aiContainer, dark: MuseTokens.Dark.aiContainer)
-    static let museOnAITint = Color(light: MuseTokens.Light.onAiContainer, dark: MuseTokens.Dark.onAiContainer)
-    static let museAITintBorder = Color(light: MuseTokens.Light.aiTintBorder, dark: MuseTokens.Dark.aiTintBorder)
+    static let museBackground = Color(IosColors.shared.background)
+    static let museText = Color(IosColors.shared.textPrimary)
+    static let museSecondary = Color(IosColors.shared.textSecondary)
+    static let museTertiary = Color(IosColors.shared.textTertiary)
+    static let museHairline = Color(IosColors.shared.hairline)
+    static let museFill = Color(IosColors.shared.fill)
+    static let museFavorite = Color(IosColors.shared.favorite)
+    static let museFavoriteOnArt = Color(IosColors.shared.favoriteOnArt)
+    static let museOnArt = Color(IosColors.shared.onArt)
+    static let museAI = Color(IosColors.shared.aiText)
+    static let museAIFill = Color(IosColors.shared.aiFill)
+    static let museOnAI = Color(IosColors.shared.onAi)
+    static let museAITintFill = Color(IosColors.shared.aiContainer)
+    static let museOnAITint = Color(IosColors.shared.onAiContainer)
+    static let museAITintBorder = Color(IosColors.shared.aiTintBorder)
 }
 ```
 
 ```swift
-// MuseFont.swift: ios-* type styles. Serif scales with Dynamic Type via relativeTo.
+// MuseFont.swift: IosType. Serif scales with Dynamic Type via relativeTo.
+import SharedLogic
+import SwiftUI
+
 extension Font {
     static func museSerif(_ size: Double, relativeTo style: Font.TextStyle) -> Font {
         .custom("InstrumentSerif-Regular", size: size, relativeTo: style)
     }
-    static let museLargeTitle  = museSerif(MuseTokens.Typography.TitleLarge.size, relativeTo: .largeTitle)
-    static let museDetailTitle = museSerif(MuseTokens.Typography.TitleArtwork.size, relativeTo: .title)
-    static let museSection     = museSerif(MuseTokens.Typography.TitleSection.size, relativeTo: .title2)
+    static let museLargeTitle  = museSerif(IosType.shared.titleLarge.size, relativeTo: .largeTitle)
+    static let museDetailTitle = museSerif(IosType.shared.titleArtwork.size, relativeTo: .title)
+    static let museSection     = museSerif(IosType.shared.titleSection.size, relativeTo: .title2)
     // SF Pro uses the system styles, so that it scales. Their default sizes match the tokens.
     static let museBody        = Font.callout
     static let museCaption     = Font.caption
@@ -202,7 +206,7 @@ struct MuseText: ViewModifier { // applies line height + tracking from the token
 }
 extension View {
     func museEyebrow() -> some View {
-        let token = MuseTokens.Typography.Eyebrow.self
+        let token = IosType.shared.eyebrow
         return modifier(MuseText(font: .museEyebrow, size: token.size, lineHeight: token.lineHeight, tracking: token.tracking))
             .textCase(.uppercase)
     }

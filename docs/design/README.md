@@ -1,6 +1,6 @@
 # Design
 
-- [tokens.md](tokens.md): colors, type, spacing, shapes. Generated from `design-tokens/muse.tokens.json`: edit that file, not this one
+- [tokens.md](tokens.md): where the colors, type, spacing and shapes live, and how to change one
 - [theme-code.md](theme-code.md): first draft of `MuseTheme` for Compose and SwiftUI
 - [screens/](screens): every state of every screen, `ios/` and `android/`
 
