@@ -6,6 +6,6 @@ Read: `api.md`, `data.md` (Errors)
 - Exceptions → `DataError`.
 
 Done when:
-- [ ] Real responses are saved as fixtures, and `api.md` is corrected from them
-- [ ] `MockEngine` tests cover success, no connection, timeout, 4xx, 5xx, broken JSON and a null `image_id`
-- [ ] No contact address is in the repo
+- [x] Real responses are saved as fixtures, and `api.md` is corrected from them
+- [x] `MockEngine` tests cover success, no connection, timeout, 4xx, 5xx, broken JSON and a null `image_id`
+- [x] No contact address is in the repo
