@@ -46,6 +46,42 @@ object IosDimens : MuseDimens {
 object AndroidDimens : MuseDimens {
     override val screenMargin = Spacing.space16
     override val touchTarget = 48.0
+
+    /** Icon next to a label: buttons, chips, provenance. */
+    val iconSmall = 18.0
+
+    /** Icon that stands alone: navigation bar, search field, rows. */
+    val icon = 24.0
+
+    /** Icon in the empty-state illustration. */
+    val iconLarge = 48.0
+
+    /** Colored ground behind an icon: banners, footers, the heart on a tile. */
+    val iconGround = 40.0
+
+    /** Visible height of a chip. Its hit area is still [touchTarget]. */
+    val chip = 36.0
+
+    /** Height of the search field and of the main button of a screen. */
+    val controlLarge = 56.0
+
+    /** Loading indicator in a list footer. */
+    val loadingIndicator = 40.0
+
+    /** The empty-state illustration. */
+    val illustration = 152.0
+
+    /** Borders of outlined chips and buttons. */
+    val border = 1.0
+
+    /** Gap between the parts of a connected group: settings rows, segmented buttons. */
+    val segmentGap = 2.0
+
+    /** Width of the caret behind streaming Guide text. */
+    val caret = 2.0
+
+    /** Height of a text line in a loading skeleton. */
+    val skeletonLine = 14.0
 }
 
 object IosRadius {
@@ -66,22 +102,22 @@ object IosRadius {
 }
 
 object AndroidRadius {
-    /** Shapes.extraSmall: tooltips, inner tags. */
+    /** Shapes.extraSmall: tooltips, inner corners of a settings group. */
     val extraSmall = 4.0
 
     /** Shapes.small: filter chips, inner corners of a connected button group. */
     val small = 8.0
 
-    /** Shapes.medium: small corners of the asymmetric artwork tile, footers. */
+    /** Shapes.medium: small corners of the asymmetric artwork tile, chips with a picture, icon grounds. */
     val medium = 12.0
 
-    /** Shapes.large: settings cards, banners. */
+    /** Shapes.large: cards without a role of their own. */
     val large = 16.0
 
-    /** Shapes.largeIncreased: AI status cards. */
+    /** Shapes.largeIncreased: settings groups, banners, AI status cards. */
     val largeIncreased = 20.0
 
-    /** Shapes.extraLarge: Guide card, search bar, Today's pick hero. */
+    /** Shapes.extraLarge: Guide card, search bar, list footers, Today's pick hero. */
     val extraLarge = 28.0
 
     /** Shapes.extraLargeIncreased: bottom sheets. */

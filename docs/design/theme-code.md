@@ -1,6 +1,6 @@
 # Theme code
 
-The themes are code now: `androidApp/src/main/kotlin/…/theme/` and `iosApp/iosApp/Theme/`. This file keeps only the drafts that are not in them yet. **Not compiled**: T9 and T10 fix each one against the real APIs, move it into the code and delete it here.
+The themes are code now: `androidApp/src/main/kotlin/…/theme/` and `iosApp/iosApp/Theme/`. This file keeps only the drafts that are not in them yet. They are iOS only, and **not compiled**: T10 fixes each one against the real APIs, moves it into the code and deletes it here.
 
 Both platforms read design values the same way:
 
@@ -18,27 +18,11 @@ The names are those in `core:design`. Values that only one platform has, such as
 
 **Why only Android passes the theme down.** Compose colors are fixed values, and Detail changes them with the artwork, so they travel in a `CompositionLocal`. The SwiftUI counterpart is `@Environment` with an `@Entry` in `EnvironmentValues`, not a global variable. iOS does not need it: a dynamic `UIColor` follows light and dark by itself, and nothing changes per screen. If that changes, add an `@Entry`.
 
-## Android, for T9
+**Colors from the artwork, Android only.** Detail wraps its content in `ArtworkTheme(artwork = color)`. It changes the four primary colors and nothing else, so the AI colors stay locked. A brown or gold artwork gives a warm gray instead, because its own color would look like the AI amber. How: `ArtworkColors.kt`.
 
-```kotlin
-// Detail: only the primary colors follow the artwork, so the AI colors stay locked.
-// MuseTheme builds the Material scheme from these, so both change together.
-val colors = base.copy(primary = …, onPrimary = …, primaryContainer = …, onPrimaryContainer = …) // e.g. materialkolor
+**Motion on Android.** Animate with `MuseTheme.motion`: `defaultSpatialSpec()` for shape and position, `defaultEffectsSpec()` for color and alpha. Anything that repeats or zooms asks `MuseTheme.reduceMotion` first.
 
-// Reduced motion: ANIMATOR_DURATION_SCALE == 0f
-motionScheme = if (reduceMotion) MotionScheme.standard() else MotionScheme.expressive()
-
-// Fonts
-val InstrumentSerif = FontFamily(Font(R.font.instrument_serif_regular))
-val RobotoFlex = FontFamily(Font(R.font.roboto_flex)) // variable font
-
-fun artworkTileShape(mirror: Boolean): RoundedCornerShape {
-    val large = AndroidRadius.artworkTile.dp
-    val small = AndroidRadius.medium.dp
-    return if (mirror) RoundedCornerShape(topStart = small, topEnd = large, bottomEnd = small, bottomStart = large)
-    else RoundedCornerShape(topStart = large, topEnd = small, bottomEnd = large, bottomStart = small)
-}
-```
+**Components on Android** are in `androidApp/…/ui/component/`. They take plain values and callbacks, not types from `presentation`. Annotate a new one's preview with `@ComponentPreviews`, which shows it in light, in dark and with large text.
 
 ## iOS, for T10
 
@@ -73,4 +57,3 @@ TabView {
 
 ## Motion and Reduce Motion
 - iOS: `.animation(reduceMotion ? nil : .spring, value:)` with `@Environment(\.accessibilityReduceMotion) var reduceMotion`; use `.navigationTransition(.zoom(sourceID:in:))` from tile to Detail only when it's off.
-- Android: `MaterialTheme.motionScheme.defaultSpatialSpec()` for shape and position, `defaultEffectsSpec()` for colour and alpha; `MuseTheme` swaps to `MotionScheme.standard()` under reduced motion. Gate the caret blink and shimmer on the same flag.

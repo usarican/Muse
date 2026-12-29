@@ -1,16 +1,31 @@
 package com.ibrahimutkusarican.muse.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.ibrahimutkusarican.muse.R
 import com.ibrahimutkusarican.muse.core.design.AndroidType
 import com.ibrahimutkusarican.muse.core.design.TypeToken
 
-// System fonts until T9 adds the Instrument Serif and Roboto Flex files with their licenses.
-private val Serif = FontFamily.Serif
-private val Sans = FontFamily.SansSerif
+// The licenses of both fonts ship with the app, in assets/licenses.
+private val Serif = FontFamily(Font(R.font.instrument_serif_regular))
+
+/** One variable file. Each weight that [AndroidType] uses needs its own entry, or Android fakes it. */
+private val Sans = FontFamily(
+    listOf(FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold).map(::robotoFlex),
+)
+
+@OptIn(ExperimentalTextApi::class)
+private fun robotoFlex(weight: FontWeight) = Font(
+    resId = R.font.roboto_flex,
+    weight = weight,
+    variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight)),
+)
 
 /** [AndroidType] as Compose text styles. What each one is for is written there. */
 object ThemeTypography {
@@ -18,6 +33,8 @@ object ThemeTypography {
     val titleArtwork = AndroidType.titleArtwork.toTextStyle(Serif)
     val titleSection = AndroidType.titleSection.toTextStyle(Serif)
     val body = AndroidType.body.toTextStyle(Sans)
+    val bodyMedium = AndroidType.bodyMedium.toTextStyle(Sans)
+    val bodySmall = AndroidType.bodySmall.toTextStyle(Sans)
     val titleMedium = AndroidType.titleMedium.toTextStyle(Sans)
     val labelLarge = AndroidType.labelLarge.toTextStyle(Sans)
     val labelMedium = AndroidType.labelMedium.toTextStyle(Sans)
@@ -29,6 +46,8 @@ internal val MaterialTypography = Typography(
     headlineLarge = ThemeTypography.titleArtwork,
     headlineMedium = ThemeTypography.titleSection,
     bodyLarge = ThemeTypography.body,
+    bodyMedium = ThemeTypography.bodyMedium,
+    bodySmall = ThemeTypography.bodySmall,
     titleMedium = ThemeTypography.titleMedium,
     labelLarge = ThemeTypography.labelLarge,
     labelMedium = ThemeTypography.labelMedium,

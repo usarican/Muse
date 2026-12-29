@@ -34,6 +34,8 @@ class ContrastTest {
             assertReadable("aiText", aiText, surface)
         }
         assertReadable("onPrimary", onPrimary, primary)
+        assertReadable("primary", primary, background)
+        assertReadable("primary", primary, surfaceContainer)
         assertReadable("onPrimaryContainer", onPrimaryContainer, primaryContainer)
         assertReadable("onTertiary", onTertiary, aiText)
         assertReadable("error", error, errorContainer)
