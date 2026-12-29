@@ -15,6 +15,8 @@ Offline-first: [ADR 0004](adr/0004-offline-first.md). Paging: [ADR 0005](adr/000
 | Search results | 1 h |
 | Favorites | never expire, never cleared with the cache |
 
+Settings are not in Room: they are in a DataStore file, `settings.preferences_pb`. If it cannot be read, the defaults apply.
+
 ## Tables
 
 | Table | One row per | Notes |
@@ -26,6 +28,7 @@ Offline-first: [ADR 0004](adr/0004-offline-first.md). Paging: [ADR 0005](adr/000
 | `recent_searches` | search text | Not part of the cache |
 
 - **Every call asks the API for the same fields.** Saving a work replaces the whole row, so a list that asked for less would erase the description that Detail needs offline.
+- **Descriptions are saved in HTML**, as the museum sends them. `core:data` turns them into plain text on the way out, so a fix there also reaches saved works.
 - `dateStart` is there for sorting, because `dateDisplay` is free text such as "c. 1890".
 - Schemas are in `core/database/schemas/`, committed. Until the first release the version stays 1. After it, a change to a table needs a new version and a migration. Never use a destructive migration: it deletes the favorites.
 
@@ -63,11 +66,13 @@ class PagedArtworks(paging: Flow<PagingData<ArtworkUi>>, scope: CoroutineScope) 
 Rules:
 
 1. A page of works and its `page_meta` row are written in one transaction. `page_meta` holds `nextPage`, `totalPages` and `cachedAt`; the key is the query (empty for Discover). `cachedAt` is the time of the first page: later pages do not make the list younger.
-2. `prefetchDistance` is 6.
+2. `prefetchDistance` is 6. It counts works that are already saved. Paging asks the museum for the next page as soon as it has read the last saved one, so requests start earlier than 6 works before the end: a new list loads three pages at once.
 3. In SwiftUI each item's `.onAppear` calls `onItemVisible(index)`. That must read `presenter[index]`, which triggers loading. `peek()` does not.
 4. `LoadState.Error` carries a `Throwable`, so the mediator wraps `DataError` in `DataErrorException` and `toFooter()` unwraps it.
 5. `RemoteMediator.initialize()` refreshes only when the data is past its cache age.
 6. The end is reached at `totalPages` **or** at the API's 1,000-record search limit, whichever comes first.
+7. The key of a search is its words in lower case, without extra spaces. Blank words find nothing and send no request.
+8. Clearing the cache restarts the lists that are open. Without that, a list that had reached its end would stay empty.
 
 Fallback: if the iOS bridge does not work in the T11 spike, paging becomes a small state machine in the shared ViewModel. `Footer` and the screens stay the same.
 
@@ -102,7 +107,7 @@ Every connection problem that is not a timeout is `NoInternet`, also when the mu
 
 ## Required tests
 
-- Mediator returns `endOfPaginationReached` on the last page and at the 1,000 limit (`MockEngine` + in-memory Room).
+- Mediator returns `endOfPaginationReached` on the last page and at the 1,000 limit (a fake `ArtworkApi` + in-memory Room; `MockEngine` tests the real one in `core:network`).
 - `toFooter()` produces all five states.
 - No network with saved data gives `Offline`.
 - `PagedArtworks` asks for page 2 when the last item becomes visible.

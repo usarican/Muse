@@ -11,6 +11,7 @@ import kotlin.time.Instant
 
 internal const val DATABASE_NAME = "muse.db"
 
+/** Public so that the tests of `core:data` can open it in memory. The app gets the DAOs from Koin. */
 @Database(
     entities = [
         WorkEntity::class,
@@ -23,7 +24,7 @@ internal const val DATABASE_NAME = "muse.db"
 )
 @ColumnTypeConverters(InstantConverter::class)
 @ConstructedBy(MuseDatabaseConstructor::class)
-internal abstract class MuseDatabase : RoomDatabase() {
+abstract class MuseDatabase : RoomDatabase() {
     abstract fun workDao(): WorkDao
     abstract fun pageDao(): PageDao
     abstract fun favoriteDao(): FavoriteDao
@@ -48,5 +49,5 @@ internal class InstantConverter {
  * The settings that the app and the tests share. There is no destructive migration on purpose:
  * it would delete the favorites. A new version needs a real migration.
  */
-internal fun RoomDatabase.Builder<MuseDatabase>.buildMuseDatabase(): MuseDatabase =
+fun RoomDatabase.Builder<MuseDatabase>.buildMuseDatabase(): MuseDatabase =
     setDriver(BundledSQLiteDriver()).build()
