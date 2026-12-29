@@ -24,6 +24,7 @@ This file holds only what applies to every task. Details are in `docs/`: open th
 ```bash
 ./gradlew :androidApp:assembleDebug            # Android app
 ./gradlew testAndroidHostTest                  # shared tests, every module
+./gradlew :androidApp:testDebugUnitTest        # Android app tests
 ./gradlew :sharedLogic:iosSimulatorArm64Test   # iOS side of shared code, macOS only
 ```
 
