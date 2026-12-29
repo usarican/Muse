@@ -36,6 +36,8 @@ Most names are the same without the prefix: `ios-hairline` is `IosColors.hairlin
 
 ## Using one
 
+**UI code reads colors, text styles, sizes and corners only from `MuseTheme`, on both platforms.** No literals, and no `MaterialTheme.colorScheme` or `.typography` outside the theme files. If a value is missing, add it first.
+
 ```kotlin
 Text(title, color = MuseTheme.colors.textPrimary, style = MuseTheme.typography.titleLarge)
 ```
