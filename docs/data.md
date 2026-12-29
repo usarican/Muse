@@ -15,6 +15,20 @@ Offline-first: [ADR 0004](adr/0004-offline-first.md). Paging: [ADR 0005](adr/000
 | Search results | 1 h |
 | Favorites | never expire, never cleared with the cache |
 
+## Tables
+
+| Table | One row per | Notes |
+| --- | --- | --- |
+| `works` | work | Stored once, however many lists it is in |
+| `page_meta` | query | See the paging rules. Deleting it empties the list |
+| `page_works` | work in a list | Keeps the order. A work is in a list once |
+| `favorites` | favorite | SQLite refuses to delete a work that is in here |
+| `recent_searches` | search text | Not part of the cache |
+
+- **Every call asks the API for the same fields.** Saving a work replaces the whole row, so a list that asked for less would erase the description that Detail needs offline.
+- `dateStart` is there for sorting, because `dateDisplay` is free text such as "c. 1890".
+- Schemas are in `core/database/schemas/`, committed. Until the first release the version stays 1. After it, a change to a table needs a new version and a migration. Never use a destructive migration: it deletes the favorites.
+
 ## Paging
 
 | Part | Module | Job |
@@ -48,7 +62,7 @@ class PagedArtworks(paging: Flow<PagingData<ArtworkUi>>, scope: CoroutineScope) 
 
 Rules:
 
-1. A page of works and its `page_meta` row are written in one transaction. `page_meta` holds `nextPage`, `totalPages` and `cachedAt`; the key is the query (empty for Discover).
+1. A page of works and its `page_meta` row are written in one transaction. `page_meta` holds `nextPage`, `totalPages` and `cachedAt`; the key is the query (empty for Discover). `cachedAt` is the time of the first page: later pages do not make the list younger.
 2. `prefetchDistance` is 6.
 3. In SwiftUI each item's `.onAppear` calls `onItemVisible(index)`. That must read `presenter[index]`, which triggers loading. `peek()` does not.
 4. `LoadState.Error` carries a `Throwable`, so the mediator wraps `DataError` in `DataErrorException` and `toFooter()` unwraps it.
@@ -74,7 +88,7 @@ sealed interface DataError {
 }
 ```
 
-`core:network` maps Ktor exceptions, `core:database` maps SQLite ones. `presentation` maps `DataError` to `UiText`. `CancellationException` is always rethrown.
+`core:network` maps Ktor exceptions, `core:database` maps SQLite ones with `toLocalDataError()`. `presentation` maps `DataError` to `UiText`. `CancellationException` is always rethrown.
 
 Every connection problem that is not a timeout is `NoInternet`, also when the museum's server cannot be reached. An answer that is not JSON, such as a Wi-Fi login page, is `Serialization`.
 
