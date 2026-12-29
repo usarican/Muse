@@ -1,7 +1,7 @@
 # T9 · Android theme and components
 Waits for T25. Read: `design/README.md`, `design/tokens.md`, `design/theme-code.md`
 
-- `MuseTheme` with light and dark, built from the tokens in `core:design`, fonts with their license files.
+- `MuseTheme` exists since T25: light and dark from `core:design`. Add the font files with their licenses, colours from the artwork with locked AI roles, and reduced motion.
 - Artwork tile, button, chip, banner, empty state, list footer, Guide card, settings row, search field, navigation bar.
 
 Done when:

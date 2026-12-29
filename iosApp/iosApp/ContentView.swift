@@ -1,10 +1,10 @@
 import SwiftUI
 
-// Empty until T10 brings the theme and T16 the first screen.
+// Empty until T16 brings the first screen.
 struct ContentView: View {
     var body: some View {
-        Color(.systemBackground)
-            .ignoresSafeArea()
+        Color.clear
+            .museTheme()
     }
 }
 

@@ -1,7 +1,7 @@
 # Design
 
 - [tokens.md](tokens.md): where the colors, type, spacing and shapes live, and how to change one
-- [theme-code.md](theme-code.md): first draft of `MuseTheme` for Compose and SwiftUI
+- [theme-code.md](theme-code.md): how to use `MuseTheme`, and drafts of what it does not do yet
 - [screens/](screens): every state of every screen, `ios/` and `android/`
 
 The screens show iOS in dark and Android in light. Both platforms ship both themes; take the other one from the tokens. Artwork is replaced by plain color, and the works named in the mockups are sample text.

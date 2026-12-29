@@ -6,7 +6,7 @@ One source for every token, in shared Kotlin, so T9 and T10 never copy a value b
 - `core:design` holds every token as a plain number or string: colours as ARGB with light and dark, sizes as numbers. No Compose, UIKit or SwiftUI type.
 - Interfaces name the roles both platforms have (`aiText`, `background`, `screenMargin`, `titleLarge`). Each platform's object gives its values, because ADR 0007 keeps two colour and shape sets. A platform-only token, like glass or `favorite`, is only in its own object.
 - One AI amber per theme for both platforms: `#7A5200` and `#F2C46D`. The Muse Design System has the same change.
-- Building `MuseTheme` from the tokens stays in T9 and T10. On iOS the theme files import `SharedLogic` for them; rule 6 says so.
+- A thin `MuseTheme` on each platform turns the tokens into native types and wraps the app. On iOS the theme files import `SharedLogic` for this; rule 6 says so. Fonts, artwork colours, motion and components stay in T9 and T10.
 
 Done when:
 - [x] No token value is written twice for the same meaning
@@ -15,4 +15,6 @@ Done when:
 - [x] Tests check text contrast in both themes on both platforms
 - [x] ADR 0008 records the choice: shared Kotlin, not generated files or `expect`/`actual`
 - [x] Rule 6 allows the iOS theme files, and still not the Views
-- [x] `theme-code.md` uses the tokens instead of literals
+- [x] The Android app runs inside `MuseTheme`, and no Material role a component reads keeps its default purple
+- [ ] The iOS theme files compile in Xcode and both previews look right
+- [x] `theme-code.md` keeps only what is not code yet

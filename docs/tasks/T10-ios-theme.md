@@ -1,7 +1,8 @@
 # T10 · iOS theme and components ⏸
 Waits for T2 and T25. Read: the same as T9.
 
-- The same set in SwiftUI, built from the tokens in `core:design`. Only the theme files import `SharedLogic` for them. Glass comes from the system APIs, not from drawn blur.
+- The theme files exist since T25 but have never been compiled: build them in Xcode first. Then add the Instrument Serif file with its license, the 14 pt style and line heights.
+- The same components as T9 in SwiftUI. Only the theme files import `SharedLogic`. Glass comes from the system APIs, not from drawn blur.
 
 Done when:
 - [ ] No colour, size or radius literal outside `core:design`

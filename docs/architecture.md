@@ -59,7 +59,7 @@ sealed interface DetailEffect { /* one-off: Share, … */ }
 
 ## What Views may import
 
-A SwiftUI View never imports `SharedLogic`. It uses its wrapper's plain Swift properties and the theme's `Color.muse…` and `Font.muse…`. This keeps Kotlin types out of the screens, and a change of interop method (T11) out of them too.
+A SwiftUI View never imports `SharedLogic`. It uses its wrapper's plain Swift properties and the theme's `Color.muse…`, `Font.muse…`, `MuseSpacing` and `MuseRadius`. This keeps Kotlin types out of the screens, and a change of interop method (T11) out of them too.
 
 ## Navigation
 
