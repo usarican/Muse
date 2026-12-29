@@ -11,7 +11,7 @@ Goal: two working days. Day 1 ends with frozen contracts, day 2 builds both UIs 
 | [T4](T4-modules-koin.md) | Modules, version catalog, Koin. Merged; emulator and Xcode checks open | T3 | agent | 🔵 |
 | [T5](T5-lint-ci.md) | detekt, ktlint, first CI job | T4 | me, by hand | ⬜ |
 | **Building blocks** | | | | |
-| [T6](T6-core-network.md) | `core:network` | T4 | agent | ⬜ |
+| [T6](T6-core-network.md) | `core:network` | T4 | agent | ✅ |
 | [T7](T7-core-database.md) | `core:database` | T4 | agent | ⬜ |
 | [T8](T8-core-ai.md) | `core:ai` | T4 | agent | ⬜ |
 | [T25](T25-shared-design-tokens.md) | Shared design tokens, generated for Kotlin and Swift | T4 | agent | ⬜ |
