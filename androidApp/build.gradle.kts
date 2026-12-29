@@ -28,6 +28,7 @@ android {
 
 dependencies {
     implementation(project(":core:ai"))
+    implementation(project(":core:design"))
     implementation(project(":core:domain"))
     implementation(project(":presentation"))
     implementation(project(":sharedLogic"))
