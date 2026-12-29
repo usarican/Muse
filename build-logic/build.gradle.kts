@@ -6,6 +6,11 @@ dependencies {
     // compileOnly: the root build puts the real plugins on the classpath, once for all modules.
     compileOnly(libs.gradlePlugin.android)
     compileOnly(libs.gradlePlugin.kotlin)
+    testImplementation(kotlin("test"))
+}
+
+tasks.test {
+    useJUnitPlatform()
 }
 
 gradlePlugin {
@@ -17,6 +22,10 @@ gradlePlugin {
         register("androidApplication") {
             id = "muse.android.application"
             implementationClass = "AndroidApplicationPlugin"
+        }
+        register("designTokens") {
+            id = "muse.design.tokens"
+            implementationClass = "designtokens.DesignTokensPlugin"
         }
     }
 }

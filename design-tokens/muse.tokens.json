@@ -1,0 +1,144 @@
+{
+  "color": {
+    "semantic": [
+      { "name": "background", "ios": "ios-bg", "md": "md-background", "use": "Screen ground." },
+      { "name": "text-primary", "ios": "ios-text", "md": "md-on-surface", "use": "Titles and body text." },
+      { "name": "text-secondary", "ios": "ios-secondary", "md": "md-on-surface-variant", "use": "Artist names, metadata, inactive tabs." },
+      { "name": "ai-text", "ios": "ios-ai", "md": "md-tertiary", "use": "AI amber for text and icons: provenance, sparkle, streaming caret." },
+      { "name": "ai-fill", "ios": "ios-ai-fill", "md": "md-tertiary-container", "use": "Fill of the Guide button." },
+      { "name": "on-ai", "ios": "ios-on-ai", "md": "md-on-tertiary-container", "use": "Label and icon on ai-fill." },
+      { "name": "ai-container", "ios": "ios-ai-tint-fill", "md": "md-tertiary-container", "use": "Ground of 'Understood as' chips and AI status rows." },
+      { "name": "on-ai-container", "ios": "ios-ai", "md": "md-on-tertiary-container", "use": "Text and icons on ai-container." }
+    ],
+    "ios": [
+      { "name": "ios-bg", "light": "#F7F7F5", "dark": "#0A0A0B", "use": "Gallery ground behind every screen: near-black wall in dark, plaster white in light. SwiftUI Color.museBackground." },
+      { "name": "ios-text", "light": "#161618", "dark": "#F5F3EF", "use": "Primary text, glass button labels, focus ring, on ios-bg, ios-fill and glass (15:1 or more in both themes)." },
+      { "name": "ios-secondary", "light": "#5C5A55", "dark": "#A3A09A", "use": "Artist names, metadata, inactive tab labels, on ios-bg and ios-fill (5.8:1 or more)." },
+      { "name": "ios-tertiary", "light": "#686660", "dark": "#8E8B85", "use": "Dates, source lines, footers, on ios-bg (5.4:1 or more) and ios-fill (4.8:1 or more). Not on glass over bright art." },
+      { "name": "ios-hairline", "light": "rgba(0,0,0,0.12)", "dark": "rgba(255,255,255,0.12)", "use": "List separators and the Guide card frame. Decorative only." },
+      { "name": "ios-fill", "light": "rgba(0,0,0,0.05)", "dark": "rgba(255,255,255,0.08)", "use": "Settings groups, idle chips, skeleton tiles, the search field when not over art." },
+      { "name": "ios-favorite", "light": "#C9264A", "dark": "#FF6B81", "use": "The filled heart on ios-bg and ios-fill (7.2:1 dark, 5.1:1 light). On artwork use ios-favorite-on-art." },
+      { "name": "ios-favorite-on-art", "light": "#FF6B81", "dark": "#FF6B81", "use": "The filled heart on ios-glass-over-art-bg, in both themes." },
+      { "name": "ios-on-art", "light": "#F5F3EF", "dark": "#F5F3EF", "use": "Icons and text on artwork, its scrim or ios-glass-over-art-bg, in both themes." },
+      { "name": "ios-ai", "light": "#7A5200", "dark": "#F2C46D", "use": "AI amber for text and icons: caret, provenance, interpreted-chip text (12.2:1 dark, 6.5:1 light on ios-bg). For fills use ios-ai-fill." },
+      { "name": "ios-ai-fill", "light": "#F2C46D", "dark": "#F2C46D", "use": "Fill of the Guide button and progress bars (.glassProminent tint). Same amber in both themes; label is ios-on-ai." },
+      { "name": "ios-on-ai", "light": "#1A1406", "dark": "#1A1406", "use": "Label on an ios-ai-fill button, same in both themes (11.2:1). Never white on amber." },
+      { "name": "ios-ai-tint-fill", "light": "rgba(242,196,109,0.28)", "dark": "rgba(242,196,109,0.10)", "use": "Fill of the interpreted 'Understood as' chip and AI status rows." },
+      { "name": "ios-ai-tint-border", "light": "rgba(122,82,0,0.35)", "dark": "rgba(242,196,109,0.35)", "use": "1px edge of AI-tinted chips and the Guide card. Decorative (2.4:1): the amber text carries the meaning." },
+      { "name": "ios-glass-bg", "light": "rgba(255,255,255,0.60)", "dark": "rgba(36,36,40,0.40)", "use": "Liquid Glass stand-in fill for the controls layer: tab bar, search field, glass buttons. In code use .glassEffect(); this is for mocks." },
+      { "name": "ios-glass-border", "light": "rgba(0,0,0,0.10)", "dark": "rgba(255,255,255,0.22)", "use": "1px rim of glass controls." },
+      { "name": "ios-glass-over-art-bg", "light": "rgba(20,20,24,0.30)", "dark": "rgba(20,20,24,0.30)", "use": "Glass that floats directly on artwork. Stays dark in both themes; its icons use ios-on-art. Pair with blur-glass-over-art." }
+    ],
+    "md": [
+      { "name": "md-background", "light": "#F8F9FF", "dark": "#101418", "use": "ColorScheme.background and surface: screen ground." },
+      { "name": "md-surface-container-low", "light": "#F2F3FA", "dark": "#191C20", "use": "surfaceContainerLow: artwork tiles' placeholder, settings group cards." },
+      { "name": "md-surface-container", "light": "#ECEEF4", "dark": "#1D2024", "use": "surfaceContainer: navigation bar, idle filter chips." },
+      { "name": "md-surface-container-high", "light": "#E6E8EE", "dark": "#272A2F", "use": "surfaceContainerHigh: search bar container, list footers." },
+      { "name": "md-on-surface", "light": "#191C20", "dark": "#E1E2E8", "use": "onSurface: titles and body on background and every surfaceContainer (14:1+). Dark: 14.3:1 on background." },
+      { "name": "md-on-surface-variant", "light": "#42474E", "dark": "#C2C7CF", "use": "onSurfaceVariant: metadata, inactive nav labels, supporting text (7.6:1+ on all containers). Dark: 10.9:1 on background." },
+      { "name": "md-outline", "light": "#72777F", "dark": "#8C9199", "use": "outline: outlined chip and button borders (3.9:1+, meets 3:1 for controls). Not for body text (4.3:1 on background). Dark: 5.8:1 on background." },
+      { "name": "md-outline-variant", "light": "#C2C7CF", "dark": "#42474E", "use": "outlineVariant: decorative dividers only." },
+      { "name": "md-primary", "light": "#2F628C", "dark": "#9ACBFA", "use": "primary (seed #2F628C): filled buttons, nav indicator icon, selected chips, focus ring (6.2:1 on background). Re-seeded from artwork on Detail. Dark: 10.8:1 on background." },
+      { "name": "md-on-primary", "light": "#FFFFFF", "dark": "#003353", "use": "onPrimary: labels on md-primary (6.5:1). Dark: 7.7:1." },
+      { "name": "md-primary-container", "light": "#CEE5FF", "dark": "#0D4A73", "use": "primaryContainer: tonal buttons, nav pill indicator, selected filter chips." },
+      { "name": "md-on-primary-container", "light": "#001D33", "dark": "#CEE5FF", "use": "onPrimaryContainer: labels and icons on md-primary-container (13.3:1). Dark: 7.3:1." },
+      { "name": "md-tertiary", "light": "#7A5200", "dark": "#F2C46D", "use": "tertiary = AI amber role: caret, provenance icon, AI text on md-guide-surface (6.4:1). Same amber as ios-ai. Locked: never re-seeded. Dark: 9.6:1 on md-guide-surface." },
+      { "name": "md-on-tertiary", "light": "#FFFFFF", "dark": "#402D00", "use": "onTertiary: label on a md-tertiary fill (6.9:1). M3 default for tone 40, not in the screen spec. Dark: 8.1:1." },
+      { "name": "md-tertiary-container", "light": "#FFDEA6", "dark": "#5C4300", "use": "tertiaryContainer: interpreted 'Understood as' chips, AI ready rows, the Guide button." },
+      { "name": "md-on-tertiary-container", "light": "#261900", "dark": "#FFDEA6", "use": "onTertiaryContainer: text and icons on md-tertiary-container (13.3:1). Dark: 7.2:1." },
+      { "name": "md-guide-surface", "light": "#FFF4E2", "dark": "#2A2314", "use": "Custom role: Guide card ground. Text on it: md-on-surface (15.7:1), md-on-surface-variant (8.6:1), md-tertiary (6.4:1)." },
+      { "name": "md-error", "light": "#BA1A1A", "dark": "#FFB4AB", "use": "error: failed states' icon and Retry text (5.0:1 on md-error-container, 6.2:1 on background). Dark: 5.5:1 on md-error-container." },
+      { "name": "md-error-container", "light": "#FFDAD6", "dark": "#93000A", "use": "errorContainer: error footer and failed-model rows; text md-on-surface on it (13.2:1)." }
+    ]
+  },
+  "type": {
+    "families": [
+      { "name": "serif", "value": "Instrument Serif" },
+      { "name": "ios", "value": "SF Pro" },
+      { "name": "md", "value": "Roboto Flex" }
+    ],
+    "scale": [
+      { "name": "type-11", "size": 11, "line": 14 },
+      { "name": "type-12", "size": 12, "line": 16 },
+      { "name": "type-14", "size": 14, "line": 20 },
+      { "name": "type-16", "size": 16, "line": 24 },
+      { "name": "type-26", "size": 26, "line": 30 },
+      { "name": "type-28", "size": 28, "line": 32 },
+      { "name": "type-30", "size": 30, "line": 34 },
+      { "name": "type-38", "size": 38, "line": 42 },
+      { "name": "type-44", "size": 44, "line": 48 },
+      { "name": "type-50", "size": 50, "line": 52 }
+    ],
+    "semantic": [
+      { "name": "title-large", "ios": "ios-large-title", "md": "md-display", "use": "Screen titles." },
+      { "name": "title-artwork", "ios": "ios-detail-title", "md": "md-hero-title", "use": "Artwork title on Detail." },
+      { "name": "title-section", "ios": "ios-section", "md": "md-headline", "use": "Section headers and empty-state titles." },
+      { "name": "body", "ios": "ios-body", "md": "md-body", "use": "Guide text and descriptions." }
+    ],
+    "ios": [
+      { "name": "ios-large-title", "family": "serif", "size": "type-44", "weight": 400, "use": "Screen titles (Discover, Favorites, Settings). Font.museLargeTitle." },
+      { "name": "ios-detail-title", "family": "serif", "size": "type-38", "weight": 400, "use": "Artwork title on Detail." },
+      { "name": "ios-section", "family": "serif", "size": "type-26", "weight": 400, "use": "Section headers, empty-state titles, Guide card title." },
+      { "name": "ios-body", "family": "ios", "size": "type-16", "weight": 400, "use": "Guide text, descriptions. SF Pro in code (Inter in mocks)." },
+      { "name": "ios-subhead", "family": "ios", "size": "type-14", "weight": 400, "use": "Artist and date lines, row values, chip labels (600 for chips)." },
+      { "name": "ios-caption", "family": "ios", "size": "type-12", "weight": 400, "use": "Source lines, footers, tab labels (500)." },
+      { "name": "ios-eyebrow", "family": "ios", "size": "type-11", "weight": 600, "tracking": 1.4, "use": "Uppercase labels above titles and the AI provenance label. Line height 14px is a design-system choice." }
+    ],
+    "md": [
+      { "name": "md-display", "family": "serif", "size": "type-50", "weight": 400, "use": "Typography.displayLarge: screen titles in the large top app bar." },
+      { "name": "md-hero-title", "family": "serif", "size": "type-30", "weight": 400, "use": "Typography.headlineLarge: Today's pick and Detail title." },
+      { "name": "md-headline", "family": "serif", "size": "type-28", "weight": 400, "use": "Typography.headlineMedium: section headers, empty-state titles." },
+      { "name": "md-body", "family": "md", "size": "type-16", "weight": 400, "use": "Typography.bodyLarge: Guide text, descriptions." },
+      { "name": "md-title-medium", "family": "md", "size": "type-16", "weight": 600, "use": "Typography.titleMedium: tile titles, list rows, card titles." },
+      { "name": "md-label-large", "family": "md", "size": "type-14", "weight": 500, "use": "Typography.labelLarge: buttons, chips (600 when selected)." },
+      { "name": "md-label-medium", "family": "md", "size": "type-12", "weight": 600, "use": "Typography.labelMedium: nav labels (500), provenance, metadata." }
+    ]
+  },
+  "spacing": {
+    "shared": [
+      { "name": "space-4", "value": 4, "use": "Icon-to-label gap inside chips." },
+      { "name": "space-8", "value": 8, "use": "Chip gaps, gap between stacked title and meta." },
+      { "name": "space-12", "value": 12, "use": "Grid gutter between artwork tiles, list row vertical padding." },
+      { "name": "space-16", "value": 16, "use": "Card inner padding, Android screen margin." },
+      { "name": "space-20", "value": 20, "use": "iOS screen margin." },
+      { "name": "space-24", "value": 24, "use": "Guide card padding, gap between sections." },
+      { "name": "space-32", "value": 32, "use": "Gap above section headers." },
+      { "name": "space-48", "value": 48, "use": "Empty-state top inset, end-of-list breathing room." }
+    ],
+    "semantic": [
+      { "name": "screen-margin", "ios": "space-20", "md": "space-16", "use": "Space between the screen edge and the content." }
+    ]
+  },
+  "radius": {
+    "ios": [
+      { "name": "ios-radius-tile", "value": 20, "use": "iOS artwork tiles and settings groups." },
+      { "name": "ios-radius-card", "value": 24, "use": "iOS Guide card, banners, AI status cards." },
+      { "name": "ios-radius-hero", "value": 30, "use": "iOS Today's pick hero." },
+      { "name": "ios-radius-sheet", "value": 34, "use": "iOS sheets and the tab bar capsule's outer container." },
+      { "name": "ios-radius-pill", "value": 9999, "use": "iOS capsules: chips, search field, glass buttons, tab bar (.capsule)." }
+    ],
+    "md": [
+      { "name": "md-shape-extra-small", "value": 4, "use": "Shapes.extraSmall: tooltips, inner tags." },
+      { "name": "md-shape-small", "value": 8, "use": "Shapes.small: filter chips, inner corners of a connected button group." },
+      { "name": "md-shape-medium", "value": 12, "use": "Shapes.medium: small corners of the asymmetric artwork tile, footers." },
+      { "name": "md-shape-large", "value": 16, "use": "Shapes.large: settings cards, banners." },
+      { "name": "md-shape-large-increased", "value": 20, "use": "Shapes.largeIncreased: AI status cards." },
+      { "name": "md-shape-extra-large", "value": 28, "use": "Shapes.extraLarge: Guide card, search bar, Today's pick hero." },
+      { "name": "md-shape-extra-large-increased", "value": 32, "use": "Shapes.extraLargeIncreased: bottom sheets." },
+      { "name": "md-shape-artwork-tile", "value": 40, "use": "Large corners of the asymmetric artwork tile; the small ones use md-shape-medium. Not a Material shape role." },
+      { "name": "md-shape-extra-extra-large", "value": 48, "use": "Shapes.extraExtraLarge: the expressive empty-state illustration frame." },
+      { "name": "md-shape-full", "value": 9999, "use": "CircleShape / full: buttons, nav pill indicator, FAB-like round buttons." }
+    ]
+  },
+  "size": {
+    "ios": [
+      { "name": "target-ios", "value": 44, "use": "Minimum iOS hit area (HIG)." }
+    ],
+    "md": [
+      { "name": "target-md", "value": 48, "use": "Minimum Android touch target (M3)." }
+    ],
+    "semantic": [
+      { "name": "touch-target", "ios": "target-ios", "md": "target-md", "use": "Smallest hit area." }
+    ]
+  }
+}

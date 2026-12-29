@@ -1,8 +1,31 @@
 # Design tokens
 
-Generated from the Muse Design System on 28 Dec 2026. Change a value there first, then here. Kotlin and Swift versions: [theme-code.md](theme-code.md).
+<!-- Generated from design-tokens/muse.tokens.json by ./gradlew generateDesignTokens. Do not edit. -->
 
-Rules that hold everywhere are in [README.md](README.md).
+Generated from [`muse.tokens.json`](../../design-tokens/muse.tokens.json). Change a value there, run `./gradlew generateDesignTokens`, then bring the Muse Design System in line. Why: [ADR 0008](../adr/0008-generated-design-tokens.md).
+
+Rules that hold everywhere are in [README.md](README.md). How themes use these: [theme-code.md](theme-code.md).
+
+## Semantic names
+
+| Name | iOS | Android | Use |
+| --- | --- | --- | --- |
+| `background` | `ios-bg` | `md-background` | Screen ground. |
+| `text-primary` | `ios-text` | `md-on-surface` | Titles and body text. |
+| `text-secondary` | `ios-secondary` | `md-on-surface-variant` | Artist names, metadata, inactive tabs. |
+| `ai-text` | `ios-ai` | `md-tertiary` | AI amber for text and icons: provenance, sparkle, streaming caret. |
+| `ai-fill` | `ios-ai-fill` | `md-tertiary-container` | Fill of the Guide button. |
+| `on-ai` | `ios-on-ai` | `md-on-tertiary-container` | Label and icon on ai-fill. |
+| `ai-container` | `ios-ai-tint-fill` | `md-tertiary-container` | Ground of 'Understood as' chips and AI status rows. |
+| `on-ai-container` | `ios-ai` | `md-on-tertiary-container` | Text and icons on ai-container. |
+| `title-large` | `ios-large-title` | `md-display` | Screen titles. |
+| `title-artwork` | `ios-detail-title` | `md-hero-title` | Artwork title on Detail. |
+| `title-section` | `ios-section` | `md-headline` | Section headers and empty-state titles. |
+| `body` | `ios-body` | `md-body` | Guide text and descriptions. |
+| `screen-margin` | `space-20` | `space-16` | Space between the screen edge and the content. |
+| `touch-target` | `target-ios` | `target-md` | Smallest hit area. |
+
+Code uses these names. A platform token that has a semantic name is not generated under its own name.
 
 ## iOS colors
 
@@ -42,32 +65,32 @@ Rules that hold everywhere are in [README.md](README.md).
 | `md-on-primary` | `#FFFFFF` | `#003353` | onPrimary: labels on md-primary (6.5:1). Dark: 7.7:1. |
 | `md-primary-container` | `#CEE5FF` | `#0D4A73` | primaryContainer: tonal buttons, nav pill indicator, selected filter chips. |
 | `md-on-primary-container` | `#001D33` | `#CEE5FF` | onPrimaryContainer: labels and icons on md-primary-container (13.3:1). Dark: 7.3:1. |
-| `md-tertiary` | `#7A5900` | `#F1C06A` | tertiary = AI amber role: caret, provenance icon, AI text on md-guide-surface (5.9:1). Locked: never re-seeded. Dark: 9.3:1 on md-guide-surface. |
-| `md-on-tertiary` | `#FFFFFF` | `#402D00` | onTertiary: label on a md-tertiary fill (6.5:1). Derived from the same seed scheme (M3 default for tone 40), not in the screen spec. Dark: 7.8:1. |
+| `md-tertiary` | `#7A5200` | `#F2C46D` | tertiary = AI amber role: caret, provenance icon, AI text on md-guide-surface (6.4:1). Same amber as ios-ai. Locked: never re-seeded. Dark: 9.6:1 on md-guide-surface. |
+| `md-on-tertiary` | `#FFFFFF` | `#402D00` | onTertiary: label on a md-tertiary fill (6.9:1). M3 default for tone 40, not in the screen spec. Dark: 8.1:1. |
 | `md-tertiary-container` | `#FFDEA6` | `#5C4300` | tertiaryContainer: interpreted 'Understood as' chips, AI ready rows, the Guide button. |
 | `md-on-tertiary-container` | `#261900` | `#FFDEA6` | onTertiaryContainer: text and icons on md-tertiary-container (13.3:1). Dark: 7.2:1. |
-| `md-guide-surface` | `#FFF4E2` | `#2A2314` | Custom role: Guide card ground. Text on it: md-on-surface (15.7:1), md-on-surface-variant (8.6:1), md-tertiary (5.9:1). |
+| `md-guide-surface` | `#FFF4E2` | `#2A2314` | Custom role: Guide card ground. Text on it: md-on-surface (15.7:1), md-on-surface-variant (8.6:1), md-tertiary (6.4:1). |
 | `md-error` | `#BA1A1A` | `#FFB4AB` | error: failed states' icon and Retry text (5.0:1 on md-error-container, 6.2:1 on background). Dark: 5.5:1 on md-error-container. |
 | `md-error-container` | `#FFDAD6` | `#93000A` | errorContainer: error footer and failed-model rows; text md-on-surface on it (13.2:1). |
 
 ## Type
 
-| Style | Family | Size / line | Weight | Use |
-| --- | --- | --- | --- | --- |
-| `ios-large-title` | Instrument Serif | 44 / 48 | 400 | Screen titles (Discover, Favorites, Settings). Font.museLargeTitle. |
-| `ios-detail-title` | Instrument Serif | 38 / 42 | 400 | Artwork title on Detail. |
-| `ios-section` | Instrument Serif | 26 / 30 | 400 | Section headers, empty-state titles, Guide card title. |
-| `ios-body` | SF Pro | 16 / 24 | 400 | Guide text, descriptions. SF Pro in code (Inter in mocks). |
-| `ios-subhead` | SF Pro | 14 / 20 | 400 | Artist and date lines, row values, chip labels (600 for chips). |
-| `ios-caption` | SF Pro | 12 / 16 | 400 | Source lines, footers, tab labels (500). |
-| `ios-eyebrow` | SF Pro | 11 / 14 | 600 | Uppercase labels above titles and the AI provenance label. Line height 14px is a design-system choice. |
-| `md-display` | Instrument Serif | 50 / 52 | 400 | Typography.displayLarge: screen titles in the large top app bar. |
-| `md-hero-title` | Instrument Serif | 30 / 34 | 400 | Typography.headlineLarge: Today's pick and Detail title. |
-| `md-headline` | Instrument Serif | 28 / 32 | 400 | Typography.headlineMedium: section headers, empty-state titles. |
-| `md-body` | Roboto Flex | 16 / 24 | 400 | Typography.bodyLarge: Guide text, descriptions. |
-| `md-title-medium` | Roboto Flex | 16 / 24 | 600 | Typography.titleMedium: tile titles, list rows, card titles. |
-| `md-label-large` | Roboto Flex | 14 / 20 | 500 | Typography.labelLarge: buttons, chips (600 when selected). |
-| `md-label-medium` | Roboto Flex | 12 / 16 | 600 | Typography.labelMedium: nav labels (500), provenance, metadata. |
+| Style | Family | Size / line | Weight | Tracking | Use |
+| --- | --- | --- | --- | --- | --- |
+| `ios-large-title` | Instrument Serif | 44 / 48 | 400 | 0.0 | Screen titles (Discover, Favorites, Settings). Font.museLargeTitle. |
+| `ios-detail-title` | Instrument Serif | 38 / 42 | 400 | 0.0 | Artwork title on Detail. |
+| `ios-section` | Instrument Serif | 26 / 30 | 400 | 0.0 | Section headers, empty-state titles, Guide card title. |
+| `ios-body` | SF Pro | 16 / 24 | 400 | 0.0 | Guide text, descriptions. SF Pro in code (Inter in mocks). |
+| `ios-subhead` | SF Pro | 14 / 20 | 400 | 0.0 | Artist and date lines, row values, chip labels (600 for chips). |
+| `ios-caption` | SF Pro | 12 / 16 | 400 | 0.0 | Source lines, footers, tab labels (500). |
+| `ios-eyebrow` | SF Pro | 11 / 14 | 600 | 1.4 | Uppercase labels above titles and the AI provenance label. Line height 14px is a design-system choice. |
+| `md-display` | Instrument Serif | 50 / 52 | 400 | 0.0 | Typography.displayLarge: screen titles in the large top app bar. |
+| `md-hero-title` | Instrument Serif | 30 / 34 | 400 | 0.0 | Typography.headlineLarge: Today's pick and Detail title. |
+| `md-headline` | Instrument Serif | 28 / 32 | 400 | 0.0 | Typography.headlineMedium: section headers, empty-state titles. |
+| `md-body` | Roboto Flex | 16 / 24 | 400 | 0.0 | Typography.bodyLarge: Guide text, descriptions. |
+| `md-title-medium` | Roboto Flex | 16 / 24 | 600 | 0.0 | Typography.titleMedium: tile titles, list rows, card titles. |
+| `md-label-large` | Roboto Flex | 14 / 20 | 500 | 0.0 | Typography.labelLarge: buttons, chips (600 when selected). |
+| `md-label-medium` | Roboto Flex | 12 / 16 | 600 | 0.0 | Typography.labelMedium: nav labels (500), provenance, metadata. |
 
 ## Spacing (pt / dp)
 
@@ -98,6 +121,7 @@ Rules that hold everywhere are in [README.md](README.md).
 | `md-shape-large-increased` | 20 | Shapes.largeIncreased: AI status cards. |
 | `md-shape-extra-large` | 28 | Shapes.extraLarge: Guide card, search bar, Today's pick hero. |
 | `md-shape-extra-large-increased` | 32 | Shapes.extraLargeIncreased: bottom sheets. |
+| `md-shape-artwork-tile` | 40 | Large corners of the asymmetric artwork tile; the small ones use md-shape-medium. Not a Material shape role. |
 | `md-shape-extra-extra-large` | 48 | Shapes.extraExtraLarge: the expressive empty-state illustration frame. |
 | `md-shape-full` | 9999 | CircleShape / full: buttons, nav pill indicator, FAB-like round buttons. |
 

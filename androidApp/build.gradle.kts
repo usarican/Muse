@@ -42,3 +42,8 @@ dependencies {
     implementation(libs.coil.network.okhttp)
     implementation(libs.koin.android)
 }
+
+// The app never builds with token files that are behind design-tokens/muse.tokens.json.
+tasks.named("preBuild") {
+    dependsOn(":checkDesignTokens")
+}

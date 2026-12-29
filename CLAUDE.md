@@ -25,6 +25,8 @@ This file holds only what applies to every task. Details are in `docs/`: open th
 ./gradlew :androidApp:assembleDebug            # Android app
 ./gradlew testAndroidHostTest                  # shared tests, every module
 ./gradlew :sharedLogic:iosSimulatorArm64Test   # iOS side of shared code, macOS only
+./gradlew generateDesignTokens                 # after a change in design-tokens/muse.tokens.json
+./gradlew -p build-logic test                  # tests of the build itself, when build-logic changes
 ```
 
 The iOS app is built from `iosApp/` in Xcode.

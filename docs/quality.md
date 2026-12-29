@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | Shared | kotlin.test, Turbine, Ktor `MockEngine`, in-memory Room | Repositories, cache age, paging, ViewModels, AI fallbacks |
 | iOS wrappers | Swift Testing | State arrives, `deinit` cancels |
+| Build | kotlin.test in `build-logic` | Token generator |
 | Android UI | Compose UI test | Screen states, navigation |
 | iOS UI | XCUITest | Main flows |
 
@@ -22,7 +23,7 @@ detekt and ktlint for Kotlin, SwiftLint and SwiftFormat for Swift. Set up in T5 
 
 | When | Runner | Steps |
 | --- | --- | --- |
-| Every PR | Ubuntu | detekt + ktlint → shared tests → `assembleDebug` → coverage |
+| Every PR | Ubuntu | detekt + ktlint → `checkDesignTokens` → `build-logic` tests → shared tests → `assembleDebug` → coverage |
 | PR that changes iOS or shared code | macOS | SwiftLint → `xcodebuild test` |
 | `main` | macOS | iOS build |
 | Release tag | Ubuntu | APK on GitHub Releases |
