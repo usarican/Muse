@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialExpressiveTheme
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,38 +17,42 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.unit.dp
-import com.ibrahimutkusarican.muse.core.design.AndroidDimens
-import com.ibrahimutkusarican.muse.core.design.Spacing
 
-private val LocalMuseExtraColors = staticCompositionLocalOf<MuseExtraColors> {
+private val LocalThemeColors = staticCompositionLocalOf<ThemeColors> {
     error("No MuseTheme above this composable")
 }
 
-/** Turns the tokens in `core:design` into a Material theme. Every screen and preview sits inside it. */
+/** The one place to read design values from. iOS has the same names. */
+object MuseTheme {
+    /** Composable, because the colors depend on light, dark and, on Detail, the artwork. */
+    val colors: ThemeColors
+        @Composable @ReadOnlyComposable
+        get() = LocalThemeColors.current
+    val typography = ThemeTypography
+    val dimens = ThemeDimens
+    val shapes: Shapes = ThemeShapes
+}
+
+/**
+ * Every screen and preview sits inside this. It also hands the same values to `MaterialTheme`,
+ * so that Material's own components match.
+ */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun MuseTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    val colorScheme = remember(darkTheme) { museColorScheme(darkTheme) }
-    val extraColors = remember(darkTheme) { museExtraColors(darkTheme) }
-    CompositionLocalProvider(LocalMuseExtraColors provides extraColors) {
+    val colors = remember(darkTheme) { themeColors(darkTheme) }
+    val colorScheme = remember(colors, darkTheme) { colors.toColorScheme(darkTheme) }
+    CompositionLocalProvider(LocalThemeColors provides colors) {
         MaterialExpressiveTheme(
             colorScheme = colorScheme,
-            shapes = MuseShapes,
-            typography = MuseTypography,
+            shapes = ThemeShapes,
+            typography = MaterialTypography,
             content = content,
         )
     }
-}
-
-/** What Material has no place for. The rest is in [MaterialTheme]. */
-object MuseTheme {
-    val extraColors: MuseExtraColors
-        @Composable @ReadOnlyComposable
-        get() = LocalMuseExtraColors.current
 }
 
 @PreviewLightDark
@@ -57,19 +61,19 @@ private fun MuseThemePreview() {
     MuseTheme {
         Surface {
             Column(
-                modifier = Modifier.padding(AndroidDimens.screenMargin.dp),
-                verticalArrangement = Arrangement.spacedBy(Spacing.space16.dp),
+                modifier = Modifier.padding(MuseTheme.dimens.screenMargin),
+                verticalArrangement = Arrangement.spacedBy(MuseTheme.dimens.space16),
             ) {
-                Text("Discover", style = MaterialTheme.typography.displayLarge)
-                Text("The Bedroom", style = MaterialTheme.typography.headlineLarge)
-                Text("Vincent van Gogh · 1889", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Discover", style = MuseTheme.typography.titleLarge)
+                Text("The Bedroom", style = MuseTheme.typography.titleArtwork)
+                Text("Vincent van Gogh · 1889", color = MuseTheme.colors.textSecondary)
                 Text(
                     text = "On device",
                     modifier = Modifier
-                        .background(MuseTheme.extraColors.guideSurface, MaterialTheme.shapes.extraLarge)
-                        .padding(Spacing.space24.dp),
-                    color = MaterialTheme.colorScheme.tertiary,
-                    style = MaterialTheme.typography.labelMedium,
+                        .background(MuseTheme.colors.guideSurface, MuseTheme.shapes.extraLarge)
+                        .padding(MuseTheme.dimens.space24),
+                    color = MuseTheme.colors.aiText,
+                    style = MuseTheme.typography.labelMedium,
                 )
             }
         }

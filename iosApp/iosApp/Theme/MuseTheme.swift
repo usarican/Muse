@@ -1,42 +1,40 @@
 import SwiftUI
 
-/// The root of the app and of every preview sits inside this, like `MuseTheme { }` in Compose.
-///
-/// Colors and fonts are not passed down through `@Environment`: they are the same everywhere,
-/// and a SwiftUI color follows light and dark by itself.
-private struct MuseTheme: ViewModifier {
-    let colorScheme: ColorScheme?
-
-    func body(content: Content) -> some View {
-        content
-            .font(.museBody)
-            .foregroundStyle(Color.museText)
-            .tint(Color.museText)
-            .background(Color.museBackground.ignoresSafeArea())
-            .preferredColorScheme(colorScheme)
-    }
+/// The one place to read design values from. Android has the same names.
+enum MuseTheme {
+    static let colors = Colors()
+    static let typography = Typography()
+    static let dimens = Dimens()
+    static let shapes = Shapes()
 }
 
 extension View {
+    /// Put this once on the root of the app and of every preview. It sets what a view gets
+    /// when it asks for nothing: font, text color, tint, background, and light or dark.
+    ///
     /// - Parameter colorScheme: the person's choice in Settings. `nil` follows the system.
     func museTheme(_ colorScheme: ColorScheme? = nil) -> some View {
-        modifier(MuseTheme(colorScheme: colorScheme))
+        font(MuseTheme.typography.body)
+            .foregroundStyle(MuseTheme.colors.textPrimary)
+            .tint(MuseTheme.colors.textPrimary)
+            .background(MuseTheme.colors.background.ignoresSafeArea())
+            .preferredColorScheme(colorScheme)
     }
 }
 
 private struct MuseThemeSample: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: MuseSpacing.space16) {
-            Text("Discover").font(.museTitleLarge)
-            Text("The Bedroom").font(.museTitleArtwork)
-            Text("Vincent van Gogh · 1889").foregroundStyle(Color.museTextSecondary)
+        VStack(alignment: .leading, spacing: MuseTheme.dimens.space16) {
+            Text("Discover").font(MuseTheme.typography.titleLarge)
+            Text("The Bedroom").font(MuseTheme.typography.titleArtwork)
+            Text("Vincent van Gogh · 1889").foregroundStyle(MuseTheme.colors.textSecondary)
             Text("On device")
                 .museEyebrow()
-                .foregroundStyle(Color.museOnAIContainer)
-                .padding(MuseSpacing.space24)
-                .background(Color.museAIContainer, in: .rect(cornerRadius: MuseRadius.card))
+                .foregroundStyle(MuseTheme.colors.onAiContainer)
+                .padding(MuseTheme.dimens.space24)
+                .background(MuseTheme.colors.aiContainer, in: MuseTheme.shapes.card)
         }
-        .padding(MuseSpacing.screenMargin)
+        .padding(MuseTheme.dimens.screenMargin)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }

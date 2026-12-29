@@ -2,30 +2,28 @@
 
 The themes are code now: `androidApp/src/main/kotlin/…/theme/` and `iosApp/iosApp/Theme/`. This file keeps only the drafts that are not in them yet. **Not compiled**: T9 and T10 fix each one against the real APIs, move it into the code and delete it here.
 
+Both platforms read design values the same way:
+
 | | Android | iOS |
 | --- | --- | --- |
 | Wrap the app or a preview | `MuseTheme { … }` | `.museTheme()` |
-| Color | `MaterialTheme.colorScheme.primary` | `Color.museText` |
-| Color without a Material role | `MuseTheme.extraColors.guideSurface` | – |
-| Text style | `MaterialTheme.typography.displayLarge` | `Font.museTitleLarge` |
-| Corner | `MaterialTheme.shapes.large` | `MuseRadius.card` |
-| Gap | `Spacing.space16.dp` | `MuseSpacing.space16` |
+| Color | `MuseTheme.colors.textPrimary` | the same |
+| Text style | `MuseTheme.typography.titleLarge` | the same |
+| Gap or size | `MuseTheme.dimens.space16` | the same |
+| Corner | `MuseTheme.shapes.large` | `MuseTheme.shapes.card` |
+
+The names are those in `core:design`. Values that only one platform has, such as `guideSurface` or `glassBg`, exist only there.
+
+**`MaterialTheme` on Android.** `MuseTheme` also fills it, so that Material's own components match. Our code reads `MuseTheme`, not `MaterialTheme`: one color has two names there (`textPrimary` is `onSurface`), and `titleLarge` is a different style.
 
 **Why only Android passes the theme down.** Compose colors are fixed values, and Detail changes them with the artwork, so they travel in a `CompositionLocal`. The SwiftUI counterpart is `@Environment` with an `@Entry` in `EnvironmentValues`, not a global variable. iOS does not need it: a dynamic `UIColor` follows light and dark by itself, and nothing changes per screen. If that changes, add an `@Entry`.
 
 ## Android, for T9
 
 ```kotlin
-// Detail: colors from the artwork. AI roles never follow it.
-fun ColorScheme.withLockedAi(base: ColorScheme) = copy(
-    tertiary = base.tertiary,
-    onTertiary = base.onTertiary,
-    tertiaryContainer = base.tertiaryContainer,
-    onTertiaryContainer = base.onTertiaryContainer,
-)
-val scheme = remember(seed, dark) {
-    (seed?.let { dynamicSchemeFrom(it, dark) } ?: base).withLockedAi(base) // e.g. materialkolor
-}
+// Detail: only the primary colors follow the artwork, so the AI colors stay locked.
+// MuseTheme builds the Material scheme from these, so both change together.
+val colors = base.copy(primary = …, onPrimary = …, primaryContainer = …, onPrimaryContainer = …) // e.g. materialkolor
 
 // Reduced motion: ANIMATOR_DURATION_SCALE == 0f
 motionScheme = if (reduceMotion) MotionScheme.standard() else MotionScheme.expressive()
@@ -54,12 +52,12 @@ Button("Save", systemImage: "heart") { toggle() }
 
 Button("Guide", systemImage: "sparkles") { openGuide() }
     .buttonStyle(.glassProminent)
-    .tint(Color.museAIFill)
-    .foregroundStyle(Color.museOnAI)
+    .tint(MuseTheme.colors.aiFill)
+    .foregroundStyle(MuseTheme.colors.onAi)
 
 Image(systemName: "heart.fill")
     .padding(12)
-    .foregroundStyle(Color.museFavoriteOnArt)
+    .foregroundStyle(MuseTheme.colors.favoriteOnArt)
     .glassEffect(.regular, in: .circle)   // over art only
 
 // Root: glass tab bar, separate search tab.
