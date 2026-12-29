@@ -2,6 +2,7 @@
 Read: `architecture.md`, all of `specs/`
 
 - Five ViewModels, `toFooter()`, `DataError` and `GuideError` → `UiText`.
+- Two things in the specs have no repository yet: today's pick (`specs/discover.md`) and the cache size (`specs/settings.md`). Add them to `core:data` here.
 - `ViewModelProvider` and `PagedArtworks` in `sharedLogic` come with T11, not here.
 
 Done when:
