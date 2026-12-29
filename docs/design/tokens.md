@@ -34,10 +34,47 @@ Most names are the same without the prefix: `ios-hairline` is `IosColors.hairlin
 
 `ios-tertiary` is `IosColors.textTertiary`, so that nobody takes it for Material's amber `tertiary`.
 
-## Changing one
+## Using one
 
-1. Change it in `core:design`. A new role for both platforms goes into the interface first.
-2. Run `./gradlew :core:design:testAndroidHostTest`: it checks that text stays readable.
-3. Make the same change in the Muse Design System.
+```kotlin
+Text(title, color = MuseTheme.colors.textPrimary, style = MuseTheme.typography.titleLarge)
+```
+```swift
+Text(title).foregroundStyle(MuseTheme.colors.textPrimary).font(MuseTheme.typography.titleLarge)
+```
+
+- Use a role for its meaning, not because its color happens to fit. `aiText` is for AI content only.
+- A size that belongs to one component, such as an icon inside a button, still comes from a `space…` value if one fits. If none fits, add a token.
+- Only the theme files import `core:design` tokens, and on iOS only they import `SharedLogic`.
+
+## Adding one
+
+First look for a role that already has this meaning. Two names for one meaning is how values drift apart.
+
+**1. The value, in `core:design`.** Write a KDoc line that says what it is for.
+
+| It is for | Put it in |
+| --- | --- |
+| Both platforms | the interface (`MuseColors`, `MuseType`, `MuseDimens`) and both objects. The build fails until both have it |
+| One platform | only that platform's object |
+| A gap, the same on both | `Spacing` |
+| A corner | `IosRadius` or `AndroidRadius` |
+
+**2. The theme, on each platform that has it.** Keep the name from step 1.
+
+| | Android, `androidApp/…/theme/` | iOS, `iosApp/iosApp/Theme/` |
+| --- | --- | --- |
+| Color | `ThemeColors.kt`: the property, and its line in `themeColors()`. If a Material component should use it too, its role in `toColorScheme()` | `ThemeColors.swift`: one `let` |
+| Text style | `ThemeTypography.kt`: one `val`. If it replaces a Material style, its line in `MaterialTypography` | `ThemeTypography.swift`: one `let`, relative to a system text style so that it scales |
+| Gap or size | `ThemeDimens.kt`: one `val` | `ThemeDimens.swift`: one `let` in `Dimens` |
+| Corner | `ThemeDimens.kt`: its slot in `ThemeShapes`. Material has a fixed set of slots, so any other corner gets its own `val` in that file | `ThemeDimens.swift`: one `let` in `Shapes` |
+
+The compiler does not notice a forgotten iOS theme line, only a missing value in step 1.
+
+**3. The test.** A color that carries text, or that text sits on, gets a line in `ContrastTest`. Run `./gradlew :core:design:testAndroidHostTest`.
+
+**4. The design.** Make the same change in the Muse Design System. If its name differs there, add it to the table above.
+
+To change a value, only steps 1, 3 and 4 apply.
 
 Rules that hold everywhere are in [README.md](README.md). How themes use the tokens: [theme-code.md](theme-code.md).

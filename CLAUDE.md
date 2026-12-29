@@ -16,6 +16,7 @@ This file holds only what applies to every task. Details are in `docs/`: open th
 | touch the Guide or smart search | `docs/on-device-ai.md` |
 | write a test, change lint or CI | `docs/quality.md` |
 | build or change a screen | `docs/specs/<screen>.md`, `docs/design/README.md` |
+| add or change a color, text style or size | `docs/design/tokens.md` |
 | wonder why something is the way it is | `docs/adr/README.md` |
 | work with agents, branches and PRs | `docs/workflow.md` |
 
@@ -41,6 +42,7 @@ The iOS app is built from `iosApp/` in Xcode.
 8. Every error state offers a retry.
 9. Tests use fakes, not a mocking library.
 10. The repo is public: no keys, tokens or personal contact details in code, docs or logs.
+11. UI code reads colors, text styles, sizes and corners only from `MuseTheme`, on both platforms. No literals, and no `MaterialTheme.colorScheme` or `.typography` outside the theme files. A missing value is added first: `docs/design/tokens.md`.
 
 ## Done means
 
