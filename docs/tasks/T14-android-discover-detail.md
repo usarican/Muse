@@ -1,5 +1,5 @@
 # T14 · Android Discover and Detail
-Also sets up Navigation 3 and the tab structure, so it merges before T15.
+Also sets up Navigation 3 and the tab structure, so it merges before T15. The root also gets the `SnackbarHost` for `MessageCenter`: [architecture.md](../architecture.md#messages).
 
 Read: the specs for these screens, `design/README.md` and the matching screens in `design/screens/`.
 

@@ -24,6 +24,7 @@ Settings are not in Room: they are in a DataStore file, `settings.preferences_pb
 | `works` | work | Stored once, however many lists it is in |
 | `page_meta` | query | See the paging rules. Deleting it empties the list |
 | `page_works` | work in a list | Keeps the order. A work is in a list once |
+| `todays_pick` | – | At most one: the day and the work on top of Discover |
 | `favorites` | favorite | SQLite refuses to delete a work that is in here |
 | `recent_searches` | search text | Not part of the cache |
 
@@ -39,9 +40,9 @@ Settings are not in Room: they are in a DataStore file, `settings.preferences_pb
 | `ArtworkRemoteMediator` | `core:data` | Loads a page, writes it to Room |
 | `PagingSource` | `core:database` | Reads saved works |
 | `Pager` | `core:data` | Joins both into `Flow<PagingData<Artwork>>` |
-| `toFooter()` | `presentation` | `CombinedLoadStates` → `Footer` |
+| `toFooter()` | `presentation` | `CombinedLoadStates` → `Footer`, which is part of the screen's state |
 | `collectAsLazyPagingItems()` | `androidApp` | Feeds the Compose list |
-| `PagedArtworks` | `sharedLogic`, `iosMain` | `PagingDataPresenter` → a plain list and `Footer` for SwiftUI |
+| `PagedArtworks` | `sharedLogic`, `iosMain` | `PagingDataPresenter` → a plain list for SwiftUI, and its load states for the ViewModel |
 
 ```kotlin
 sealed interface Footer {
@@ -54,14 +55,23 @@ sealed interface Footer {
 
 fun CombinedLoadStates.toFooter(savedAgo: UiText?): Footer
 
-class PagedArtworks(paging: Flow<PagingData<ArtworkUi>>, scope: CoroutineScope) {
+class PagedArtworks(
+    paging: Flow<PagingData<ArtworkUi>>,
+    scope: CoroutineScope,
+    onListChanged: (CombinedLoadStates, itemCount: Int) -> Unit,
+) {
     val items: StateFlow<List<ArtworkUi>>
-    val footer: StateFlow<Footer>
     fun onItemVisible(index: Int)
     fun retry()
     fun refresh()
 }
 ```
+
+**How a screen and its list talk.** Only the list on screen knows its load states, and only the ViewModel may decide what they mean:
+
+- Whenever the load states or the item count change, the screen sends them as `ListChanged`. The ViewModel turns them into `content`, `banner` and `footer`.
+- `RefreshList` and `RetryList` are effects. The screen answers them with `refresh()` and `retry()` on the list.
+- An empty list is "No results" only when the database says that the museum's answer was empty (`observeSavedList()`). Right after a load the list is empty for a moment too, because it has not read the new works yet.
 
 Rules:
 
@@ -95,6 +105,8 @@ sealed interface DataError {
 
 `core:network` maps Ktor exceptions, `core:database` maps SQLite ones with `toLocalDataError()`. `presentation` maps `DataError` to `UiText`. `CancellationException` is always rethrown.
 
+**Reading can fail too.** Every flow of a repository is a `Flow<DomainResult<…, DataError.Local>>`. A `Failure` is its last item, so a retry collects the flow again. In a paged list it is a `LoadState.Error`, as in rule 4. `MuseDatabase` also has a handler for the errors that Room throws in its own coroutines: without it, a damaged file crashes the app.
+
 Every connection problem that is not a timeout is `NoInternet`, also when the museum's server cannot be reached. An answer that is not JSON, such as a Wi-Fi login page, is `Serialization`.
 
 | Situation | What the user sees |
@@ -104,11 +116,14 @@ Every connection problem that is not a timeout is `NoInternet`, also when the mu
 | Saved data, no connection | Data stays, "Offline · showing saved works" |
 | Next page fails | Footer error with Retry, scroll position kept |
 | Search fails | Query and chips kept, Try again |
+| The database cannot be read | Full-screen error with Try again |
+| Saving something fails | A message, and the screen shows what is really saved |
 
 ## Required tests
 
 - Mediator returns `endOfPaginationReached` on the last page and at the 1,000 limit (a fake `ArtworkApi` + in-memory Room; `MockEngine` tests the real one in `core:network`).
 - `toFooter()` produces all five states.
 - No network with saved data gives `Offline`.
+- A database that cannot be read is a `Failure`, not an exception.
 - `PagedArtworks` asks for page 2 when the last item becomes visible.
 - Clearing the cache keeps favorites.

@@ -86,8 +86,12 @@ internal class MlKitArtGuide(private val model: NanoModel) : ArtGuide {
             }
         } catch (e: GenAiException) {
             // CheckedArtGuide turns every other exception into GuideError.Unknown.
-            if (e.errorCode !in BLOCKED) throw e
-            emit(GuideAnswer.Failed(GuideError.Blocked))
+            val reason = when (e.errorCode) {
+                in BLOCKED -> GuideError.Blocked
+                in QUOTA -> GuideError.QuotaExceeded
+                else -> throw e
+            }
+            emit(GuideAnswer.Failed(reason))
         }
     }
 
@@ -111,12 +115,17 @@ internal class MlKitArtGuide(private val model: NanoModel) : ArtGuide {
             GenAiException.ErrorCode.RESPONSE_PROCESSING_ERROR,
         )
 
-        fun Exception.asStatusFailure(): GuideAvailability =
-            if (this is GenAiException && errorCode in UNSUPPORTED) {
-                GuideAvailability.Unsupported
-            } else {
-                GuideAvailability.Failed(GuideError.Unknown)
-            }
+        /** Too many requests in a short time, or in a long one such as a day. Both pass by waiting. */
+        val QUOTA = setOf(
+            GenAiException.ErrorCode.BUSY,
+            GenAiException.ErrorCode.PER_APP_BATTERY_USE_QUOTA_EXCEEDED,
+        )
+
+        fun Exception.asStatusFailure(): GuideAvailability = when ((this as? GenAiException)?.errorCode) {
+            in UNSUPPORTED -> GuideAvailability.Unsupported
+            in QUOTA -> GuideAvailability.Failed(GuideError.QuotaExceeded)
+            else -> GuideAvailability.Failed(GuideError.Unknown)
+        }
 
         fun progress(bytes: Long, total: Long): Float =
             if (total <= 0) 0f else (bytes.toFloat() / total).coerceIn(0f, 1f)

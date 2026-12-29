@@ -44,9 +44,15 @@ class DataStoreSettingsRepositoryTest {
             assertSuccess(it.setThemeMode(ThemeMode.Dark))
             assertSuccess(it.setGuideEnabled(false))
             assertSuccess(it.setFavoriteSort(FavoriteSort.Artist))
+            assertSuccess(it.setDemoGuideOn(true))
         }
 
-        launchApp { assertEquals(Settings(ThemeMode.Dark, false, FavoriteSort.Artist), it.settings.first()) }
+        launchApp {
+            assertEquals(
+                Settings(ThemeMode.Dark, false, FavoriteSort.Artist, isDemoGuideOn = true),
+                it.settings.first(),
+            )
+        }
     }
 
     @Test

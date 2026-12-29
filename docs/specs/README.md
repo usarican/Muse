@@ -2,6 +2,8 @@
 
 [Discover](discover.md) · [Detail](detail.md) · [Search](search.md) · [Favorites](favorites.md) · [Settings](settings.md)
 
-A spec is the contract for one screen on both platforms. The types are a starting point: T13 may refine them, and after T13 they are frozen.
+A spec is the contract for one screen on both platforms.
 
-**Status: draft.** An agent wrote these from the decisions and the designs. Lines marked **Proposed** are defaults nobody has decided yet. Confirm or change them before T13.
+**Status: frozen since T13.** The types here match the code in `presentation`, and changing one is its own PR. The code has the details, in comments.
+
+Every ViewModel has the same shape: `state: StateFlow<State>`, `effects: Flow<Effect>` and `onIntent(intent)`. Text for the user is `UiText`, which each platform turns into words.

@@ -10,5 +10,6 @@
 | [0006](0006-on-device-ai.md) | AI on the device, no cloud model | Accepted |
 | [0007](0007-platform-native-design.md) | Platform design languages, one brand | Accepted |
 | [0008](0008-shared-design-tokens.md) | Design tokens in shared Kotlin | Accepted |
+| [0009](0009-message-center.md) | One `MessageCenter` for messages that outlive a screen | Accepted |
 
 A new ADR takes the next number and the same four headings. An accepted ADR is not rewritten. If the decision changes, a new one replaces it and the old one links to it.

@@ -3,7 +3,6 @@ package com.ibrahimutkusarican.muse.core.data
 import com.ibrahimutkusarican.muse.core.domain.DataError
 import com.ibrahimutkusarican.muse.core.domain.DomainResult
 import com.ibrahimutkusarican.muse.core.domain.FavoriteSort
-import kotlinx.coroutines.flow.first
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.time.Duration.Companion.seconds
@@ -18,7 +17,7 @@ class UserDataRepositoriesTest {
             assertSuccess(favorites.add(id))
             clock.advanceBy(1.seconds)
         }
-        val removed = favorites.observeFavorites(FavoriteSort.Recent).first()[1]
+        val removed = favorites.observeFavorites(FavoriteSort.Recent).firstValue()[1]
 
         assertSuccess(favorites.remove(removed.artwork.id))
         assertEquals(listOf(3L, 1L), favoriteIds())
@@ -30,7 +29,7 @@ class UserDataRepositoriesTest {
     @Test
     fun `a work that is not saved cannot be a favorite`() = dataTest {
         assertEquals(DomainResult.Failure(DataError.Local.Unknown), favorites.add(404))
-        assertEquals(false, favorites.observeIsFavorite(404).first())
+        assertEquals(false, favorites.observeIsFavorite(404).firstValue())
     }
 
     @Test
@@ -41,12 +40,12 @@ class UserDataRepositoriesTest {
         }
 
         val expected = listOf(5, 11, 10, 9, 8, 7, 6, 4, 3, 2).map { "search $it" }
-        assertEquals(expected, recentSearches.observeRecentSearches().first())
+        assertEquals(expected, recentSearches.observeRecentSearches().firstValue())
 
         assertSuccess(recentSearches.clear())
-        assertEquals(emptyList(), recentSearches.observeRecentSearches().first())
+        assertEquals(emptyList(), recentSearches.observeRecentSearches().firstValue())
     }
 
     private suspend fun DataTestScope.favoriteIds() =
-        favorites.observeFavorites(FavoriteSort.Recent).first().map { it.artwork.id }
+        favorites.observeFavorites(FavoriteSort.Recent).firstValue().map { it.artwork.id }
 }

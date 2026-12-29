@@ -20,7 +20,7 @@ Goal: two working days. Day 1 ends with frozen contracts, day 2 builds both UIs 
 | **Shared core** | | | | |
 | [T11](T11-swift-interop-spike.md) | Swift interop spike | T2, T4 | me + agent | ⏸ |
 | [T12](T12-core-data.md) | `core:data` | T6, T7 | agent | ✅ |
-| [T13](T13-presentation.md) | `presentation` | T8, T12 | agent | ⬜ |
+| [T13](T13-presentation.md) | `presentation` | T8, T12 | agent | ✅ |
 | **Screens** | | | | |
 | [T14](T14-android-discover-detail.md) | Android Discover and Detail | T9, T13 | agent | ⬜ |
 | [T15](T15-android-search-favorites-settings.md) | Android Search, Favorites, Settings | T9, T13 | agent | ⬜ |

@@ -10,20 +10,20 @@ Screens: `design/screens/{ios,android}/favorites*.webp`
 data class FavoritesState(
     val items: List<ArtworkUi>,
     val sort: FavoriteSort,          // Recent, Artist, Date
-    val isLoading: Boolean,
+    val content: Content,            // Loading, Ready, Error(UiText)
 )
-sealed interface FavoritesIntent { ChangeSort(sort); Remove(id); Undo; OpenArtwork(id); BrowseDiscover }
-sealed interface FavoritesEffect { ShowUndo(title); NavigateToDiscover; NavigateToDetail(id) }
+sealed interface FavoritesIntent { ChangeSort(sort); Remove(id); OpenArtwork(id); BrowseDiscover; Retry }
+sealed interface FavoritesEffect { NavigateToDiscover; NavigateToDetail(id) }
 ```
 
 ## Behavior
 
 - Reads Room only. No network, no paging.
 - Favorites are never removed by cache cleanup, and their images are kept too.
-- **Proposed:** removing one offers Undo.
-- Empty: "Start your own gallery", with a button to Discover.
+- Removing one offers Undo, through the [`MessageCenter`](../architecture.md#messages). It still works after the user has left the screen.
+- Empty (`Ready` without items): "Start your own gallery", with a button to Discover.
 - Sort defaults to Recent and is remembered.
-- **Proposed:** Recent is last saved first. Artist is A to Z by the name as the museum writes it, so "Vincent van Gogh" is under V. Date is the year of the work, oldest first. Works without an artist or a year come last.
+- Recent is last saved first. Artist is A to Z by the name as the museum writes it, so "Vincent van Gogh" is under V. Date is the year of the work, oldest first. Works without an artist or a year come last.
 
 ## Accepted when
 

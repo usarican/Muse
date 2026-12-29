@@ -15,7 +15,8 @@ internal class RoomRecentSearchRepository(
     private val clock: Clock,
 ) : RecentSearchRepository {
 
-    override fun observeRecentSearches(): Flow<List<String>> = recentSearchDao.observe()
+    override fun observeRecentSearches(): Flow<DomainResult<List<String>, DataError.Local>> =
+        recentSearchDao.observe().asResults()
 
     override suspend fun add(text: String): DomainResult<Unit, DataError.Local> {
         val query = text.trim()

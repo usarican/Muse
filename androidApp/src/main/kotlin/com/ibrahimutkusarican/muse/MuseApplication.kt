@@ -10,7 +10,7 @@ class MuseApplication : Application() {
         super.onCreate()
         startKoin {
             androidContext(this@MuseApplication)
-            modules(sharedModules() + artGuideModule)
+            modules(sharedModules() + artGuideModule + appModule)
         }
     }
 }

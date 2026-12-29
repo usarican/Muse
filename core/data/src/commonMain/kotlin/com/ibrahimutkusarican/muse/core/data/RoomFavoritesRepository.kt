@@ -18,15 +18,15 @@ internal class RoomFavoritesRepository(
 ) : FavoritesRepository {
 
     // distinctUntilChanged: Room also emits when a work that is not a favorite is saved.
-    override fun observeFavorites(sort: FavoriteSort): Flow<List<Favorite>> =
+    override fun observeFavorites(sort: FavoriteSort): Flow<DomainResult<List<Favorite>, DataError.Local>> =
         when (sort) {
             FavoriteSort.Recent -> favoriteDao.observeByRecent()
             FavoriteSort.Artist -> favoriteDao.observeByArtist()
             FavoriteSort.Date -> favoriteDao.observeByDate()
-        }.distinctUntilChanged().map { works -> works.map { it.toFavorite() } }
+        }.distinctUntilChanged().map { works -> works.map { it.toFavorite() } }.asResults()
 
-    override fun observeIsFavorite(id: Long): Flow<Boolean> =
-        favoriteDao.observeIsFavorite(id).distinctUntilChanged()
+    override fun observeIsFavorite(id: Long): Flow<DomainResult<Boolean, DataError.Local>> =
+        favoriteDao.observeIsFavorite(id).distinctUntilChanged().asResults()
 
     override suspend fun add(id: Long): DomainResult<Unit, DataError.Local> =
         localCall { favoriteDao.add(FavoriteEntity(id, favoritedAt = clock.now())) }

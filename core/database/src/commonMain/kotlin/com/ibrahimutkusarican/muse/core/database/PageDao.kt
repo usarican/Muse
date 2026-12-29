@@ -29,9 +29,14 @@ interface PageDao {
     @Query("SELECT * FROM page_meta WHERE `query` = :query")
     suspend fun meta(query: String): PageMetaEntity?
 
-    /** For "saved 2 hours ago". */
-    @Query("SELECT * FROM page_meta WHERE `query` = :query")
-    fun observeMeta(query: String): Flow<PageMetaEntity?>
+    /** Null if the list was never loaded. Its age and size come from the same moment. */
+    @Query(
+        """
+        SELECT cachedAt, (SELECT COUNT(*) FROM page_works WHERE page_works.`query` = page_meta.`query`) AS size
+        FROM page_meta WHERE `query` = :query
+        """,
+    )
+    fun observeSavedPages(query: String): Flow<SavedPages?>
 
     /** Saves the first page and drops what the list held before. */
     @Transaction

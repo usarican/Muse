@@ -11,6 +11,7 @@ val databaseModule: Module = module {
     single { get<MuseDatabase>().pageDao() }
     single { get<MuseDatabase>().favoriteDao() }
     single { get<MuseDatabase>().recentSearchDao() }
+    single { get<MuseDatabase>().todaysPickDao() }
 }
 
 /** Each platform decides where the file lives. */

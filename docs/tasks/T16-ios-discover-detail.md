@@ -1,5 +1,5 @@
 # T16 · iOS Discover and Detail ⏸
-Also sets up `TabView` and the wrappers, so it merges before T17.
+Also sets up `TabView` and the wrappers, so it merges before T17. The root also gets the overlay for `MessageCenter`: [architecture.md](../architecture.md#messages).
 
 Read: the specs for these screens, `design/README.md` and the matching screens in `design/screens/`.
 

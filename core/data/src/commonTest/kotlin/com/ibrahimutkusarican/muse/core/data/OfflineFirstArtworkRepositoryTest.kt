@@ -4,10 +4,12 @@ import app.cash.turbine.test
 import com.ibrahimutkusarican.muse.core.domain.ArtworkList
 import com.ibrahimutkusarican.muse.core.domain.DataError
 import com.ibrahimutkusarican.muse.core.domain.DomainResult
-import kotlinx.coroutines.flow.first
+import com.ibrahimutkusarican.muse.core.domain.FavoriteSort
+import kotlinx.coroutines.flow.toList
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -16,9 +18,9 @@ class OfflineFirstArtworkRepositoryTest {
     @Test
     fun `a work appears once it is loaded`() = dataTest {
         artworks.observeArtwork(7).test {
-            assertNull(awaitItem())
+            assertNull(awaitItem().value())
             assertSuccess(artworks.refreshArtwork(7))
-            assertEquals("Work 7", awaitItem()?.title)
+            assertEquals("Work 7", awaitItem().value()?.title)
         }
     }
 
@@ -42,13 +44,13 @@ class OfflineFirstArtworkRepositoryTest {
         api.error = DataError.Remote.NoInternet
 
         assertEquals(DomainResult.Failure(DataError.Remote.NoInternet), artworks.refreshArtwork(7))
-        assertEquals("Work 7", artworks.observeArtwork(7).first()?.title)
+        assertEquals("Work 7", artworks.observeArtwork(7).firstValue()?.title)
     }
 
     @Test
     fun `a list that was never loaded has no saved time`() = dataTest {
-        assertNull(artworks.observeSavedAt(ArtworkList.Discover).first())
-        assertNull(artworks.observeSavedAt(ArtworkList.Search(" ")).first())
+        assertNull(artworks.observeSavedList(ArtworkList.Discover).firstValue())
+        assertNull(artworks.observeSavedList(ArtworkList.Search(" ")).firstValue())
     }
 
     @Test
@@ -60,9 +62,34 @@ class OfflineFirstArtworkRepositoryTest {
 
         assertSuccess(artworks.clearCache())
 
-        assertNull(artworks.observeArtwork(1).first())
-        assertEquals("Work 2", artworks.observeArtwork(2).first()?.title)
-        assertEquals(true, favorites.observeIsFavorite(2).first())
-        assertEquals(listOf("monet"), recentSearches.observeRecentSearches().first())
+        assertNull(artworks.observeArtwork(1).firstValue())
+        assertEquals("Work 2", artworks.observeArtwork(2).firstValue()?.title)
+        assertEquals(true, favorites.observeIsFavorite(2).firstValue())
+        assertEquals(listOf("monet"), recentSearches.observeRecentSearches().firstValue())
+    }
+
+    @Test
+    fun `the cache size leaves favorites out and is zero after clearing`() = dataTest {
+        assertEquals(0, artworks.observeCacheSize().firstValue())
+        artworks.refreshArtwork(1)
+        artworks.refreshArtwork(2)
+        val both = artworks.observeCacheSize().firstValue()
+
+        favorites.add(2)
+        val one = artworks.observeCacheSize().firstValue()
+        artworks.clearCache()
+
+        assertTrue(one in 1..<both, "one: $one, both: $both")
+        assertEquals(0, artworks.observeCacheSize().firstValue())
+    }
+
+    @Test
+    fun `a database that cannot be read is a failure and not an exception`() = dataTest {
+        breakWorks()
+        val failure = DomainResult.Failure(DataError.Local.Unknown)
+
+        assertEquals(listOf(failure), artworks.observeArtwork(1).toList())
+        assertEquals(listOf(failure), artworks.observeCacheSize().toList())
+        assertEquals(listOf(failure), favorites.observeFavorites(FavoriteSort.Recent).toList())
     }
 }

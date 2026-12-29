@@ -49,6 +49,9 @@ enum class GuideError {
     /** The model's safety filter refused. */
     Blocked,
     EmptyAnswer,
+
+    /** The device allows no more answers for now. Only waiting helps, so never retry it automatically. */
+    QuotaExceeded,
     Unknown,
 }
 
