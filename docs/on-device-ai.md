@@ -12,7 +12,8 @@ Why on the device: [ADR 0006](adr/0006-on-device-ai.md). The app is complete wit
 ```kotlin
 interface ArtGuide {
     val availability: StateFlow<GuideAvailability>
-    fun explain(record: ArtworkRecord, style: GuideStyle): Flow<String>
+    suspend fun prepare()
+    fun explain(record: ArtworkRecord, style: GuideStyle): Flow<GuideAnswer>
     suspend fun interpret(query: String): SearchIntent?
 }
 
@@ -22,9 +23,19 @@ sealed interface GuideAvailability {
     data object Unsupported : GuideAvailability
     data class Failed(val reason: GuideError) : GuideAvailability
 }
+
+sealed interface GuideAnswer {
+    data class Text(val text: String) : GuideAnswer
+    data class Failed(val reason: GuideError) : GuideAnswer
+}
 ```
 
-`GuideError` is a small enum in `core:ai`. `presentation` maps it to `UiText`, because `core:ai` must not depend on `presentation`. `ArtworkRecord` and `SearchIntent` (color, mood, subject, period, keywords) live in `core:domain`.
+- **`GuideAnswer`, not `String`:** a `Flow<String>` can only report a failure by throwing, and exceptions must not reach a ViewModel. `Failed` is always the last item, and text sent before it stays valid.
+- **`Text` holds the whole answer so far.** Foundation Models streams it that way. ML Kit streams pieces, so the Android `ArtGuide` joins them.
+- **`prepare()`** checks the device and downloads the model if needed. Before the first call the state is `Unsupported`. "Try again" after a failed download calls it again.
+- **`CheckedArtGuide`** wraps the platform's `ArtGuide`. It asks the model only when it is `Ready`, checks the output, and turns exceptions into `GuideError` (or null for search). Koin must provide the wrapped one, never the platform's own.
+
+`GuideError` is a small enum in `core:ai`. `presentation` maps it to `UiText`, because `core:ai` must not depend on `presentation`. `ArtworkRecord` and `SearchIntent` (color, mood, subject, period, keywords) live in `core:domain`. `ArtworkRecord` holds plain text, so whoever builds it removes HTML first.
 
 ## Platforms
 
@@ -32,7 +43,7 @@ sealed interface GuideAvailability {
 | --- | --- | --- |
 | Model | Gemini Nano | Apple's on-device model |
 | API | ML Kit GenAI Prompt API | Foundation Models |
-| Structured output | Ask for JSON, parse with kotlinx.serialization | `@Generable` |
+| Structured output | Ask for JSON, read it with `parseSearchIntent()` | `@Generable` |
 | Written in | Kotlin, `androidApp` | Swift, passed to `initKoin()` |
 
 ## Fallbacks
@@ -42,14 +53,15 @@ sealed interface GuideAvailability {
 | `Ready` | Streams | Chips |
 | `Downloading` | Progress | Keywords |
 | `Unsupported` | Tab hidden, one-line note | Keywords |
-| `Failed` | Museum's description + Try again | Keywords |
+| `Failed` | Museum's description + Try again (`prepare()`) | Keywords |
 | `interpret()` returns null | – | The query is used as keywords |
 
 ## Prompt rules
 
 - Give the model the record and nothing else. Tell it to say nothing that is not in the record.
-- Prompts are in `core:ai`, in one file, with a test for each.
-- Output is checked before it is shown: length, empty answer, valid JSON for search.
+- Prompts are in `core:ai`, in one file (`GuidePrompts.kt`), with a test for each.
+- Both models have about 4,000 tokens for prompt and answer together, so the description is cut at 4,000 characters.
+- Output is checked before it is shown: length, empty answer, valid JSON for search. An answer that runs far past the length we asked for is cut after a full sentence, and the model is stopped.
 
 ## Testing without the hardware
 
