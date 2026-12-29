@@ -5,6 +5,7 @@
 | Layer | Tools | What |
 | --- | --- | --- |
 | Shared | kotlin.test, Turbine, Ktor `MockEngine`, in-memory Room | Repositories, cache age, paging, ViewModels, AI fallbacks |
+| Android app logic | kotlin.test on JUnit | ML Kit `ArtGuide` with a fake model |
 | iOS wrappers | Swift Testing | State arrives, `deinit` cancels |
 | Android UI | Compose UI test | Screen states, navigation |
 | iOS UI | XCUITest | Main flows |
@@ -22,7 +23,7 @@ detekt and ktlint for Kotlin, SwiftLint and SwiftFormat for Swift. Set up in T5 
 
 | When | Runner | Steps |
 | --- | --- | --- |
-| Every PR | Ubuntu | detekt + ktlint → shared tests → `assembleDebug` → coverage |
+| Every PR | Ubuntu | detekt + ktlint → shared tests → `:androidApp:testDebugUnitTest` → `assembleDebug` → coverage |
 | PR that changes iOS or shared code | macOS | SwiftLint → `xcodebuild test` |
 | `main` | macOS | iOS build |
 | Release tag | Ubuntu | APK on GitHub Releases |

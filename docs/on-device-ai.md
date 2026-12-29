@@ -46,6 +46,13 @@ sealed interface GuideAnswer {
 | Structured output | Ask for JSON, read it with `parseSearchIntent()` | `@Generable` |
 | Written in | Kotlin, `androidApp` | Swift, passed to `initKoin()` |
 
+### Android details
+
+- **`checkStatus()`** maps to `Ready`, `Downloading` or `Unsupported`. Without AICore, the system app that runs the model, it says unavailable. Errors that mean "this device cannot" are `Unsupported` too. Any other error is `Failed`.
+- **`prepare()`** downloads only while someone waits for it. If the caller is cancelled, the state stays at the last progress until the next call, so every screen that shows the Guide or smart search calls it.
+- **System instructions** need Gemini Nano v3. On older versions the rules go in front of the record in the same prompt.
+- **Limits:** ML Kit works only while the app is in the foreground and has a quota per app. Going over it is `GuideError.Unknown` for now.
+
 ## Fallbacks
 
 | State | Guide | Search |

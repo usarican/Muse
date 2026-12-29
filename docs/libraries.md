@@ -29,7 +29,7 @@ Versions live in `gradle/libs.versions.toml`. This table says what we chose and 
 | Android navigation | Navigation 3 | 1.2.2, last seen | Back stack is plain state | T14 |
 | Android images | Coil 3 | 3.7.0 | Disk cache | T9 |
 | iOS images | Nuke | 14.0, last seen | Disk cache; its notes ask for Xcode 27 | T10 |
-| Android AI | ML Kit GenAI Prompt API | 1.0.0, last seen | Gemini Nano on the device | T18 |
+| Android AI | ML Kit GenAI Prompt API | 1.0.0 | Gemini Nano on the device; Google's [GenAI terms](https://developers.google.com/ml-kit/genai-terms) apply | T18 |
 | iOS AI | Foundation Models | system | Apple's on-device model | T19 |
 | Flow tests | Turbine | 1.2.1 | | T4 |
 | Kotlin lint | detekt, ktlint | see below | | T5 |
