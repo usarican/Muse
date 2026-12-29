@@ -16,5 +16,5 @@ Done when:
 - [x] ADR 0008 records the choice: shared Kotlin, not generated files or `expect`/`actual`
 - [x] Rule 6 allows the iOS theme files, and still not the Views
 - [x] The Android app runs inside `MuseTheme`, and no Material role a component reads keeps its default purple
-- [ ] The iOS theme files compile in Xcode and both previews look right
+- [x] The iOS theme files compile in Xcode
 - [x] `theme-code.md` keeps only what is not code yet

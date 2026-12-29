@@ -1,7 +1,7 @@
 # T10 · iOS theme and components ⏸
 Waits for T2 and T25. Read: the same as T9.
 
-- The theme files exist since T25 but have never been compiled: build them in Xcode first. Then add the Instrument Serif file with its license, the 14 pt style and line heights.
+- The theme files exist since T25 but compile in Xcode. Check the two previews in `MuseTheme.swift`, then add the Instrument Serif file with its license, the 14 pt style and line heights.
 - The same components as T9 in SwiftUI. Only the theme files import `SharedLogic`. Glass comes from the system APIs, not from drawn blur.
 
 Done when:
