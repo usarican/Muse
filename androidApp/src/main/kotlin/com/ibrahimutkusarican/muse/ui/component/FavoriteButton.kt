@@ -18,10 +18,15 @@ import androidx.compose.ui.semantics.semantics
 import com.ibrahimutkusarican.muse.R
 import com.ibrahimutkusarican.muse.theme.MuseTheme
 
-/** The heart. Its ground follows the artwork on Detail, like the other primary colors. */
+/**
+ * The heart. Its ground follows the artwork on Detail, like the other primary colors.
+ *
+ * @param title of the work, so that screen readers can tell the hearts of a grid apart.
+ */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun FavoriteButton(
+    title: String,
     isFavorite: Boolean,
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
@@ -29,7 +34,7 @@ fun FavoriteButton(
 ) {
     val colors = MuseTheme.colors
     val dimens = MuseTheme.dimens
-    val label = stringResource(R.string.favorite)
+    val label = stringResource(R.string.favorite, title)
     IconToggleButton(
         checked = isFavorite,
         onCheckedChange = { onToggle() },
@@ -60,9 +65,9 @@ fun FavoriteButton(
 @Composable
 private fun FavoriteButtonPreview() = PreviewSurface {
     Row(horizontalArrangement = Arrangement.spacedBy(MuseTheme.dimens.space8)) {
-        FavoriteButton(isFavorite = true, onToggle = {}, large = true)
-        FavoriteButton(isFavorite = false, onToggle = {}, large = true)
-        FavoriteButton(isFavorite = true, onToggle = {})
-        FavoriteButton(isFavorite = false, onToggle = {})
+        FavoriteButton("Nighthawks", isFavorite = true, onToggle = {}, large = true)
+        FavoriteButton("Nighthawks", isFavorite = false, onToggle = {}, large = true)
+        FavoriteButton("Nighthawks", isFavorite = true, onToggle = {})
+        FavoriteButton("Nighthawks", isFavorite = false, onToggle = {})
     }
 }

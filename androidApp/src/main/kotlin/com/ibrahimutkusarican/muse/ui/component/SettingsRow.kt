@@ -54,8 +54,7 @@ fun SettingsHeader(text: String, modifier: Modifier = Modifier) {
 }
 
 /**
- * One row of a group. Put `segmentGap` between the rows. Without [onClick] it only shows something,
- * as the facts on Detail do.
+ * One row of a group. Put `segmentGap` between the rows. Without [onClick] it only shows something.
  *
  * @param button goes at the end, and moves below the title when large text leaves no room.
  */
@@ -70,7 +69,11 @@ fun SettingsRow(
     button: (@Composable () -> Unit)? = null,
     trailing: @Composable () -> Unit = {},
 ) {
-    val click = if (onClick == null) Modifier else Modifier.clickable(onClick = onClick, role = Role.Button)
+    val click = if (onClick == null) {
+        Modifier.semantics(mergeDescendants = true) {} // title and value are read together
+    } else {
+        Modifier.clickable(onClick = onClick, role = Role.Button)
+    }
     val leading = @Composable { if (icon != null) RowIcon(icon) }
     if (button == null) {
         RowLayout(title, supporting, modifier.rowGround(place).then(click), leading, trailing)
@@ -80,7 +83,7 @@ fun SettingsRow(
             horizontalArrangement = Arrangement.SpaceBetween,
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            RowLayout(title, supporting, Modifier.weight(1f).readableWidth(), leading, trailing)
+            RowLayout(title, supporting, Modifier.weight(1f).readableWidth().then(click), leading, trailing)
             Box(Modifier.padding(horizontal = MuseTheme.dimens.space12, vertical = MuseTheme.dimens.space8)) { button() }
         }
     }
@@ -134,7 +137,7 @@ fun SettingsSwitchRow(
 fun RowArrow(isExternal: Boolean = false) =
     RowIcon(if (isExternal) R.drawable.ic_open_in_new else R.drawable.ic_chevron_right)
 
-/** Trailing text of a row, such as the version. */
+/** Short trailing text of a row, such as the version. For text of any length there is [FactRow]. */
 @Composable
 fun RowValue(text: String) {
     Text(
@@ -143,6 +146,35 @@ fun RowValue(text: String) {
         textAlign = TextAlign.End,
         style = MuseTheme.typography.body,
     )
+}
+
+/** One fact about a work on Detail, such as Medium. A long [value] takes more lines. */
+@Composable
+fun FactRow(label: String, value: String, modifier: Modifier = Modifier, place: RowPlace = RowPlace.Single) {
+    val dimens = MuseTheme.dimens
+    Row(
+        modifier = modifier
+            .rowGround(place)
+            .heightIn(min = dimens.touchTarget)
+            .padding(horizontal = dimens.space16, vertical = dimens.space12)
+            .semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(dimens.space16),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = label,
+            modifier = Modifier.weight(1f),
+            color = MuseTheme.colors.textSecondary,
+            style = MuseTheme.typography.bodyMedium,
+        )
+        Text(
+            text = value,
+            modifier = Modifier.weight(2f),
+            color = MuseTheme.colors.textPrimary,
+            textAlign = TextAlign.End,
+            style = MuseTheme.typography.body,
+        )
+    }
 }
 
 @Composable
@@ -239,5 +271,15 @@ private fun SettingsRowPreview() = PreviewSurface {
             trailing = { RowArrow(isExternal = true) },
         )
         SettingsRow("Version", place = RowPlace(1, 2), trailing = { RowValue("1.0.0") })
+    }
+}
+
+@ComponentPreviews
+@Composable
+private fun FactRowPreview() = PreviewSurface {
+    Column(verticalArrangement = Arrangement.spacedBy(MuseTheme.dimens.segmentGap)) {
+        FactRow("Artist", "Vincent van Gogh", place = RowPlace(0, 3))
+        FactRow("Medium", "Oil on canvas, mounted on panel, in the original frame", place = RowPlace(1, 3))
+        FactRow("Style", "Post-Impressionism", place = RowPlace(2, 3))
     }
 }

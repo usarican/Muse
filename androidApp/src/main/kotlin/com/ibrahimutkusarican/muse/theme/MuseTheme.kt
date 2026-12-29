@@ -141,7 +141,7 @@ private fun ArtworkThemePreview() {
                     modifier = Modifier.padding(MuseTheme.dimens.screenMargin),
                     verticalArrangement = Arrangement.spacedBy(MuseTheme.dimens.space16),
                 ) {
-                    FavoriteButton(isFavorite = true, onToggle = {}, large = true)
+                    FavoriteButton("Water Lilies", isFavorite = true, onToggle = {}, large = true)
                     MuseButton("Read the museum’s description", onClick = {})
                     MuseButton("Guide", onClick = {}, style = MuseButtonStyle.Guide)
                 }

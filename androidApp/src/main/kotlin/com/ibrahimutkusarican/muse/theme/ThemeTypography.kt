@@ -40,17 +40,26 @@ object ThemeTypography {
     val labelMedium = AndroidType.labelMedium.toTextStyle(Sans)
 }
 
-/** The same styles for Material's own components. Material's names differ: our `titleLarge` is its `displayLarge`. */
+/**
+ * The same styles for Material's own components, in every slot, so that its default font never shows.
+ * Material's names differ: our `titleLarge` is its `displayLarge`.
+ */
 internal val MaterialTypography = Typography(
     displayLarge = ThemeTypography.titleLarge,
+    displayMedium = ThemeTypography.titleLarge,
+    displaySmall = ThemeTypography.titleArtwork,
     headlineLarge = ThemeTypography.titleArtwork,
     headlineMedium = ThemeTypography.titleSection,
+    headlineSmall = ThemeTypography.titleSection,
+    titleLarge = ThemeTypography.titleSection,
     bodyLarge = ThemeTypography.body,
     bodyMedium = ThemeTypography.bodyMedium,
     bodySmall = ThemeTypography.bodySmall,
     titleMedium = ThemeTypography.titleMedium,
+    titleSmall = ThemeTypography.labelLarge,
     labelLarge = ThemeTypography.labelLarge,
     labelMedium = ThemeTypography.labelMedium,
+    labelSmall = ThemeTypography.labelMedium,
 )
 
 private fun TypeToken.toTextStyle(font: FontFamily) = TextStyle(

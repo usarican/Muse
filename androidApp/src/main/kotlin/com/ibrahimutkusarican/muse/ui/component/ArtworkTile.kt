@@ -89,6 +89,7 @@ fun ArtworkTile(
         }
         if (onToggleFavorite != null) {
             FavoriteButton(
+                title = title,
                 isFavorite = isFavorite,
                 onToggle = onToggleFavorite,
                 modifier = Modifier.align(Alignment.TopEnd).padding(MuseTheme.dimens.space4),

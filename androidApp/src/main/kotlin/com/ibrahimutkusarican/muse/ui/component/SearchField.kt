@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -47,13 +48,14 @@ fun SearchField(
 ) {
     val colors = MuseTheme.colors
     val style = MuseTheme.typography.body
+    val keyboard = LocalSoftwareKeyboardController.current
     BasicTextField(
         state = state,
         modifier = modifier.fillMaxWidth(),
         textStyle = style.copy(color = colors.textPrimary),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-        onKeyboardAction = { hideKeyboard ->
-            hideKeyboard()
+        onKeyboardAction = {
+            keyboard?.hide() // the default action of Search leaves it open
             onSearch()
         },
         lineLimits = TextFieldLineLimits.SingleLine,

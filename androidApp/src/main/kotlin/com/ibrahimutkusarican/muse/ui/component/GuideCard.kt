@@ -182,10 +182,17 @@ fun ColumnScope.GuidePreparing(message: String, progress: Float?) {
     Text(message, color = MuseTheme.colors.textPrimary, style = MuseTheme.typography.body)
     val color = MuseTheme.colors.aiText
     val track = MuseTheme.colors.aiFill
+    val wave = if (MuseTheme.reduceMotion) 0f else 1f // a flat line does not move
     if (progress == null) {
-        LinearWavyProgressIndicator(Modifier.fillMaxWidth(), color = color, trackColor = track)
+        LinearWavyProgressIndicator(Modifier.fillMaxWidth(), color = color, trackColor = track, amplitude = wave)
     } else {
-        LinearWavyProgressIndicator({ progress }, Modifier.fillMaxWidth(), color = color, trackColor = track)
+        LinearWavyProgressIndicator(
+            progress = { progress },
+            modifier = Modifier.fillMaxWidth(),
+            color = color,
+            trackColor = track,
+            amplitude = { wave },
+        )
     }
 }
 

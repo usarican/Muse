@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import com.ibrahimutkusarican.muse.R
@@ -34,7 +35,13 @@ fun LoadingFooter(label: String, modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.spacedBy(dimens.space12, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        LoadingIndicator(Modifier.size(dimens.loadingIndicator), color = MuseTheme.colors.primary)
+        val size = Modifier.size(dimens.loadingIndicator)
+        if (MuseTheme.reduceMotion) {
+            // A still shape. Its "0 percent" would be wrong, and the label says enough.
+            LoadingIndicator({ 0f }, size.clearAndSetSemantics {}, color = MuseTheme.colors.primary)
+        } else {
+            LoadingIndicator(size, color = MuseTheme.colors.primary)
+        }
         Text(label, color = MuseTheme.colors.textSecondary, style = MuseTheme.typography.bodyMedium)
     }
 }

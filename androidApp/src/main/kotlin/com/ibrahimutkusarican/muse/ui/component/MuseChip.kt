@@ -80,6 +80,7 @@ fun UnderstoodChip(
     ) {
         ChipRow(minHeight = MuseTheme.dimens.chip) {
             Text(
+                modifier = Modifier.weight(1f, fill = false), // a long value must not push the icon out
                 text = buildAnnotatedString {
                     append(kind)
                     append(" ")
