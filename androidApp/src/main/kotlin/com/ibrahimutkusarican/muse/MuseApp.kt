@@ -1,22 +1,26 @@
 package com.ibrahimutkusarican.muse
 
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Surface
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import com.ibrahimutkusarican.muse.navigation.MuseNavDisplay
+import com.ibrahimutkusarican.muse.navigation.rememberNavigator
+import com.ibrahimutkusarican.muse.presentation.MessageCenter
 import com.ibrahimutkusarican.muse.theme.MuseTheme
+import com.ibrahimutkusarican.muse.ui.MessageHost
+import com.ibrahimutkusarican.muse.ui.component.MuseNavigationBar
 
-/** Empty until T14 brings the first screen. */
+/** The root: the open screen, the bar with the tabs, and the messages above it. */
 @Composable
-fun MuseApp() {
+fun MuseApp(messages: MessageCenter) {
     MuseTheme {
-        Surface(modifier = Modifier.fillMaxSize()) {}
+        val navigator = rememberNavigator()
+        Scaffold(
+            bottomBar = {
+                if (navigator.isBarVisible) MuseNavigationBar(navigator.tab, navigator::select)
+            },
+            snackbarHost = { MessageHost(messages) },
+        ) { contentPadding ->
+            MuseNavDisplay(navigator, contentPadding)
+        }
     }
-}
-
-@Preview
-@Composable
-private fun MuseAppPreview() {
-    MuseApp()
 }
