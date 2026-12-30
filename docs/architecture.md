@@ -81,6 +81,6 @@ A SwiftUI View never imports `SharedLogic`. It uses its wrapper's plain Swift pr
 ViewModels decide where to go, each platform owns how. Why: [ADR 0010](adr/0010-shared-navigator.md).
 
 - `Navigator` is a singleton in `presentation`. A ViewModel calls `open(Route)`, `back()` or `select(Tab)`. No screen passes navigation callbacks around.
-- The root of each UI collects `commands`, in one place only, and applies them to its own back stacks: `BackStacks` with Navigation 3 on Android, `TabView` and `NavigationStack` on iOS (T10).
+- The root of each UI collects `commands`, in one place only, and applies them to its own back stacks: `BackStacks` with Navigation 3 on Android, `TabView` and `NavigationStack` on iOS (T16).
 - **Stays native:** the stacks and saving them, the system's Back and swipe back, taps on the tab bar, animations.
 - A new screen on top of a tab is a new `Route`. Then the `when` in both roots has to handle it.

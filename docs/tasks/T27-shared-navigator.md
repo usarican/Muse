@@ -8,4 +8,4 @@ ViewModels say where to go through one `Navigator`. Each platform keeps its own 
 - [x] Android applies the commands to its stacks (`BackStacks`)
 - [x] ADR 0010, and the specs match the code
 
-iOS does the same in its root, in T10.
+iOS does the same in its root, in T16.
