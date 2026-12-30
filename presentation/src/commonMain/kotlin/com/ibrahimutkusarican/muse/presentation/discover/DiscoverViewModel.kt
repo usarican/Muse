@@ -29,6 +29,7 @@ import com.ibrahimutkusarican.muse.presentation.toDataError
 import com.ibrahimutkusarican.muse.presentation.toFooter
 import com.ibrahimutkusarican.muse.presentation.toUi
 import com.ibrahimutkusarican.muse.presentation.toUiText
+import kotlin.time.Clock
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -43,7 +44,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlin.time.Clock
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class DiscoverViewModel(

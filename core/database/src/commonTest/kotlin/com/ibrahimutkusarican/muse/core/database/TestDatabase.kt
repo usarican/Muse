@@ -3,9 +3,9 @@ package com.ibrahimutkusarican.muse.core.database
 import androidx.room3.Room
 import androidx.room3.executeSQL
 import androidx.room3.useWriterConnection
+import kotlin.time.Instant
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
-import kotlin.time.Instant
 
 /** Runs [block] on a new, empty in-memory database with the app's own settings. */
 internal fun databaseTest(block: suspend TestScope.(MuseDatabase) -> Unit) = runTest {

@@ -20,7 +20,7 @@ Agents write most of the code. I decide, write or approve the specs, and check t
 
 ## By hand
 
-The first of each is mine, without an agent: CI job, detekt and ktlint setup, unit test, Compose UI test, XCUITest, skill. After that, break it on purpose and fix it for 15 minutes before asking.
+The first of each is mine, without an agent: unit test, Compose UI test, XCUITest, skill. After that, break it on purpose and fix it for 15 minutes before asking.
 
 I am finished learning this when I can build a lint and test CI in 30 minutes without AI, explain each line in the build and workflow files, and find the problem in a red iOS build log.
 

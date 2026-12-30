@@ -1,11 +1,11 @@
 package com.ibrahimutkusarican.muse.core.database
 
 import com.ibrahimutkusarican.muse.core.domain.DataError
-import kotlinx.coroutines.CancellationException
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFails
 import kotlin.test.assertNull
+import kotlinx.coroutines.CancellationException
 
 class DatabaseErrorsTest {
 

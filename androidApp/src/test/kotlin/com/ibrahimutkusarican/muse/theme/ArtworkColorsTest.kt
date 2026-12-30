@@ -48,9 +48,11 @@ class ArtworkColorsTest {
     }
 
     private fun forEachArtwork(check: (ThemeColors, String) -> Unit) {
-        for (dark in listOf(false, true)) for (artwork in artworks) {
-            val name = "${artwork.toArgb().toHexString()} in ${if (dark) "dark" else "light"}"
-            check(themeColors(dark).withArtwork(artwork, dark), name)
+        for (dark in listOf(false, true)) {
+            for (artwork in artworks) {
+                val name = "${artwork.toArgb().toHexString()} in ${if (dark) "dark" else "light"}"
+                check(themeColors(dark).withArtwork(artwork, dark), name)
+            }
         }
     }
 

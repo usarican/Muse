@@ -4,11 +4,11 @@ import com.ibrahimutkusarican.muse.core.ai.ArtGuide
 import com.ibrahimutkusarican.muse.core.ai.CheckedArtGuide
 import com.ibrahimutkusarican.muse.core.ai.FakeArtGuide
 import com.ibrahimutkusarican.muse.core.domain.AppInfo
+import kotlin.experimental.ExperimentalNativeApi
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module
 import org.koin.dsl.module
 import platform.Foundation.NSBundle
-import kotlin.experimental.ExperimentalNativeApi
 
 /** Call once at launch. T19 adds the Swift `ArtGuide` as a parameter. */
 fun initKoin() {

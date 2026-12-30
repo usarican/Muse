@@ -3,13 +3,13 @@ package com.ibrahimutkusarican.muse
 import com.ibrahimutkusarican.muse.core.ai.ArtGuide
 import com.ibrahimutkusarican.muse.core.domain.AppInfo
 import com.ibrahimutkusarican.muse.presentation.detail.DetailViewModel
+import kotlin.test.Test
 import kotlinx.coroutines.CoroutineScope
 import org.koin.core.annotation.KoinExperimentalAPI
 import org.koin.dsl.module
 import org.koin.test.verify.definition
 import org.koin.test.verify.injectedParameters
 import org.koin.test.verify.verify
-import kotlin.test.Test
 
 // In androidHostTest because verify() reads constructors by reflection, which only the JVM has.
 @OptIn(KoinExperimentalAPI::class)

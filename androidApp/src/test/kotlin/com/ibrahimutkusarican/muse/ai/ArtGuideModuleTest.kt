@@ -2,10 +2,10 @@ package com.ibrahimutkusarican.muse.ai
 
 import com.ibrahimutkusarican.muse.core.ai.ArtGuide
 import com.ibrahimutkusarican.muse.core.ai.CheckedArtGuide
-import org.koin.dsl.koinApplication
 import kotlin.test.Test
 import kotlin.test.assertIs
 import kotlin.test.assertSame
+import org.koin.dsl.koinApplication
 
 class ArtGuideModuleTest {
 
