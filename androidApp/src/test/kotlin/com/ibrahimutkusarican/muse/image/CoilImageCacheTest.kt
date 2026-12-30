@@ -9,12 +9,27 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
+import okio.FileSystem
+import okio.ForwardingFileSystem
+import okio.IOException
+import okio.Path
 import okio.Path.Companion.toOkioPath
+import okio.Sink
 
 class CoilImageCacheTest {
 
     private val folder = Files.createTempDirectory("images").toFile()
+
+    /** Like a phone that is out of storage: nothing can be written next to the cache. */
+    private var isFull = false
+    private val files = object : ForwardingFileSystem(FileSystem.SYSTEM) {
+        override fun sink(file: Path, mustCreate: Boolean): Sink {
+            if (isFull && file.parent?.name != "cache") throw IOException("No space left on device")
+            return super.sink(file, mustCreate)
+        }
+    }
     private val disk = DiskCache.Builder()
+        .fileSystem(files)
         .directory(folder.resolve("cache").toOkioPath())
         .maxSizeBytes(1_000_000)
         .build()
@@ -50,6 +65,18 @@ class CoilImageCacheTest {
         assertNull(read("a"))
         assertEquals("image of b", read("b"))
         assertEquals(listOf("cache"), folder.list()!!.toList())
+    }
+
+    @Test
+    fun `clearing needs no space for the images it keeps`() = runTest {
+        put("a")
+        put("b")
+        isFull = true
+
+        images.clear(keep = setOf("b"))
+
+        assertNull(read("a"))
+        assertEquals("image of b", read("b"))
     }
 
     @Test

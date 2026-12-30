@@ -134,7 +134,11 @@ private fun SearchBody(
             SearchField(
                 state = field,
                 placeholder = stringResource(R.string.search_placeholder),
-                onSearch = { onAction(SearchAction.Submit) },
+                onSearch = {
+                    // The last typed text may not have reached the ViewModel yet.
+                    onAction(SearchAction.ChangeQuery(field.text.toString()))
+                    onAction(SearchAction.Submit)
+                },
                 onClear = { onAction(SearchAction.Clear) },
                 onBack = if (state.content == SearchContent.Start) {
                     null

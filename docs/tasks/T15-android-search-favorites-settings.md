@@ -11,7 +11,7 @@ A screen task is done when:
 - [x] A failed Guide on Detail was seen. The demo switch cannot make it fail, so this took a temporary change
 
 Also here:
-- A photo that does not load shows a broken image. It loads again with the next refresh of its list, and on Detail with a button. Coil saves a failed answer such as "503" too, so `museImageLoader()` forgets it.
+- A photo that does not load shows a broken image. It loads again with the next refresh of its list, and in the grids and on Detail also with a button. Coil saves a failed answer such as "503" too, so `museImageLoader()` forgets it.
 - Brown and gold works give a real warm gray on Detail (`MUTED_CHROMA`). Before, the light tones still looked peach.
 
 Different from the mockups on purpose:

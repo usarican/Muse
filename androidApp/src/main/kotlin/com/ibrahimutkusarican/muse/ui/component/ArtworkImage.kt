@@ -32,7 +32,7 @@ val LocalImageAttempt = compositionLocalOf { 0 }
 
 /**
  * The photo of a work. If it cannot be loaded, a broken image takes its place. It is tried again with
- * the list around it, or with a button when [canRetry]: for a photo that is not in a list.
+ * the list around it, and with a button when [canRetry]: not every list can be refreshed.
  *
  * @param url null for a work without a photo, which is not an error.
  */

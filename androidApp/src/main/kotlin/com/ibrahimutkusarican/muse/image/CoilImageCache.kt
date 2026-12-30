@@ -29,7 +29,10 @@ internal class CoilImageCache(
         cache.size - keep.sumOf { url -> cache.read(url) { it.size(cache.fileSystem) } ?: 0 }
     }
 
-    /** Coil can only delete everything, so the images to keep are put aside and then put back. */
+    /**
+     * Coil can only delete everything, so the images to keep are put aside and then put back. They are moved, not
+     * copied, because a full phone has no space for copies.
+     */
     override suspend fun clear(keep: Set<String>) = use(orElse = Unit) { cache ->
         val files = cache.fileSystem
         val aside = cache.directory.parent!! / "kept_images"
@@ -38,16 +41,16 @@ internal class CoilImageCache(
             files.createDirectories(aside)
             val kept = keep.filterIndexed { index, url ->
                 cache.read(url) {
-                    files.copy(it.metadata, aside / "$index.metadata")
-                    files.copy(it.data, aside / "$index.data")
+                    files.atomicMove(it.metadata, aside / "$index.metadata")
+                    files.atomicMove(it.data, aside / "$index.data")
                 } != null
             }
             cache.clear()
             for (url in kept) {
                 val index = keep.indexOf(url)
                 cache.write(url) {
-                    files.copy(aside / "$index.metadata", it.metadata)
-                    files.copy(aside / "$index.data", it.data)
+                    files.atomicMove(aside / "$index.metadata", it.metadata)
+                    files.atomicMove(aside / "$index.data", it.data)
                 }
             }
         } finally {

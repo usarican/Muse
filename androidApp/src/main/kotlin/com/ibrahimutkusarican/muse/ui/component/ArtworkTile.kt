@@ -62,6 +62,7 @@ fun ArtworkTile(
                     .fillMaxWidth()
                     .aspectRatio(1f)
                     .clip(tileShape(mirrored)),
+                canRetry = true,
             )
             Column(
                 Modifier.padding(horizontal = MuseTheme.dimens.space4, vertical = MuseTheme.dimens.space8),
