@@ -10,6 +10,7 @@ Goal: two working days. Day 1 ends with frozen contracts, day 2 builds both UIs 
 | [T3](T3-project-docs.md) | Docs, specs, ADRs, agents, hooks | T1 | agent | ✅ |
 | [T4](T4-modules-koin.md) | Modules, version catalog, Koin | T3 | agent | ✅ |
 | [T5](T5-lint-ci.md) | detekt, ktlint, first CI job | T4 | me, by hand | ⬜ |
+| [T28](T28-review-loop.md) | Review loop: review, fix, review again | T3 | agent | ✅ |
 | **Building blocks** | | | | |
 | [T6](T6-core-network.md) | `core:network` | T4 | agent | ✅ |
 | [T7](T7-core-database.md) | `core:database` | T4 | agent | ✅ |
