@@ -37,7 +37,7 @@ private struct SettingsContent: View {
             guide
             RowGroup(title: String(localized: "Storage")) {
                 MuseRow(title: String(localized: "Cached artworks")) {
-                    if let size = state.cacheSize { value(size.formatted(.byteCount(style: .file))) }
+                    if let size = state.cacheSize { value(size.formatted(.byteCount(style: .file, spellsOutZero: false))) }
                 }
                 Button { isAskingToClear = true } label: {
                     MuseRow(title: String(localized: "Clear cache"), systemImage: "trash") {}

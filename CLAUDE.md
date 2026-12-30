@@ -38,7 +38,7 @@ The iOS app is built from `iosApp/` in Xcode.
 3. Exceptions become `DataError` in the module where they happen. They never reach a ViewModel.
 4. Screens use MVI: one `State`, one `Intent`, at most one `Effect` type. No generics in `State`.
 5. Views draw `State` and send `Intent`. No business logic in Compose or SwiftUI.
-6. On iOS only the `@Observable` wrappers, the theme files, `iOSApp.swift` (for `initKoin()`) and the Swift `ArtGuide` import the shared framework. Views never do.
+6. On iOS only the `@Observable` wrappers, the theme files, `iOSApp.swift` (for `initKoin()`) and the Swift `ArtGuide` and `ImageCache` import the shared framework. Views never do.
 7. Every feature works without AI. Amber marks AI content and nothing else.
 8. Every error state offers a retry.
 9. Tests use fakes, not a mocking library.

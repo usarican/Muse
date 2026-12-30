@@ -1,9 +1,9 @@
 package com.ibrahimutkusarican.muse
 
+import com.ibrahimutkusarican.muse.core.domain.ImageCache
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertNotNull
-import com.ibrahimutkusarican.muse.core.domain.ImageCache
 import org.koin.core.context.stopKoin
 import org.koin.mp.KoinPlatform
 

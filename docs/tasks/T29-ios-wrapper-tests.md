@@ -7,3 +7,5 @@ Read: `quality.md`, `architecture.md`.
 - [ ] `AppModel`: open, back and select from the `Navigator`; a double tap opens a work once; messages are shown one after the other, and their action is performed
 - [ ] `DetailModel` and `DiscoverModel`: state arrives, `deinit` cancels and closes the ViewModel
 - [ ] `ArtworkImage`: a work without a photo is not shown as a broken image
+- [ ] `SearchModel`: the field follows the ViewModel when a filter or Clear changes the search. `FavoritesModel` and `SettingsModel`: state arrives, `deinit` closes
+- [ ] `MuseumImages`: size and clear leave the images of favorites alone, save loads only what is missing
