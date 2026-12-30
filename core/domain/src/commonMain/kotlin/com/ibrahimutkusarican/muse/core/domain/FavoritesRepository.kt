@@ -1,7 +1,7 @@
 package com.ibrahimutkusarican.muse.core.domain
 
-import kotlinx.coroutines.flow.Flow
 import kotlin.time.Instant
+import kotlinx.coroutines.flow.Flow
 
 /** Works the user saved. Only on the device, never cleared with the cache. */
 interface FavoritesRepository {

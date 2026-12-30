@@ -7,15 +7,15 @@ import com.ibrahimutkusarican.muse.core.domain.DomainResult
 import com.ibrahimutkusarican.muse.core.domain.FavoriteSort
 import com.ibrahimutkusarican.muse.core.domain.imageUrls
 import com.ibrahimutkusarican.muse.core.domain.keepFavoriteImages
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.toList
-import kotlinx.coroutines.launch
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.launch
 
 class OfflineFirstArtworkRepositoryTest {
 

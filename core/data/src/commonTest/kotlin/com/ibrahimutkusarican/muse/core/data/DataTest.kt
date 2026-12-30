@@ -8,6 +8,9 @@ import com.ibrahimutkusarican.muse.core.database.MuseDatabase
 import com.ibrahimutkusarican.muse.core.database.buildMuseDatabase
 import com.ibrahimutkusarican.muse.core.domain.DataError
 import com.ibrahimutkusarican.muse.core.domain.DomainResult
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -15,9 +18,6 @@ import kotlinx.coroutines.job
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.TimeZone
-import kotlin.test.assertEquals
-import kotlin.test.assertIs
-import kotlin.time.Duration.Companion.seconds
 
 /** The real database, in memory, with a fake museum and a fake clock. */
 internal class DataTestScope(val database: MuseDatabase, val test: TestScope) {

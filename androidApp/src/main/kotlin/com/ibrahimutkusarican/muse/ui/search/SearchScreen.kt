@@ -305,7 +305,15 @@ private fun ResultsTitle() {
 @Composable
 private fun NoResults(isSmart: Boolean, removable: FilterChip?, onAction: (SearchAction) -> Unit) {
     EmptyState(
-        title = stringResource(if (removable == null) R.string.search_empty_title else R.string.search_empty_title_chips),
+        title = stringResource(
+            if (removable ==
+                null
+            ) {
+                R.string.search_empty_title
+            } else {
+                R.string.search_empty_title_chips
+            },
+        ),
         body = stringResource(if (removable == null) R.string.search_empty_body else R.string.search_empty_body_chips),
         icon = R.drawable.ic_search,
         highlighted = false,

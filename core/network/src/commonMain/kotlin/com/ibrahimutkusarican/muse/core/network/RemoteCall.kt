@@ -11,6 +11,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.io.IOException
 
 /** Runs a request together with reading its body, and turns what goes wrong into a [DataError.Remote]. */
+@Suppress("TooGenericExceptionCaught") // every failure of a request becomes a DataError
 internal suspend fun <T> remoteCall(block: suspend () -> T): DomainResult<T, DataError.Remote> =
     try {
         DomainResult.Success(block())

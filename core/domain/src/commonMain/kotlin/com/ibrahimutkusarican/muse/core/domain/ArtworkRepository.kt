@@ -1,8 +1,8 @@
 package com.ibrahimutkusarican.muse.core.domain
 
 import androidx.paging.PagingData
-import kotlinx.coroutines.flow.Flow
 import kotlin.time.Instant
+import kotlinx.coroutines.flow.Flow
 
 /**
  * The museum's works. Everything that is observed comes from the device, so it works offline.

@@ -128,6 +128,11 @@ private fun FooterCard(
 private fun ListFooterPreview() = PreviewSurface {
     LoadingFooter("Loading page 2")
     ErrorFooter("Page 3 timed out", "Your place in the list is kept.", retryLabel = "Retry", onRetry = {})
-    OfflineFooter("Connect to load more", "That’s everything saved on this phone.", retryLabel = "Try again", onRetry = {})
+    OfflineFooter(
+        "Connect to load more",
+        "That’s everything saved on this phone.",
+        retryLabel = "Try again",
+        onRetry = {},
+    )
     EndFooter("You’ve seen it all")
 }

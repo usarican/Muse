@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 
 /** Runs a database call. Anything that is not a database error, such as cancellation, is thrown again. */
+@Suppress("TooGenericExceptionCaught") // what is not a database error is thrown again
 internal suspend fun <T> localCall(block: suspend () -> T): DomainResult<T, DataError.Local> =
     try {
         DomainResult.Success(block())

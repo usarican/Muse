@@ -34,7 +34,11 @@ internal fun LicensesSheet(onClose: () -> Unit) {
     val dimens = MuseTheme.dimens
     ModalBottomSheet(onDismissRequest = onClose, containerColor = MuseTheme.colors.background) {
         LazyColumn(
-            contentPadding = PaddingValues(start = dimens.screenMargin, end = dimens.screenMargin, bottom = dimens.space24),
+            contentPadding = PaddingValues(
+                start = dimens.screenMargin,
+                end = dimens.screenMargin,
+                bottom = dimens.space24,
+            ),
             verticalArrangement = Arrangement.spacedBy(dimens.space16),
         ) {
             item {
@@ -55,7 +59,10 @@ private fun License(license: License) {
     val assets = LocalContext.current.assets
     var isOpen by rememberSaveable { mutableStateOf(false) }
     val text by produceState("", isOpen) {
-        if (isOpen) value = withContext(Dispatchers.IO) { assets.open(license.file).bufferedReader().use { it.readText() } }
+        if (isOpen) {
+            value =
+                withContext(Dispatchers.IO) { assets.open(license.file).bufferedReader().use { it.readText() } }
+        }
     }
     Column(verticalArrangement = Arrangement.spacedBy(MuseTheme.dimens.space8)) {
         SettingsRow(
@@ -80,6 +87,10 @@ internal val licenses = listOf(
         ),
     ),
     License("MIT License", "licenses/material_kolor.txt", listOf("MaterialKolor")),
-    License("SIL Open Font License 1.1, Instrument Serif", "licenses/instrument_serif_ofl.txt", listOf("Instrument Serif")),
+    License(
+        "SIL Open Font License 1.1, Instrument Serif",
+        "licenses/instrument_serif_ofl.txt",
+        listOf("Instrument Serif"),
+    ),
     License("SIL Open Font License 1.1, Roboto Flex", "licenses/roboto_flex_ofl.txt", listOf("Roboto Flex")),
 )

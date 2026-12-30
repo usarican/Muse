@@ -210,7 +210,6 @@ private fun NothingSaved(error: UiText, onRetry: () -> Unit) {
     }
 }
 
-
 @ComponentPreviews
 @Composable
 private fun DiscoverBannersAndFootersPreview() = PreviewSurface {

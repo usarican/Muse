@@ -9,7 +9,7 @@ Goal: two working days. Day 1 ends with frozen contracts, day 2 builds both UIs 
 | [T2](T2-macos-xcode.md) | macOS 26.6 and Xcode 27 | – | me | ⏸ |
 | [T3](T3-project-docs.md) | Docs, specs, ADRs, agents, hooks | T1 | agent | ✅ |
 | [T4](T4-modules-koin.md) | Modules, version catalog, Koin | T3 | agent | ✅ |
-| [T5](T5-lint-ci.md) | detekt, ktlint, first CI job | T4 | me, by hand | ⬜ |
+| [T5](T5-lint-ci.md) | detekt, ktlint, CI for Android and iOS. Branch protection open | T4 | agent | 🔵 |
 | **Building blocks** | | | | |
 | [T6](T6-core-network.md) | `core:network` | T4 | agent | ✅ |
 | [T7](T7-core-database.md) | `core:database` | T4 | agent | ✅ |
