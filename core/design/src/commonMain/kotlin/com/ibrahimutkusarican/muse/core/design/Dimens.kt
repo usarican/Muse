@@ -57,9 +57,6 @@ object IosDimens : MuseDimens {
     /** Edges of glass, chips and the Guide card, and lines between rows. */
     val hairline = 1.0
 
-    /** Width of the caret behind streaming Guide text. */
-    val caret = 2.0
-
     /** Height of a text line in a loading skeleton. */
     val skeletonLine = 12.0
 

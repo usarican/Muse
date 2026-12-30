@@ -124,11 +124,14 @@ struct GuideFailed: View {
     let onRetry: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: MuseTheme.dimens.space4) {
-            Text(title)
-                .font(MuseTheme.typography.titleSection)
-                .accessibilityAddTraits(.isHeader)
-            Text(message).museReading().foregroundStyle(MuseTheme.colors.textSecondary)
+        HStack(alignment: .firstTextBaseline, spacing: MuseTheme.dimens.space12) {
+            Image(systemName: "exclamationmark.triangle").accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: MuseTheme.dimens.space4) {
+                Text(title)
+                    .font(MuseTheme.typography.titleSection)
+                    .accessibilityAddTraits(.isHeader)
+                Text(message).museReading().foregroundStyle(MuseTheme.colors.textSecondary)
+            }
         }
         MuseButton(title: retryTitle, systemImage: "arrow.clockwise", style: .guide, action: onRetry)
     }

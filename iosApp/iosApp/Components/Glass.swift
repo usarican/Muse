@@ -9,7 +9,7 @@ extension View {
     func museGlass(in shape: some Shape, overArt: Bool = false) -> some View {
         #if compiler(>=6.2)
         if #available(iOS 26, *) {
-            glassEffect(.regular.interactive(), in: shape)
+            glassEffect(.regular.tint(overArt ? MuseTheme.colors.glassOverArtBg : nil).interactive(), in: shape)
         } else {
             plainGlass(in: shape, overArt: overArt)
         }

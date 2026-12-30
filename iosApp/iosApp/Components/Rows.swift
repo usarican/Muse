@@ -69,6 +69,8 @@ struct SwitchRow: View {
                 .labelsHidden()
                 .tint(isAi ? MuseTheme.colors.aiFill : MuseTheme.colors.textTertiary)
         }
+        // One stop for VoiceOver: the title is not read again before the switch.
+        .accessibilityRepresentation { Toggle(title, isOn: $isOn) }
     }
 }
 

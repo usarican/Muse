@@ -12,7 +12,6 @@ extension MuseTheme {
         let controlLarge: CGFloat = IosDimens.shared.controlLarge
         let illustration: CGFloat = IosDimens.shared.illustration
         let hairline: CGFloat = IosDimens.shared.hairline
-        let caret: CGFloat = IosDimens.shared.caret
         let skeletonLine: CGFloat = IosDimens.shared.skeletonLine
         let segmentInset: CGFloat = IosDimens.shared.segmentInset
 
