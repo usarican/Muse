@@ -1,4 +1,4 @@
-# T17 · iOS Search, Favorites, Settings ⏸
+# T17 · iOS Search, Favorites, Settings
 
 Read: the specs for these screens, `design/README.md` and the matching screens in `design/screens/`.
 

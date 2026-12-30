@@ -47,7 +47,7 @@ Text(title).foregroundStyle(MuseTheme.colors.textPrimary).font(MuseTheme.typogra
 
 - Use a role for its meaning, not because its color happens to fit. `aiText` is for AI content only.
 - A size that belongs to one component, such as an icon inside a button, still comes from a `space…` value if one fits. If none fits, add a token.
-- Only the theme files import `core:design` tokens, and on iOS only they import `SharedLogic`.
+- Only the theme files import `core:design` tokens, and on iOS only they import `CoreDesign`.
 
 ## Adding one
 
