@@ -2,6 +2,8 @@ package com.ibrahimutkusarican.muse.core.ai
 
 import com.ibrahimutkusarican.muse.core.domain.ArtworkRecord
 import com.ibrahimutkusarican.muse.core.domain.SearchIntent
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -11,8 +13,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
 
 /** Saved answers instead of a model, for tests and the demo switch in debug builds. */
 class FakeArtGuide(

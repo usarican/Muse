@@ -1,11 +1,11 @@
 package com.ibrahimutkusarican.muse.core.database
 
 import androidx.sqlite.SQLiteException
-import kotlinx.coroutines.flow.first
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
+import kotlinx.coroutines.flow.first
 
 class WorkDaoTest {
 

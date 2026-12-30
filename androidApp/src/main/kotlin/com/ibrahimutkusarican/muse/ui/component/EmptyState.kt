@@ -100,7 +100,13 @@ private fun EmptyStateNoResultsPreview() = PreviewSurface {
         icon = R.drawable.ic_search,
         highlighted = false,
     ) {
-        MuseButton("Remove “Neon pink”", onClick = {}, style = MuseButtonStyle.Tonal, icon = R.drawable.ic_close, large = true)
+        MuseButton(
+            "Remove “Neon pink”",
+            onClick = {},
+            style = MuseButtonStyle.Tonal,
+            icon = R.drawable.ic_close,
+            large = true,
+        )
         MuseButton("Search by keywords instead", onClick = {}, style = MuseButtonStyle.Text)
     }
 }

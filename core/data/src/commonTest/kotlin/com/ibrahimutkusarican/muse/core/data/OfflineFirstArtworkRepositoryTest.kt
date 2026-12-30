@@ -5,13 +5,13 @@ import com.ibrahimutkusarican.muse.core.domain.ArtworkList
 import com.ibrahimutkusarican.muse.core.domain.DataError
 import com.ibrahimutkusarican.muse.core.domain.DomainResult
 import com.ibrahimutkusarican.muse.core.domain.FavoriteSort
-import kotlinx.coroutines.flow.toList
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.flow.toList
 
 class OfflineFirstArtworkRepositoryTest {
 

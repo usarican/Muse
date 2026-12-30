@@ -55,7 +55,7 @@ abstract class GenerateApiContact : DefaultTask() {
 
             internal const val API_CONTACT = "$value"
 
-            """.trimIndent()
+            """.trimIndent(),
         )
     }
 }

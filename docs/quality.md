@@ -17,15 +17,19 @@
 
 ## Lint
 
-detekt and ktlint for Kotlin, SwiftLint and SwiftFormat for Swift. Set up in T5 and T21. Suppressing a rule needs a reason in the same line.
+```bash
+./gradlew detekt ktlintCheck   # what CI runs
+./gradlew ktlintFormat         # fixes most of the format
+```
+
+detekt (`config/detekt.yml`) and ktlint (`.editorconfig`) for Kotlin. SwiftLint and SwiftFormat for Swift come with T21. Suppressing a rule needs a reason in the same line.
 
 ## CI (GitHub Actions)
 
 | When | Runner | Steps |
 | --- | --- | --- |
-| Every PR | Ubuntu | detekt + ktlint → shared tests → `:androidApp:testDebugUnitTest` → `assembleDebug` → coverage |
-| PR that changes iOS or shared code | macOS | SwiftLint → `xcodebuild test` |
-| `main` | macOS | iOS build |
+| Every PR, and `main` | Ubuntu, `ci.yml` | detekt + ktlint → shared tests → `:androidApp:testDebugUnitTest` → `assembleDebug`. Coverage comes with T21 |
+| The same, if iOS or shared code changes | macOS, `ios.yml` | Shared tests in the simulator → `xcodebuild build`. SwiftLint and `xcodebuild test` come with T21 |
 | Release tag | Ubuntu | APK on GitHub Releases |
 
-A red PR is not merged. Dependabot or Renovate keeps dependencies current.
+Actions are pinned to a commit, because a tag can be moved. The token can only read. A red PR is not merged. Dependabot or Renovate keeps dependencies current.

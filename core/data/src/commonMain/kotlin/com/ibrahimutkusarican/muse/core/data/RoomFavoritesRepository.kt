@@ -7,10 +7,10 @@ import com.ibrahimutkusarican.muse.core.domain.DomainResult
 import com.ibrahimutkusarican.muse.core.domain.Favorite
 import com.ibrahimutkusarican.muse.core.domain.FavoriteSort
 import com.ibrahimutkusarican.muse.core.domain.FavoritesRepository
+import kotlin.time.Clock
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import kotlin.time.Clock
 
 internal class RoomFavoritesRepository(
     private val favoriteDao: FavoriteDao,
