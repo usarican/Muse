@@ -38,7 +38,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
@@ -47,9 +46,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil3.compose.AsyncImage
+import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.toBitmap
 import com.ibrahimutkusarican.muse.R
+import com.ibrahimutkusarican.muse.core.ai.GuideAvailability.Failed
+import com.ibrahimutkusarican.muse.core.ai.GuideAvailability.Ready
 import com.ibrahimutkusarican.muse.presentation.ArtworkUi
 import com.ibrahimutkusarican.muse.presentation.Content
 import com.ibrahimutkusarican.muse.presentation.UiText
@@ -62,10 +63,12 @@ import com.ibrahimutkusarican.muse.presentation.detail.GuideState
 import com.ibrahimutkusarican.muse.theme.ArtworkTheme
 import com.ibrahimutkusarican.muse.theme.MuseTheme
 import com.ibrahimutkusarican.muse.theme.mainColor
+import com.ibrahimutkusarican.muse.ui.component.ArtworkImage
 import com.ibrahimutkusarican.muse.ui.component.ComponentPreviews
 import com.ibrahimutkusarican.muse.ui.component.EmptyState
 import com.ibrahimutkusarican.muse.ui.component.FactRow
 import com.ibrahimutkusarican.muse.ui.component.FavoriteButton
+import com.ibrahimutkusarican.muse.ui.component.GuideFailed
 import com.ibrahimutkusarican.muse.ui.component.MuseButton
 import com.ibrahimutkusarican.muse.ui.component.RowPlace
 import com.ibrahimutkusarican.muse.ui.component.Segment
@@ -189,17 +192,16 @@ private fun Picture(
     var loaded by remember { mutableStateOf<coil3.Image?>(null) }
     LaunchedEffect(loaded) { loaded?.let { onMainColor(it.toBitmap().mainColor()) } }
     Box {
-        AsyncImage(
-            model = artwork.detailImageUrl,
+        ArtworkImage(
+            url = artwork.detailImageUrl,
             contentDescription = artwork.imageLabel,
             modifier = Modifier
                 .padding(bottom = dimens.controlLarge / 2) // half of the heart hangs below the image
                 .fillMaxWidth()
                 .aspectRatio(PICTURE_RATIO)
-                .clip(pictureShape)
-                .background(MuseTheme.colors.surfaceContainerLow),
+                .clip(pictureShape),
+            canRetry = true,
             onSuccess = { loaded = it.result.image },
-            contentScale = ContentScale.Crop,
         )
         FavoriteButton(
             title = artwork.title,

@@ -71,10 +71,16 @@ class PagedArtworks internal constructor(
     fun refresh() = presenter.refresh()
 }
 
-fun pagedArtworks(viewModel: DiscoverViewModel) = PagedArtworks(viewModel.artworks, viewModel.viewModelScope) { states, count ->
+fun pagedArtworks(viewModel: DiscoverViewModel) = PagedArtworks(
+    viewModel.artworks,
+    viewModel.viewModelScope,
+) { states, count ->
     viewModel.onIntent(DiscoverIntent.ListChanged(states, count))
 }
 
-fun pagedArtworks(viewModel: SearchViewModel) = PagedArtworks(viewModel.results, viewModel.viewModelScope) { states, count ->
+fun pagedArtworks(viewModel: SearchViewModel) = PagedArtworks(
+    viewModel.results,
+    viewModel.viewModelScope,
+) { states, count ->
     viewModel.onAction(SearchAction.ListChanged(states, count))
 }

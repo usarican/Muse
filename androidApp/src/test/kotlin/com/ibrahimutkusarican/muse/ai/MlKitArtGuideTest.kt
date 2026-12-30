@@ -18,6 +18,9 @@ import com.ibrahimutkusarican.muse.core.ai.GuidePrompts
 import com.ibrahimutkusarican.muse.core.ai.GuideStyle
 import com.ibrahimutkusarican.muse.core.domain.ArtworkRecord
 import com.ibrahimutkusarican.muse.core.domain.SearchIntent
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.Flow
@@ -29,9 +32,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertNull
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class MlKitArtGuideTest {
@@ -61,7 +61,10 @@ class MlKitArtGuideTest {
 
     @Test
     fun `an unavailable model is unsupported`() {
-        assertEquals(listOf<GuideAvailability>(Unsupported), statesDuringPrepare(FakeNanoModel({ FeatureStatus.UNAVAILABLE })))
+        assertEquals(
+            listOf<GuideAvailability>(Unsupported),
+            statesDuringPrepare(FakeNanoModel({ FeatureStatus.UNAVAILABLE })),
+        )
     }
 
     @Test
@@ -251,7 +254,10 @@ class MlKitArtGuideTest {
 
     @Test
     fun `any other model error is unknown once checked`() = runTest {
-        val guide = CheckedArtGuide(MlKitArtGuide(FakeNanoModel(pieces = flow { throw error(ErrorCode.BACKGROUND_USE_BLOCKED) })))
+        val guide =
+            CheckedArtGuide(
+                MlKitArtGuide(FakeNanoModel(pieces = flow { throw error(ErrorCode.BACKGROUND_USE_BLOCKED) })),
+            )
         guide.prepare()
 
         assertEquals(

@@ -42,7 +42,7 @@ class SettingsViewModel(
     private val _effects = Channel<SettingsEffect>(Channel.BUFFERED)
     val effects: Flow<SettingsEffect> = _effects.receiveAsFlow()
 
-    /** Goes up when the cache is cleared: a size that could not be read gets another chance. */
+    /** Goes up to measure the cache again. A size that could not be read gets another chance. */
     private val attempt = MutableStateFlow(0)
 
     /** The device was asked, so `Unsupported` is an answer and not only the start value. */
@@ -75,6 +75,7 @@ class SettingsViewModel(
 
     fun onIntent(intent: SettingsIntent) {
         when (intent) {
+            SettingsIntent.RefreshCacheSize -> attempt.update { it + 1 }
             is SettingsIntent.SetTheme -> save { settings.setThemeMode(intent.mode) }
             is SettingsIntent.SetGuideEnabled -> save {
                 settings.setGuideEnabled(intent.isEnabled).also { checkGuide() }

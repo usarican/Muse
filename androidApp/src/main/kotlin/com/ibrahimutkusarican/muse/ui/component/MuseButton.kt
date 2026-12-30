@@ -57,7 +57,9 @@ fun MuseButton(
         colors = when (style) {
             MuseButtonStyle.Filled -> ButtonDefaults.buttonColors(colors.primary, colors.onPrimary)
             MuseButtonStyle.Tonal -> ButtonDefaults.buttonColors(colors.primaryContainer, colors.onPrimaryContainer)
-            MuseButtonStyle.Outlined, MuseButtonStyle.Text -> ButtonDefaults.textButtonColors(contentColor = colors.primary)
+            MuseButtonStyle.Outlined, MuseButtonStyle.Text -> ButtonDefaults.textButtonColors(
+                contentColor = colors.primary,
+            )
             MuseButtonStyle.Guide -> ButtonDefaults.buttonColors(colors.aiFill, colors.onAi)
         },
         border = if (style == MuseButtonStyle.Outlined) BorderStroke(dimens.border, colors.outline) else null,

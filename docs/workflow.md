@@ -32,7 +32,7 @@ It is not part of CI: the repo is public, and a job there would need a key. The 
 
 ## By hand
 
-The first of each is mine, without an agent: CI job, detekt and ktlint setup, unit test, Compose UI test, XCUITest, skill. After that, break it on purpose and fix it for 15 minutes before asking.
+The first of each is mine, without an agent: unit test, Compose UI test, XCUITest, skill. After that, break it on purpose and fix it for 15 minutes before asking.
 
 I am finished learning this when I can build a lint and test CI in 30 minutes without AI, explain each line in the build and workflow files, and find the problem in a red iOS build log.
 
@@ -44,6 +44,6 @@ I am finished learning this when I can build a lint and test CI in 30 minutes wi
 | `agents/test-writer.md` | Writes tests from the spec, not from the implementation |
 | `agents/reviewer.md` | Reviews a diff against the rules, changes nothing |
 | `hooks/format.sh` | After an edit: formats that file with ktlint or SwiftFormat, if installed |
-| `hooks/check.sh` | Before the agent stops: runs detekt (once set up) and the shared tests if Kotlin changed |
+| `hooks/check.sh` | Before the agent stops: runs detekt, ktlint and the shared tests if Kotlin changed |
 
 Skills come later. After the first finished feature we write them from real code: `kmp-feature`, `swiftui-observable-wrapper`, `write-adr`.

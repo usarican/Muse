@@ -36,7 +36,7 @@ The iOS app is built from `iosApp/` in Xcode.
 1. `core:domain` imports no Ktor, Room, Android or Apple API.
 2. Network results go to Room first. The UI only observes the database.
 3. Exceptions become `DataError` in the module where they happen. They never reach a ViewModel.
-4. Screens use MVI: one `State`, one `Intent`, one `Effect` type. No generics in `State`.
+4. Screens use MVI: one `State`, one `Intent`, at most one `Effect` type. No generics in `State`.
 5. Views draw `State` and send `Intent`. No business logic in Compose or SwiftUI.
 6. On iOS only the `@Observable` wrappers, the theme files, `iOSApp.swift` (for `initKoin()`) and the Swift `ArtGuide` import the shared framework. Views never do.
 7. Every feature works without AI. Amber marks AI content and nothing else.

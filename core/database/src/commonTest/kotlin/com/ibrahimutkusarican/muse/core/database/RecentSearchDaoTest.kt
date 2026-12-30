@@ -1,8 +1,8 @@
 package com.ibrahimutkusarican.muse.core.database
 
-import kotlinx.coroutines.flow.first
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlinx.coroutines.flow.first
 
 class RecentSearchDaoTest {
 

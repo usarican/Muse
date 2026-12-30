@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,15 +21,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.style.TextOverflow
-import coil3.compose.AsyncImage
 import com.ibrahimutkusarican.muse.R
 import com.ibrahimutkusarican.muse.presentation.ArtworkUi
 import com.ibrahimutkusarican.muse.theme.MuseTheme
+import com.ibrahimutkusarican.muse.ui.component.ArtworkImage
 import com.ibrahimutkusarican.muse.ui.component.ComponentPreviews
 import com.ibrahimutkusarican.muse.ui.component.FavoriteButton
 import com.ibrahimutkusarican.muse.ui.component.MuseButton
@@ -55,11 +57,10 @@ internal fun TodaysPick(
             .background(MuseTheme.colors.surfaceContainerLow)
             .clickable(onClick = onOpen, role = Role.Button),
     ) {
-        AsyncImage(
-            model = artwork.detailImageUrl,
+        ArtworkImage(
+            url = artwork.detailImageUrl,
             contentDescription = null, // the title and the artist are read with it
             modifier = Modifier.matchParentSize(),
-            contentScale = ContentScale.Crop,
         )
         // Gives the card its shape. With large text the texts below make it taller.
         Spacer(Modifier.fillMaxWidth().aspectRatio(PICK_RATIO))

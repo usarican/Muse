@@ -8,6 +8,10 @@ import com.ibrahimutkusarican.muse.core.domain.DomainResult
 import com.ibrahimutkusarican.muse.core.domain.FavoriteSort
 import com.ibrahimutkusarican.muse.core.domain.Settings
 import com.ibrahimutkusarican.muse.core.domain.ThemeMode
+import kotlin.random.Random
+import kotlin.test.AfterTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
@@ -19,10 +23,6 @@ import kotlinx.coroutines.test.runTest
 import okio.FileSystem
 import okio.Path
 import okio.SYSTEM
-import kotlin.random.Random
-import kotlin.test.AfterTest
-import kotlin.test.Test
-import kotlin.test.assertEquals
 
 class DataStoreSettingsRepositoryTest {
 

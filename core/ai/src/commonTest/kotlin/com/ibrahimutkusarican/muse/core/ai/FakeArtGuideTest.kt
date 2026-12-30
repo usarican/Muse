@@ -3,15 +3,15 @@ package com.ibrahimutkusarican.muse.core.ai
 import app.cash.turbine.test
 import com.ibrahimutkusarican.muse.core.domain.ArtworkRecord
 import com.ibrahimutkusarican.muse.core.domain.SearchIntent
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.test.assertTrue
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertIs
-import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class FakeArtGuideTest {

@@ -5,8 +5,8 @@ import com.ibrahimutkusarican.muse.core.database.RecentSearchEntity
 import com.ibrahimutkusarican.muse.core.domain.DataError
 import com.ibrahimutkusarican.muse.core.domain.DomainResult
 import com.ibrahimutkusarican.muse.core.domain.RecentSearchRepository
-import kotlinx.coroutines.flow.Flow
 import kotlin.time.Clock
+import kotlinx.coroutines.flow.Flow
 
 private const val KEEP = 10
 

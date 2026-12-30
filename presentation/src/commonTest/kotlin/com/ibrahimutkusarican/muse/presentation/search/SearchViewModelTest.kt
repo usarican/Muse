@@ -14,6 +14,7 @@ import com.ibrahimutkusarican.muse.presentation.failed
 import com.ibrahimutkusarican.muse.presentation.loadStates
 import com.ibrahimutkusarican.muse.presentation.navigation.NavigationCommand
 import com.ibrahimutkusarican.muse.presentation.navigation.Route
+import com.ibrahimutkusarican.muse.presentation.navigation.Tab
 import com.ibrahimutkusarican.muse.presentation.viewModelTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -247,6 +248,13 @@ class SearchViewModelTest {
         openSearch().send(SearchAction.OpenArtwork(1))
 
         assertEquals(listOf<NavigationCommand>(NavigationCommand.Open(Route.Detail(1))), navigation)
+    }
+
+    @Test
+    fun `browsing favorites selects their tab`() = viewModelTest {
+        openSearch().send(SearchAction.BrowseFavorites)
+
+        assertEquals(listOf<NavigationCommand>(NavigationCommand.Select(Tab.Favorites)), navigation)
     }
 
     @Test
