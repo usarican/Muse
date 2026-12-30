@@ -88,7 +88,7 @@ class OfflineFirstArtworkRepositoryTest {
     }
 
     @Test
-    fun `clearing the cache deletes images, but not those of favorites`() = dataTest {
+    fun `clearing the cache deletes images but not those of favorites`() = dataTest {
         artworks.refreshArtwork(1)
         artworks.refreshArtwork(2)
         favorites.add(2)
