@@ -69,7 +69,12 @@ internal fun TodaysPick(
                     .fillMaxWidth()
                     .padding(top = dimens.space48) // room for the label
                     .background(Brush.verticalGradient(listOf(Color.Transparent, MuseTheme.colors.background)))
-                    .padding(start = dimens.space20, top = dimens.space48, end = dimens.space20, bottom = dimens.space20),
+                    .padding(
+                        start = dimens.space20,
+                        top = dimens.space48,
+                        end = dimens.space20,
+                        bottom = dimens.space20,
+                    ),
                 verticalArrangement = Arrangement.spacedBy(dimens.space4),
             ) {
                 PickTexts(artwork)

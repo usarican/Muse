@@ -26,7 +26,9 @@ import com.ibrahimutkusarican.muse.ui.resolve
 internal fun ColumnScope.GuidePanel(state: DetailState, onIntent: (DetailIntent) -> Unit) {
     val guide = state.guide
     GuideCard(
-        provenance = stringResource(if (state.isDemoGuide) R.string.guide_provenance_demo else R.string.guide_provenance),
+        provenance = stringResource(
+            if (state.isDemoGuide) R.string.guide_provenance_demo else R.string.guide_provenance,
+        ),
         onStop = if (guide is GuideState.Streaming) ({ onIntent(DetailIntent.StopGuide) }) else null,
     ) {
         when (guide) {
