@@ -37,6 +37,7 @@ Goal: two working days. Day 1 ends with frozen contracts, day 2 builds both UIs 
 | [T23](T23-readme-demo.md) | README, screenshots, demo video | T14–T19 | me + agent | ⬜ |
 | [T24](T24-release.md) | Release, APK, LinkedIn | T20–T23 | me | ⬜ |
 | [T28](T28-review-loop.md) | Review loop: review, fix, review again | T3 | agent | ✅ |
+| [T30](T30-faster-tasks.md) | Make tasks faster: where the time goes, and what to change | – | me + agent | ⬜ |
 
 ## What can run at the same time
 
