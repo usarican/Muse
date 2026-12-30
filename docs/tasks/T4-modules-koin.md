@@ -9,10 +9,10 @@ Read: `architecture.md`, `libraries.md`
 
 Done when:
 - [x] `./gradlew :androidApp:assembleDebug testAndroidHostTest` passes
-- [ ] The app starts on the emulator and shows an empty screen
+- [x] The app starts on the emulator and shows an empty screen
 - [x] No module depends on something the table does not allow
 - [x] The Gradle and KSP points in `libraries.md` are settled
 
-Merged on 28 Dec 2026 with these checks still open. T4 becomes ✅ when they and the emulator box above are done:
-- [ ] The iOS app builds in Xcode, starts, and shows an empty screen (`iOSApp.swift` starts Koin)
-- [ ] `./gradlew :sharedLogic:iosSimulatorArm64Test` passes on a Mac
+Merged on 28 Dec 2026 with these checks still open. All were done on 30 Dec 2026, the iOS ones with Xcode 16.4:
+- [x] The iOS app builds in Xcode, starts, and shows an empty screen (`iOSApp.swift` starts Koin)
+- [x] `./gradlew :sharedLogic:iosSimulatorArm64Test` passes on a Mac
