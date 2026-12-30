@@ -3,6 +3,7 @@ package com.ibrahimutkusarican.muse
 import com.ibrahimutkusarican.muse.core.ai.ArtGuide
 import com.ibrahimutkusarican.muse.core.ai.CheckedArtGuide
 import com.ibrahimutkusarican.muse.core.ai.FakeArtGuide
+import com.ibrahimutkusarican.muse.core.ai.GuideAvailability
 import com.ibrahimutkusarican.muse.core.domain.AppInfo
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module
@@ -20,8 +21,8 @@ fun initKoin() {
 /** The iOS half of [sharedModules]. */
 private val iosModule: Module = module {
     single { appInfo() }
-    // Until T19 brings the real one.
-    single<ArtGuide> { CheckedArtGuide(FakeArtGuide()) }
+    // Until T19 brings the real one there is no Guide on iOS, only the Demo Guide of debug builds.
+    single<ArtGuide> { CheckedArtGuide(FakeArtGuide(GuideAvailability.Unsupported)) }
 }
 
 @OptIn(ExperimentalNativeApi::class)

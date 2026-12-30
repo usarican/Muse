@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		4E554B450000000000000001 /* Nuke in Frameworks */ = {isa = PBXBuildFile; productRef = 4E554B450000000000000003 /* Nuke */; };
+		4E554B450000000000000002 /* NukeUI in Frameworks */ = {isa = PBXBuildFile; productRef = 4E554B450000000000000004 /* NukeUI */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		63516690653956247F152C68 /* Muse.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Muse.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -41,6 +46,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4E554B450000000000000001 /* Nuke in Frameworks */,
+				4E554B450000000000000002 /* NukeUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -85,6 +92,8 @@
 			);
 			name = iosApp;
 			packageProductDependencies = (
+				4E554B450000000000000003 /* Nuke */,
+				4E554B450000000000000004 /* NukeUI */,
 			);
 			productName = iosApp;
 			productReference = 63516690653956247F152C68 /* Muse.app */;
@@ -114,6 +123,9 @@
 			);
 			mainGroup = 9EDF886FDC509144DBBC8CFD;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4E554B450000000000000005 /* XCRemoteSwiftPackageReference "Nuke" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F618475F05D238BB95C751EF /* Products */;
 			projectDirPath = "";
@@ -368,6 +380,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4E554B450000000000000005 /* XCRemoteSwiftPackageReference "Nuke" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/kean/Nuke";
+			requirement = {
+				kind = exactVersion;
+				version = 12.8.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4E554B450000000000000003 /* Nuke */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4E554B450000000000000005 /* XCRemoteSwiftPackageReference "Nuke" */;
+			productName = Nuke;
+		};
+		4E554B450000000000000004 /* NukeUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4E554B450000000000000005 /* XCRemoteSwiftPackageReference "Nuke" */;
+			productName = NukeUI;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = BB5BC0D46A01B96249120D56 /* Project object */;
 }

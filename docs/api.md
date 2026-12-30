@@ -41,7 +41,7 @@ query[bool][must][2][simple_query_string][flags]=NONE
 - No key. Anonymous limit: 60 requests per minute per IP. Search is debounced by 300 ms.
 - `limit` is at most 100, and one search returns at most **1,000 records**: with 20 per page, page 50 works and page 51 is a 403. The official docs say 10,000. The plain listing goes further. `total` and `total_pages` ignore this limit. We load 20 per page.
 - Always send `fields`, with only what we use, and the same list in every call. The database keeps one row per work, so a call with fewer fields would erase what another one saved.
-- Send an `AIC-User-Agent` header with the project name and a contact. The museum asks for an email. The repo is public, so the address comes from the Gradle property `muse.apiContact` in `~/.gradle/gradle.properties`, and the default is the repo URL. Whatever is set ends up readable inside the APK.
+- Send an `AIC-User-Agent` header with the project name and a contact. The museum asks for an email. The repo is public, so the address comes from the Gradle property `muse.apiContact` in `~/.gradle/gradle.properties`, and the default is the repo URL. Whatever is set ends up readable inside the APK. Send it with images too: without it the image server answers iOS with 403.
 - Take the image base from `config.iiif_url` in the response.
   - Detail: `{iiif_url}/{image_id}/full/843,/0/default.jpg`
   - Grid: the same with `400,`
