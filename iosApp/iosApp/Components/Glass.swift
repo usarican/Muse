@@ -19,8 +19,23 @@ extension View {
     }
 
     private func plainGlass(in shape: some Shape, overArt: Bool) -> some View {
-        background(.ultraThinMaterial, in: shape)
-            .background(overArt ? MuseTheme.colors.glassOverArtBg : MuseTheme.colors.glassBg, in: shape)
+        modifier(PlainGlass(shape: shape, overArt: overArt))
+    }
+}
+
+private struct PlainGlass<Ground: Shape>: ViewModifier {
+    @Environment(\.colorScheme) private var colorScheme
+    let shape: Ground
+    let overArt: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .background {
+                // The color lies on the material. Over art both stay dark, also in light mode.
+                shape.fill(.ultraThinMaterial)
+                    .overlay(shape.fill(overArt ? MuseTheme.colors.glassOverArtBg : MuseTheme.colors.glassBg))
+                    .environment(\.colorScheme, overArt ? .dark : colorScheme)
+            }
             .overlay(shape.stroke(MuseTheme.colors.glassBorder, lineWidth: MuseTheme.dimens.hairline))
     }
 }
