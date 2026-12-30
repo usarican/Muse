@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">Muse</string>
+
+    <string name="back">Back</string>
+
+    <string name="tab_discover">Discover</string>
+    <string name="tab_search">Search</string>
+    <string name="tab_favorites">Favorites</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Read by screen readers, with "checked" or "not checked" after it. %1$s is the title of a work. -->
+    <string name="favorite">Favorite, %1$s</string>
+    <!-- %1$s is the value of a search filter, such as Blue. -->
+    <string name="chip_remove">Remove %1$s</string>
+    <string name="search_clear">Clear search</string>
+    <string name="guide_stop">Stop the Guide</string>
 </resources>

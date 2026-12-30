@@ -42,6 +42,7 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
     implementation(libs.koin.android)
+    implementation(libs.material.color.utilities)
     implementation(libs.mlkit.genai.prompt)
 
     testImplementation(libs.kotlin.testJunit)

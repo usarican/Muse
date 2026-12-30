@@ -67,9 +67,15 @@ object AndroidType : MuseType {
     /** Typography.titleMedium: tile titles, list rows, card titles. */
     val titleMedium = TypeToken(ROBOTO_FLEX, size = 16.0, lineHeight = 24.0, weight = 600)
 
+    /** Typography.bodyMedium: the second line of rows, banners and Guide errors. */
+    val bodyMedium = TypeToken(ROBOTO_FLEX, size = 14.0, lineHeight = 20.0, weight = 400)
+
+    /** Typography.bodySmall: artist and date under a tile, what a Guide answer is based on. */
+    val bodySmall = TypeToken(ROBOTO_FLEX, size = 13.0, lineHeight = 18.0, weight = 400)
+
     /** Typography.labelLarge: buttons, chips (600 when selected). */
     val labelLarge = TypeToken(ROBOTO_FLEX, size = 14.0, lineHeight = 20.0, weight = 500)
 
-    /** Typography.labelMedium: nav labels (500), provenance, metadata. */
+    /** Typography.labelMedium: nav labels, provenance. */
     val labelMedium = TypeToken(ROBOTO_FLEX, size = 12.0, lineHeight = 16.0, weight = 600)
 }

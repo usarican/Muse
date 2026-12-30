@@ -69,7 +69,7 @@ First look for a role that already has this meaning. Two names for one meaning i
 | Color | `ThemeColors.kt`: the property, and its line in `themeColors()`. If a Material component should use it too, its role in `toColorScheme()` | `ThemeColors.swift`: one `let` |
 | Text style | `ThemeTypography.kt`: one `val`. If it replaces a Material style, its line in `MaterialTypography` | `ThemeTypography.swift`: one `let`, relative to a system text style so that it scales |
 | Gap or size | `ThemeDimens.kt`: one `val` | `ThemeDimens.swift`: one `let` in `Dimens` |
-| Corner | `ThemeDimens.kt`: its slot in `ThemeShapes`. Material has a fixed set of slots, so any other corner gets its own `val` in that file | `ThemeDimens.swift`: one `let` in `Shapes` |
+| Corner | `ThemeDimens.kt`: one `val` in `ThemeShapes`. If it is one of Material's slots, its line in `MaterialShapeScale` too | `ThemeDimens.swift`: one `let` in `Shapes` |
 
 The compiler does not notice a forgotten iOS theme line, only a missing value in step 1.
 
