@@ -15,9 +15,9 @@ T4 turned the template into these modules. Gradle paths match the names: `core:d
 | `core:ai` | `ArtGuide`, prompts, output checks, fallbacks, `FakeArtGuide`, `SwitchedArtGuide` | `core:domain` |
 | `core:design` | Design tokens as plain numbers: colors, type, sizes. No UI types. Why: [ADR 0008](adr/0008-shared-design-tokens.md) | nothing |
 | `presentation` | ViewModels, State / Intent / Effect, `UiText`, `toFooter()`, `MessageCenter` | `core:domain`, `core:ai` |
-| `sharedLogic` | The one framework iOS imports. `sharedModules()` for Koin; in `iosMain`: `initKoin()`, `ViewModelProvider`, `PagedArtworks` | all of the above |
+| `sharedLogic` | What iOS builds from. `sharedModules()` for Koin; in `iosMain`: `initKoin()`, `ViewModelProvider`, `PagedArtworks` and the flows for the Swift `ArtGuide` | all of the above |
 | `androidApp` | Compose UI, Navigation 3, ML Kit `ArtGuide` | `sharedLogic`, `presentation`, `core:domain`, `core:ai`, `core:design` |
-| `iosApp` | SwiftUI, `@Observable` wrappers, Foundation Models `ArtGuide` | the `SharedLogic` framework |
+| `iosApp` | SwiftUI, `@Observable` wrappers, Foundation Models `ArtGuide` | `SharedLogic`, and the Swift modules it exports |
 
 - **`sharedLogic` stays.** Xcode already imports `SharedLogic`, so keeping it as the umbrella means no Xcode project change.
 - **`sharedUI` is gone.** It was the Compose Multiplatform module. `androidApp` uses Jetpack Compose.
@@ -70,11 +70,12 @@ Short messages that must outlive the screen that caused them go through one `Mes
 - One `@Observable` wrapper per ViewModel. It reads state with `for await`, sends intents, cancels its task and clears the ViewModel in `deinit`.
 - Swift cannot call reified generics, so ViewModels come from `ViewModelProvider`, not from `get<T>()`.
 - `initKoin()` runs once at launch, in the `init()` of `iOSApp.swift`. T19 makes it receive the Swift `ArtGuide`.
-- How Kotlin reaches Swift is decided by the T11 spike: [ADR 0003](adr/0003-swift-interop.md).
+- Kotlin reaches Swift through Swift export: [ADR 0003](adr/0003-swift-interop.md). Read a flow with `asAsyncSequence()` and a sealed type with `sealedType()`.
+- A wrapper ends its ViewModel with `ViewModelProvider.close()`. A paged list comes from `pagedArtworks(viewModel)` and ends with it.
 
 ## What Views may import
 
-A SwiftUI View never imports `SharedLogic`. It uses its wrapper's plain Swift properties and `MuseTheme.colors`, `.typography`, `.dimens` and `.shapes`. This keeps Kotlin types out of the screens, and a change of interop method (T11) out of them too.
+A SwiftUI View never imports `SharedLogic` or a module that comes with it (`Presentation`, `CoreDesign`, `CoreAi`, `CoreDomain`). It uses its wrapper's plain Swift properties and `MuseTheme.colors`, `.typography`, `.dimens` and `.shapes`. This keeps Kotlin types out of the screens, and a change of interop method out of them too.
 
 ## Navigation
 

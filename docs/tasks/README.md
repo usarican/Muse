@@ -16,19 +16,19 @@ Goal: two working days. Day 1 ends with frozen contracts, day 2 builds both UIs 
 | [T8](T8-core-ai.md) | `core:ai` | T4 | agent | ✅ |
 | [T25](T25-shared-design-tokens.md) | Shared design tokens in `core:design`, thin `MuseTheme` on both platforms | T4 | agent | ✅ |
 | [T9](T9-android-theme.md) | Android theme and components | T25 | agent | ✅ |
-| [T10](T10-ios-theme.md) | iOS theme and components | T2, T25 | agent | ⏸ |
+| [T10](T10-ios-theme.md) | iOS theme and components | T25 | agent | ⬜ |
 | **Shared core** | | | | |
-| [T11](T11-swift-interop-spike.md) | Swift interop spike | T2, T4 | me + agent | ⏸ |
+| [T11](T11-swift-interop-spike.md) | Swift interop spike | T4 | agent | ✅ |
 | [T12](T12-core-data.md) | `core:data` | T6, T7 | agent | ✅ |
 | [T13](T13-presentation.md) | `presentation` | T8, T12 | agent | ✅ |
 | [T26](T26-guide-download-on-tap.md) | The model downloads when the Guide is first opened. Contract change before the screens | T13 | agent | ✅ |
 | **Screens** | | | | |
 | [T14](T14-android-discover-detail.md) | Android Discover and Detail. The frame is done | T9, T13 | agent | 🔵 |
 | [T15](T15-android-search-favorites-settings.md) | Android Search, Favorites, Settings | T9, T13, frame of T14 | agent | ⬜ |
-| [T16](T16-ios-discover-detail.md) | iOS Discover and Detail | T10, T11, T13 | agent | ⏸ |
-| [T17](T17-ios-search-favorites-settings.md) | iOS Search, Favorites, Settings | T10, T11, T13 | agent | ⏸ |
+| [T16](T16-ios-discover-detail.md) | iOS Discover and Detail | T10, T11, T13 | agent | ⬜ |
+| [T17](T17-ios-search-favorites-settings.md) | iOS Search, Favorites, Settings | T10, T11, T13 | agent | ⬜ |
 | [T18](T18-android-artguide.md) | Android `ArtGuide` with ML Kit | T8 | agent | ✅ |
-| [T19](T19-ios-artguide.md) | iOS `ArtGuide` with Foundation Models | T8, T11 | agent | ⏸ |
+| [T19](T19-ios-artguide.md) | iOS `ArtGuide` with Foundation Models | T2 to compile, T8, T11 | agent | ⏸ |
 | **Delivery** | | | | |
 | [T20](T20-ui-tests.md) | UI tests | T14–T17 | me first, then agent | ⬜ |
 | [T21](T21-ios-ci.md) | iOS CI job, coverage | T5, T16 | agent | ⬜ |
@@ -48,18 +48,16 @@ flowchart LR
   T8 --> T13
   T8 --> T18
   T9 & T13 --> T14 & T15
-  T2:::wait --> T10:::wait & T11:::wait
+  T2:::wait --> T19
   T4 --> T11
-  T10 & T11 & T13 --> T16:::wait & T17:::wait
+  T10 & T11 & T13 --> T16 & T17
   T8 & T11 --> T19:::wait
   classDef wait stroke-dasharray:4 4
 ```
 
-Dashed tasks need Xcode 27, so they wait for T2. Everything else can move.
+Only T19 needs Xcode 27 to compile, so it waits for T2. The other iOS tasks are built with Xcode 16.4. Liquid Glass goes behind a compiler check there, and is looked at once T2 is done.
 
 **T25 has a higher number but runs early:** numbers stay as they are, so links to older tasks do not break. Both themes wait for it, so no screen is built on copied values.
-
-**Changed when T2 was postponed:** T13 used to wait for T11, which would have stopped Android too. Now T13 goes first. The price: if the spike shows that a contract does not reach Swift well, that contract changes after Android already uses it. Flat state without generics keeps the risk small, and T11 checks the real contracts from T13 if they exist by then.
 
 **If time runs out:** T20 and T22 move to a third day. A working app ships first.
 

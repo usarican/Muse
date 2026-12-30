@@ -89,11 +89,13 @@ internal class OfflineFirstArtworkRepository(
 /**
  * Paging asks the museum for the next page as soon as it has read the last saved one, and every saved page makes it
  * read [PagingConfig.initialLoadSize] works again. The default of three pages would fetch one page more at each start.
+ *
+ * That second read starts near the visible works. Placeholders keep the place of those above, so the list does not jump.
  */
 private val pagingConfig = PagingConfig(
     pageSize = PAGE_SIZE,
     prefetchDistance = 6,
-    enablePlaceholders = false,
+    enablePlaceholders = true,
     initialLoadSize = PAGE_SIZE * 2,
 )
 

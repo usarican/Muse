@@ -5,7 +5,7 @@ import SwiftUI
 struct iOSApp: App {
     init() {
         // Kotlin's initKoin(). The Objective-C export adds "do" to names that start with "init".
-        InitKoinKt.doInitKoin()
+        initKoin()
     }
 
     var body: some Scene {

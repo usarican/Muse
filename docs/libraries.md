@@ -39,7 +39,7 @@ Versions live in `gradle/libs.versions.toml`. This table says what we chose and 
 ## Check these first
 
 - **detekt.** Stable is 1.23.8, from early 2025. The 2.0 line is still alpha; alpha.7 was built with Kotlin 2.4.10. T5 tries both on this repo and writes down the choice.
-- **SKIE.** 0.10.17 supports Kotlin 2.5.0. If we end up on SKIE, upgrade Kotlin only after SKIE supports it.
+- **Swift export.** Part of Kotlin 2.5.0 and still Beta. Build the iOS app before merging a Kotlin upgrade.
 
 ## Settled in T4
 

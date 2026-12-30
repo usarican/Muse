@@ -192,8 +192,9 @@ private class Screen(paging: Flow<PagingData<Artwork>>, scope: TestScope) {
         scope.backgroundScope.launch { paging.collectLatest(presenter::collectFrom) }
     }
 
+    /** [index] is a place in [items]. The works above them can be placeholders. */
     fun show(index: Int) {
-        presenter[index]
+        presenter[presenter.snapshot().placeholdersBefore + index]
     }
 
     fun retry() = presenter.retry()

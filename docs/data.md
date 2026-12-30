@@ -83,8 +83,7 @@ Rules:
 6. The end is reached at `totalPages` **or** at the API's 1,000-record search limit, whichever comes first.
 7. The key of a search is its words in lower case, without extra spaces. Blank words find nothing and send no request.
 8. Clearing the cache restarts the lists that are open. Without that, a list that had reached its end would stay empty.
-
-Fallback: if the iOS bridge does not work in the T11 spike, paging becomes a small state machine in the shared ViewModel. `Footer` and the screens stay the same.
+9. **Placeholders are on.** After every new page Paging reads the list again around the visible works and forgets those far above. Placeholders keep their place, so the list does not jump. On Android an item can be null for a moment: show the skeleton tile. On iOS `PagedArtworks` keeps the works it had, and they are never null.
 
 ## Errors
 

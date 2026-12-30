@@ -1,4 +1,4 @@
-import SharedLogic
+import CoreDesign
 import SwiftUI
 
 extension MuseTheme {

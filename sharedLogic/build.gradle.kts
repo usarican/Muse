@@ -1,19 +1,19 @@
-import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
-
 plugins {
     id("muse.kmp.library")
 }
 
 kotlin {
-    targets.withType<KotlinNativeTarget>().configureEach {
-        binaries.framework {
-            baseName = "SharedLogic"
-            isStatic = true
-            // The modules whose types Swift uses. The rest stays out of the framework's API.
-            export(dependencies.project(":core:ai"))
-            export(dependencies.project(":core:design"))
-            export(dependencies.project(":core:domain"))
-            export(dependencies.project(":presentation"))
+    export {
+        swift {
+            moduleName = "SharedLogic"
+            rootPackage = "com.ibrahimutkusarican.muse"
+            xcodeIntegration {
+                // One Swift module per Kotlin module. The package is left out of the Swift names.
+                configure(project(":core:ai")) { rootPackage = "com.ibrahimutkusarican.muse.core.ai" }
+                configure(project(":core:design")) { rootPackage = "com.ibrahimutkusarican.muse.core.design" }
+                configure(project(":core:domain")) { rootPackage = "com.ibrahimutkusarican.muse.core.domain" }
+                configure(project(":presentation")) { rootPackage = "com.ibrahimutkusarican.muse.presentation" }
+            }
         }
     }
     sourceSets {
@@ -32,6 +32,9 @@ kotlin {
         }
         getByName("androidHostTest").dependencies {
             implementation(libs.koin.test)
+        }
+        iosTest.dependencies {
+            implementation(libs.kotlinx.coroutines.test)
         }
     }
 }

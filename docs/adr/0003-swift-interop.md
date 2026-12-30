@@ -1,6 +1,6 @@
 # 0003 · Swift interop
 
-Open · decided by the T11 spike
+Accepted · 30 Dec 2026, after the T11 spike
 
 ## Context
 SwiftUI has to read Kotlin flows and sealed types, and Swift has to implement `ArtGuide`.
@@ -23,7 +23,20 @@ SwiftUI has to read Kotlin flows and sealed types, and Swift has to implement `A
 If all five work, use Swift export. If not, use SKIE 0.10.17. If only step 4 fails, streaming becomes an `onToken` callback.
 
 ## Decision
-To be written.
+Swift export. All five steps worked in the iOS 18.5 simulator with Xcode 16.4, with the real `DiscoverViewModel` and works from the museum.
+
+| Step | Result |
+| --- | --- |
+| Turn it on | One `export { swift { … } }` block in `sharedLogic`, and `embedSwiftExportForXcode` in the Xcode build phase |
+| `StateFlow` | `for try await state in viewModel.state.asAsyncSequence()`, fully typed, no casts |
+| `Footer` | `switch state.footer.sealedType()` without a `default` |
+| `ArtGuide` in Swift | Works. The class inherits from `KotlinBase`. Swift cannot create a flow, so `guideAnswers()` and `GuideAvailabilityHolder` do it. Cancelling in Kotlin cancels the Swift `Task` |
+| `PagedArtworks` | Pages load while scrolling |
 
 ## Consequences
+- Every Kotlin module is its own Swift module: `CoreDesign`, `CoreAi`, `CoreDomain`, `Presentation` and `SharedLogic`. A file imports the ones it uses.
+- Swift export is Beta. SKIE stays the way back.
+- It needs iOS 18, which is our minimum anyway.
+- Not tried: a real device, and Xcode 27.
+
 Only the wrappers, the theme files ([ADR 0008](0008-shared-design-tokens.md)), `iOSApp.swift` and the Swift `ArtGuide` touch Kotlin, so changing our mind later costs those files, not the screens.
