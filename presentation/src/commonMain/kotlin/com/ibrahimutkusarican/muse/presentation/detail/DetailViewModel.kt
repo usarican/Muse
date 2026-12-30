@@ -56,6 +56,7 @@ class DetailViewModel(
     private var artwork: Artwork? = null
     private var loading: Job? = null
     private var answering: Job? = null
+    private var preparing: Job? = null
 
     /** The tab to show as soon as there are tabs. */
     private var wantedTab = if (openGuide) DetailTab.Guide else DetailTab.Details
@@ -71,7 +72,7 @@ class DetailViewModel(
         viewModelScope.launch { guide.isDemo.collect { isDemo -> _state.update { it.copy(isDemoGuide = isDemo) } } }
         viewModelScope.launch { guide.availability.collect(::showAvailability) }
         load()
-        prepareGuide()
+        checkGuide()
     }
 
     fun onIntent(intent: DetailIntent) {
@@ -129,7 +130,7 @@ class DetailViewModel(
                 _state.update {
                     it.copy(artwork = new.toUi(), content = Content.Ready, guideSources = new.toRecord().sources())
                 }
-                if (isFirst) startAnswerIfWanted()
+                if (isFirst) startGuideIfWanted()
             }
         }
     }
@@ -146,18 +147,25 @@ class DetailViewModel(
 
     // The Guide
 
-    private fun prepareGuide() {
+    private fun checkGuide() {
         viewModelScope.launch {
-            guide.prepare()
+            guide.check()
             isGuideChecked = true
             _state.update { it.copy(isGuideNoteVisible = it.guide == GuideState.Hidden) }
         }
+    }
+
+    /** Can start a large download, so only when the user is at the Guide. */
+    private fun prepareGuide() {
+        if (preparing?.isActive == true) return
+        preparing = viewModelScope.launch { guide.prepare() }
     }
 
     private fun showAvailability(availability: GuideAvailability) {
         if (availability != GuideAvailability.Ready) answering?.cancel()
         val new = when (availability) {
             GuideAvailability.Unsupported -> GuideState.Hidden
+            GuideAvailability.Downloadable -> GuideState.Preparing(0f)
             is GuideAvailability.Downloading -> GuideState.Preparing(availability.progress)
             is GuideAvailability.Failed -> GuideState.Failed(availability.reason.toUiText())
             GuideAvailability.Ready -> GuideState.Idle
@@ -170,19 +178,26 @@ class DetailViewModel(
                 isGuideNoteVisible = isHidden && isGuideChecked,
             )
         }
-        startAnswerIfWanted()
+        startGuideIfWanted()
     }
 
     private fun selectTab(tab: DetailTab) {
         if (state.value.guide == GuideState.Hidden) return
         wantedTab = tab
         _state.update { it.copy(tab = tab) }
-        startAnswerIfWanted()
+        startGuideIfWanted()
     }
 
-    /** The model runs only once the user looks at the Guide: every answer costs battery and quota. */
-    private fun startAnswerIfWanted() {
-        if (state.value.tab == DetailTab.Guide && state.value.guide == GuideState.Idle) startAnswer()
+    /**
+     * The model is downloaded and runs only once the user looks at the Guide: the download is large,
+     * and every answer costs battery and quota.
+     */
+    private fun startGuideIfWanted() {
+        if (state.value.tab != DetailTab.Guide) return
+        when {
+            guide.availability.value == GuideAvailability.Downloadable -> prepareGuide()
+            state.value.guide == GuideState.Idle -> startAnswer()
+        }
     }
 
     private fun changeStyle(style: GuideStyle) {

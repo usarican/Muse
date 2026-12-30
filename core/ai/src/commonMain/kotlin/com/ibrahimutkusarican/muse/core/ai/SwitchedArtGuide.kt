@@ -43,6 +43,11 @@ class SwitchedArtGuide(
         .stateIn(scope, SharingStarted.Eagerly, GuideAvailability.Unsupported)
 
     /** Does nothing while the guide is off. Call it again after it is turned on. */
+    override suspend fun check() {
+        chosen()?.check()
+    }
+
+    /** Does nothing while the guide is off. */
     override suspend fun prepare() {
         chosen()?.prepare()
     }

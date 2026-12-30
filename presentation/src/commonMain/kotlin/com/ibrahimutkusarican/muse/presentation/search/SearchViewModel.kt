@@ -78,7 +78,7 @@ class SearchViewModel(
     private var pending: Job? = null
 
     init {
-        viewModelScope.launch { guide.prepare() }
+        viewModelScope.launch { guide.check() }
         viewModelScope.launch {
             guide.availability.collect { availability ->
                 _state.update { it.copy(isSmartSearchAvailable = availability == GuideAvailability.Ready) }

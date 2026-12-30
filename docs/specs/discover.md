@@ -28,7 +28,7 @@ sealed interface DiscoverEffect { NavigateToDetail(id, openGuide); RefreshList; 
 
 - Works come from `/artworks/search`, filtered to public domain works with an image. The plain listing cannot filter and is sorted by last update.
 - Today's pick is chosen once per local day from the first page and saved, so it stays the same all day, also offline. It changes at midnight, also while the screen is open, and is never the same two days in a row.
-- The Guide button on today's pick is hidden when the Guide is `Unsupported`.
+- The Guide button on today's pick is hidden when the Guide is `Unsupported`. Opening Discover only checks the device and never downloads the model.
 - The filter button in the header is left out of the first version. The design does not say what it opens.
 - A failed refresh sends a message with Retry. Being offline sends one only if the user pulled to refresh, because the banner already says it.
 - The offline banner needs a request that failed. With works younger than 24 hours that is the next page, not the launch.

@@ -47,7 +47,7 @@ class SettingsViewModel(
 
     /** The device was asked, so `Unsupported` is an answer and not only the start value. */
     private val isGuideChecked = MutableStateFlow(false)
-    private var preparing: Job? = null
+    private var asking: Job? = null
 
     init {
         viewModelScope.launch {
@@ -70,30 +70,32 @@ class SettingsViewModel(
                 _state.update { it.copy(cacheSizeInBytes = (result as? DomainResult.Success)?.value) }
             }
         }
-        prepareGuide()
+        checkGuide()
     }
 
     fun onIntent(intent: SettingsIntent) {
         when (intent) {
             is SettingsIntent.SetTheme -> save { settings.setThemeMode(intent.mode) }
             is SettingsIntent.SetGuideEnabled -> save {
-                settings.setGuideEnabled(intent.isEnabled).also { prepareGuide() }
+                settings.setGuideEnabled(intent.isEnabled).also { checkGuide() }
             }
             is SettingsIntent.SetDemoGuide -> if (state.value.isDemoGuideVisible) {
-                save { settings.setDemoGuideOn(intent.isOn).also { prepareGuide() } }
+                save { settings.setDemoGuideOn(intent.isOn).also { checkGuide() } }
             }
-            SettingsIntent.RetryGuide -> prepareGuide()
+            SettingsIntent.RetryGuide -> askGuide { prepare() }
             SettingsIntent.ClearCache -> clearCache()
             is SettingsIntent.OpenLink -> _effects.trySend(intent.link.toEffect())
         }
     }
 
     /** The guide can be another one than before, so it is asked again. */
-    private fun prepareGuide() {
-        preparing?.cancel()
+    private fun checkGuide() = askGuide { check() }
+
+    private fun askGuide(ask: suspend SwitchedArtGuide.() -> Unit) {
+        asking?.cancel()
         isGuideChecked.value = false
-        preparing = viewModelScope.launch {
-            guide.prepare()
+        asking = viewModelScope.launch {
+            guide.ask()
             isGuideChecked.value = true
         }
     }

@@ -7,6 +7,7 @@ import com.google.mlkit.genai.common.GenAiException.ErrorCode
 import com.ibrahimutkusarican.muse.core.ai.CheckedArtGuide
 import com.ibrahimutkusarican.muse.core.ai.GuideAnswer
 import com.ibrahimutkusarican.muse.core.ai.GuideAvailability
+import com.ibrahimutkusarican.muse.core.ai.GuideAvailability.Downloadable
 import com.ibrahimutkusarican.muse.core.ai.GuideAvailability.Downloading
 import com.ibrahimutkusarican.muse.core.ai.GuideAvailability.Failed
 import com.ibrahimutkusarican.muse.core.ai.GuideAvailability.Ready
@@ -109,6 +110,53 @@ class MlKitArtGuideTest {
                 statesDuringPrepare(model),
             )
         }
+    }
+
+    @Test
+    fun `a check finds the state and never downloads`() = runTest {
+        var downloads = 0
+        mapOf(
+            FeatureStatus.AVAILABLE to Ready,
+            FeatureStatus.DOWNLOADABLE to Downloadable,
+            FeatureStatus.DOWNLOADING to Downloadable,
+            FeatureStatus.UNAVAILABLE to Unsupported,
+        ).forEach { (status, expected) ->
+            val guide = MlKitArtGuide(FakeNanoModel({ status }, flow { downloads++ }))
+
+            guide.check()
+
+            assertEquals(expected, guide.availability.value, "for: $status")
+        }
+        assertEquals(0, downloads)
+    }
+
+    @Test
+    fun `a check keeps a failed download, so only the user starts another`() = runTest {
+        var status = FeatureStatus.DOWNLOADABLE
+        val guide = MlKitArtGuide(FakeNanoModel({ status }, emptyFlow()))
+        guide.prepare()
+
+        guide.check()
+        assertEquals(downloadFailed, guide.availability.value)
+
+        status = FeatureStatus.AVAILABLE
+        guide.check()
+        assertEquals(Ready, guide.availability.value)
+    }
+
+    @Test
+    fun `a download nobody waits for is downloadable again`() = runTest {
+        val guide = MlKitArtGuide(
+            FakeNanoModel({ FeatureStatus.DOWNLOADABLE }, flow { awaitCancellation() }),
+        )
+        val download = launch { guide.prepare() }
+        runCurrent()
+        assertEquals(Downloading(0f), guide.availability.value)
+
+        download.cancel()
+        runCurrent()
+
+        assertEquals(Downloadable, guide.availability.value)
     }
 
     @Test

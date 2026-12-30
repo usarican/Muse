@@ -2,12 +2,15 @@ package com.ibrahimutkusarican.muse.core.ai
 
 import com.ibrahimutkusarican.muse.core.domain.ArtworkRecord
 import com.ibrahimutkusarican.muse.core.domain.SearchIntent
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -20,18 +23,28 @@ class FakeArtGuide(
     private val _availability = MutableStateFlow(initial)
     override val availability: StateFlow<GuideAvailability> = _availability.asStateFlow()
 
+    private val preparing = Mutex()
+
     /** Jumps to any state. */
     fun show(state: GuideAvailability) {
         _availability.value = state
     }
 
+    /** The state is already the answer. */
+    override suspend fun check() = Unit
+
     /** Plays a download, unless the model is ready or the device is unsupported. */
-    override suspend fun prepare() {
+    override suspend fun prepare() = preparing.withLock {
         val state = availability.value
-        if (state == GuideAvailability.Ready || state == GuideAvailability.Unsupported) return
-        for (step in 0..DOWNLOAD_STEPS) {
-            show(GuideAvailability.Downloading(step.toFloat() / DOWNLOAD_STEPS))
-            delay(stepDelay)
+        if (state == GuideAvailability.Ready || state == GuideAvailability.Unsupported) return@withLock
+        try {
+            for (step in 0..DOWNLOAD_STEPS) {
+                show(GuideAvailability.Downloading(step.toFloat() / DOWNLOAD_STEPS))
+                delay(stepDelay)
+            }
+        } catch (e: CancellationException) {
+            show(GuideAvailability.Downloadable)
+            throw e
         }
         show(GuideAvailability.Ready)
     }

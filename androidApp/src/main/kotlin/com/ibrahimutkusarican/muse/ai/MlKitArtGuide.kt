@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -33,23 +34,36 @@ internal class MlKitArtGuide(private val model: NanoModel) : ArtGuide {
 
     private val preparing = Mutex()
 
+    /** Waits for a running [prepare], whose outcome is newer than anything it could find itself. */
+    override suspend fun check() = preparing.withLock {
+        val found = status()
+        // The user decides about another try, so a failed download is not hidden.
+        val isFailureKept = found == GuideAvailability.Downloadable &&
+            availability.value == GuideAvailability.Failed(GuideError.DownloadFailed)
+        if (!isFailureKept) _availability.value = found
+    }
+
     /**
      * A second caller waits for the first and then checks again. If the first is cancelled during
      * a download, the second one carries on with it.
      */
     override suspend fun prepare() = preparing.withLock {
-        val status = try {
-            model.status()
-        } catch (e: Exception) {
-            currentCoroutineContext().ensureActive()
-            _availability.value = e.asStatusFailure()
-            return@withLock
+        when (val found = status()) {
+            GuideAvailability.Downloadable -> download()
+            else -> _availability.value = found
         }
-        when (status) {
-            FeatureStatus.AVAILABLE -> _availability.value = GuideAvailability.Ready
-            FeatureStatus.DOWNLOADABLE, FeatureStatus.DOWNLOADING -> download()
-            else -> _availability.value = GuideAvailability.Unsupported
+    }
+
+    /** `DOWNLOADING` is [GuideAvailability.Downloadable] too: [prepare] joins a download that is under way. */
+    private suspend fun status(): GuideAvailability = try {
+        when (model.status()) {
+            FeatureStatus.AVAILABLE -> GuideAvailability.Ready
+            FeatureStatus.DOWNLOADABLE, FeatureStatus.DOWNLOADING -> GuideAvailability.Downloadable
+            else -> GuideAvailability.Unsupported
         }
+    } catch (e: Exception) {
+        currentCoroutineContext().ensureActive()
+        e.asStatusFailure()
     }
 
     private suspend fun download() {
@@ -68,6 +82,8 @@ internal class MlKitArtGuide(private val model: NanoModel) : ArtGuide {
                 }
                 .firstOrNull { it is DownloadStatus.DownloadCompleted || it is DownloadStatus.DownloadFailed }
         } catch (_: Exception) {
+            // Nobody waits any more, so no screen may show a progress that has stopped.
+            if (!currentCoroutineContext().isActive) _availability.value = GuideAvailability.Downloadable
             currentCoroutineContext().ensureActive()
             null
         }
