@@ -185,6 +185,14 @@ class DiscoverViewModelTest {
     }
 
     @Test
+    fun `the Guide button is there before the model is downloaded and nothing downloads it yet`() = viewModelTest {
+        model.afterCheck = GuideAvailability.Downloadable
+
+        assertTrue(open().state.value.isGuideAvailable)
+        assertEquals(0, model.prepareCalls)
+    }
+
+    @Test
     fun `opening a work says if the Guide was asked for`() = viewModelTest {
         val viewModel = open()
         val effects = collected(viewModel.effects)

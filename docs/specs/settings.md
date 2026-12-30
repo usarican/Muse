@@ -28,6 +28,7 @@ sealed interface SettingsEffect { OpenUrl(url); ShowLicenses }
 - The theme is System by default. A change applies at once in both UIs and is stored in DataStore through the shared `SettingsRepository`.
 - Turning the Guide off acts like `Unsupported` everywhere.
 - `Unsupported`: the switch is disabled, with the reason below it (`isGuideSupported`). While the Guide is off the device is not asked, so the switch stays usable.
+- `Downloadable`: say that the model downloads when the Guide is first opened. Settings does not start it.
 - A failed model download offers Try again (`RetryGuide`).
 - Clear cache keeps favorites and says so before it runs. A message says when it is done.
 - The cache size counts the saved texts, and each platform formats it. Images are not in it yet: they are in Coil's and Nuke's own caches, which T15 and T17 have to add to the size and to the clearing.

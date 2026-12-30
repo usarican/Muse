@@ -73,7 +73,7 @@ class DiscoverViewModel(
     private var lastRefreshFailure: Throwable? = null
 
     init {
-        viewModelScope.launch { guide.prepare() }
+        viewModelScope.launch { guide.check() }
         viewModelScope.launch {
             guide.availability.collect { availability ->
                 _state.update { it.copy(isGuideAvailable = availability != GuideAvailability.Unsupported) }

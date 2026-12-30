@@ -12,6 +12,7 @@ Why on the device: [ADR 0006](adr/0006-on-device-ai.md). The app is complete wit
 ```kotlin
 interface ArtGuide {
     val availability: StateFlow<GuideAvailability>
+    suspend fun check()
     suspend fun prepare()
     fun explain(record: ArtworkRecord, style: GuideStyle): Flow<GuideAnswer>
     suspend fun interpret(query: String): SearchIntent?
@@ -19,6 +20,7 @@ interface ArtGuide {
 
 sealed interface GuideAvailability {
     data object Ready : GuideAvailability
+    data object Downloadable : GuideAvailability
     data class Downloading(val progress: Float) : GuideAvailability
     data object Unsupported : GuideAvailability
     data class Failed(val reason: GuideError) : GuideAvailability
@@ -32,9 +34,10 @@ sealed interface GuideAnswer {
 
 - **`GuideAnswer`, not `String`:** a `Flow<String>` can only report a failure by throwing, and exceptions must not reach a ViewModel. `Failed` is always the last item, and text sent before it stays valid.
 - **`Text` holds the whole answer so far.** Foundation Models streams it that way. ML Kit streams pieces, so the Android `ArtGuide` joins them.
-- **`prepare()`** checks the device and downloads the model if needed. Before the first call the state is `Unsupported`. "Try again" after a failed download calls it again.
+- **`check()`** asks the device and never downloads. Every screen that shows the Guide or smart search calls it when it opens. Before the first call the state is `Unsupported`.
+- **`prepare()`** downloads the model if needed. The download is large, so only the user starts it: by opening the Guide tab, by coming through a Guide button, or with "Try again" after a failure. Until then the state is `Downloadable`.
 - **`CheckedArtGuide`** wraps the platform's `ArtGuide`. It asks the model only when it is `Ready`, checks the output, and turns exceptions into `GuideError` (or null for search). Koin must provide the wrapped one, never the platform's own.
-- **`SwitchedArtGuide`** is what ViewModels use. It follows Settings: the device's guide, the demo in debug builds, or none. Turned off it is `Unsupported`, so no screen has to know about the switch. After it is turned on, `prepare()` has to be called again.
+- **`SwitchedArtGuide`** is what ViewModels use. It follows Settings: the device's guide, the demo in debug builds, or none. Turned off it is `Unsupported`, so no screen has to know about the switch. After it is turned on, `check()` has to be called again.
 - **`QuotaExceeded`** is its own `GuideError`, because only waiting helps. The user reads "try again later", and nothing retries by itself.
 
 `GuideError` is a small enum in `core:ai`. `presentation` maps it to `UiText`, because `core:ai` must not depend on `presentation`. `ArtworkRecord` and `SearchIntent` (color, mood, subject, period, keywords) live in `core:domain`. `ArtworkRecord` holds plain text, so whoever builds it removes HTML first.
@@ -50,8 +53,8 @@ sealed interface GuideAnswer {
 
 ### Android details
 
-- **`checkStatus()`** maps to `Ready`, `Downloading` or `Unsupported`. Without AICore, the system app that runs the model, it says unavailable. Errors that mean "this device cannot" are `Unsupported` too. Any other error is `Failed`.
-- **`prepare()`** downloads only while someone waits for it. If the caller is cancelled, the state stays at the last progress until the next call, so every screen that shows the Guide or smart search calls it.
+- **`checkStatus()`** maps to `Ready`, `Downloadable` or `Unsupported`. ML Kit's own `DOWNLOADING` is `Downloadable` too, and `prepare()` joins that download. Without AICore, the system app that runs the model, it says unavailable. Errors that mean "this device cannot" are `Unsupported` too. Any other error is `Failed`.
+- **`prepare()`** downloads only while someone waits for it. If the caller is cancelled, the state goes back to `Downloadable`, and the next time the Guide is opened it carries on.
 - **System instructions** need Gemini Nano v3. On older versions the rules go in front of the record in the same prompt.
 - **Limits:** ML Kit works only while the app is in the foreground and has a [quota per app](https://developers.google.com/ml-kit/genai). Google gives no numbers.
   - `BUSY`: too many requests in a short time. `PER_APP_BATTERY_USE_QUOTA_EXCEEDED`: too many in a long time, such as a day. Both are `QuotaExceeded`.
@@ -63,6 +66,7 @@ sealed interface GuideAnswer {
 | State | Guide | Search |
 | --- | --- | --- |
 | `Ready` | Streams | Chips |
+| `Downloadable` | The download starts when the Guide is opened | Keywords |
 | `Downloading` | Progress | Keywords |
 | `Unsupported` | Tab hidden, one-line note | Keywords |
 | `Failed` | Museum's description + Try again (`prepare()`) | Keywords |

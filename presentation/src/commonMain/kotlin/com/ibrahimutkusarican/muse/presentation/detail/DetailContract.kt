@@ -29,7 +29,7 @@ sealed interface GuideState {
     /** No tabs, only the details. */
     data object Hidden : GuideState
 
-    /** The model is downloading. [progress] goes from 0 to 1. */
+    /** The model is downloading, or will be as soon as the Guide tab is opened. [progress] goes from 0 to 1. */
     data class Preparing(val progress: Float) : GuideState
 
     /** Ready, and nothing is written yet. */

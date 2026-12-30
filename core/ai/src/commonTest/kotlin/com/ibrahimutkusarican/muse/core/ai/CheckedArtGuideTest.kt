@@ -108,6 +108,7 @@ class CheckedArtGuideTest {
     fun `a model that is not ready is not asked`() = runTest {
         listOf(
             GuideAvailability.Unsupported,
+            GuideAvailability.Downloadable,
             GuideAvailability.Downloading(0.5f),
             GuideAvailability.Failed(GuideError.DownloadFailed),
         ).forEach { state ->
@@ -186,6 +187,7 @@ private class StubArtGuide(
 
     override val availability = MutableStateFlow(state)
 
+    override suspend fun check() = Unit
     override suspend fun prepare() = Unit
 
     override fun explain(record: ArtworkRecord, style: GuideStyle): Flow<GuideAnswer> {

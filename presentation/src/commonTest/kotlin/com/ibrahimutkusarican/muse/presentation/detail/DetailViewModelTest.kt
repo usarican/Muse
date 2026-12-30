@@ -265,6 +265,30 @@ class DetailViewModelTest {
     }
 
     @Test
+    fun `the model is downloaded only when the Guide tab is opened`() = viewModelTest {
+        model.afterCheck = GuideAvailability.Downloadable
+        val viewModel = open()
+        assertEquals(GuideState.Preparing(0f), viewModel.guide)
+        assertEquals(0, model.prepareCalls)
+
+        send(viewModel, DetailIntent.SelectTab(DetailTab.Guide))
+
+        assertEquals(1, model.prepareCalls)
+        assertEquals(GuideState.Streaming(""), viewModel.guide)
+    }
+
+    @Test
+    fun `a Guide button downloads the model and a failure is not tried again by itself`() = viewModelTest {
+        model.afterCheck = GuideAvailability.Downloadable
+        model.afterPrepare = GuideAvailability.Failed(GuideError.DownloadFailed)
+        val viewModel = open(openGuide = true)
+        send(viewModel, DetailIntent.SelectTab(DetailTab.Details), DetailIntent.SelectTab(DetailTab.Guide))
+
+        assertEquals(1, model.prepareCalls)
+        assertEquals(GuideState.Failed(UiText.GuideDownloadFailed), viewModel.guide)
+    }
+
+    @Test
     fun `a failed download can be tried again`() = viewModelTest {
         model.afterPrepare = GuideAvailability.Failed(GuideError.DownloadFailed)
         val viewModel = open(openGuide = true)

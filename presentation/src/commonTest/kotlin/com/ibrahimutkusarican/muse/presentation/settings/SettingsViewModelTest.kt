@@ -57,10 +57,10 @@ class SettingsViewModelTest {
         assertTrue(viewModel.state.value.isGuideSupported)
         assertTrue(open().state.value.isGuideSupported)
 
-        val calls = model.prepareCalls
+        val calls = model.checkCalls
         send(viewModel, SettingsIntent.SetGuideEnabled(true))
         assertEquals(GuideAvailability.Ready, viewModel.state.value.guide)
-        assertEquals(calls + 1, model.prepareCalls)
+        assertEquals(calls + 1, model.checkCalls)
     }
 
     @Test
@@ -68,6 +68,21 @@ class SettingsViewModelTest {
         model.afterPrepare = GuideAvailability.Unsupported
 
         assertFalse(open().state.value.isGuideSupported)
+    }
+
+    @Test
+    fun `only Try again downloads the model`() = viewModelTest {
+        model.afterCheck = GuideAvailability.Downloadable
+        val viewModel = open()
+        send(viewModel, SettingsIntent.SetGuideEnabled(false))
+        send(viewModel, SettingsIntent.SetGuideEnabled(true))
+        assertEquals(GuideAvailability.Downloadable, viewModel.state.value.guide)
+        assertTrue(viewModel.state.value.isGuideSupported)
+        assertEquals(0, model.prepareCalls)
+
+        send(viewModel, SettingsIntent.RetryGuide)
+        assertEquals(1, model.prepareCalls)
+        assertEquals(GuideAvailability.Ready, viewModel.state.value.guide)
     }
 
     @Test
@@ -105,7 +120,7 @@ class SettingsViewModelTest {
         assertTrue(debug.state.value.isDemoGuideVisible)
         send(debug, SettingsIntent.SetDemoGuide(true))
         assertTrue(debug.state.value.isDemoGuideOn)
-        assertEquals(1, demo.prepareCalls)
+        assertEquals(1, demo.checkCalls)
     }
 
     @Test

@@ -239,4 +239,12 @@ class SearchViewModelTest {
         settle()
         assertFalse(screen.state.isSmartSearchAvailable)
     }
+
+    @Test
+    fun `search does not download the model`() = viewModelTest {
+        model.afterCheck = GuideAvailability.Downloadable
+
+        assertFalse(openSearch().state.isSmartSearchAvailable)
+        assertEquals(0, model.prepareCalls)
+    }
 }

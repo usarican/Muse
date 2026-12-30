@@ -27,7 +27,7 @@ sealed interface DetailEffect { ShareArtwork(title, url); ShowDescription }
 ## Behavior
 
 - Details shows artist, date, medium, style and gallery. A missing field hides its row.
-- The Guide starts when its tab is opened, not before. Guide is the first tab when available, but Details is the open one: every answer costs battery and quota. Coming from a Guide button opens the Guide tab.
+- The Guide starts when its tab is opened, not before. That also starts the model's download, if the phone does not have it yet. Guide is the first tab when available, but Details is the open one: every answer costs battery and quota. Coming from a Guide button opens the Guide tab.
 - Leaving the screen or pressing Stop cancels generation. Text already shown stays after Stop.
 - Changing the style starts a new answer.
 - Below the Guide: "Based on the museum's record", with the fields used (`guideSources`).
@@ -42,7 +42,7 @@ sealed interface DetailEffect { ShareArtwork(title, url); ShowDescription }
 - [ ] A work that was opened before opens offline.
 - [ ] The heart changes at once and is still set after a restart.
 - [ ] Guide text streams and can be stopped.
-- [ ] All four availability states can be reached with `FakeArtGuide`.
+- [ ] All availability states can be reached with `FakeArtGuide`.
 - [ ] Screen readers announce the Guide politely, not token by token.
 
 ## Tests

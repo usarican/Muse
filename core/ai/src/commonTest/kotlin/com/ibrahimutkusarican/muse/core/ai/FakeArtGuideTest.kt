@@ -3,6 +3,8 @@ package com.ibrahimutkusarican.muse.core.ai
 import app.cash.turbine.test
 import com.ibrahimutkusarican.muse.core.domain.ArtworkRecord
 import com.ibrahimutkusarican.muse.core.domain.SearchIntent
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
@@ -11,6 +13,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class FakeArtGuideTest {
 
     @Test
@@ -24,7 +27,7 @@ class FakeArtGuideTest {
     }
 
     @Test
-    fun `it goes through all four states`() = runTest {
+    fun `it goes through every state`() = runTest {
         val guide = FakeArtGuide(GuideAvailability.Unsupported)
 
         guide.availability.test {
@@ -32,6 +35,9 @@ class FakeArtGuideTest {
 
             guide.show(GuideAvailability.Failed(GuideError.DownloadFailed))
             assertIs<GuideAvailability.Failed>(awaitItem())
+
+            guide.show(GuideAvailability.Downloadable)
+            assertEquals(GuideAvailability.Downloadable, awaitItem())
 
             launch { guide.prepare() }
             repeat(11) { step -> assertEquals(GuideAvailability.Downloading(step / 10f), awaitItem()) }
@@ -46,6 +52,20 @@ class FakeArtGuideTest {
         guide.prepare()
 
         assertEquals(GuideAvailability.Unsupported, guide.availability.value)
+    }
+
+    @Test
+    fun `a cancelled download can start again`() = runTest {
+        val guide = FakeArtGuide(GuideAvailability.Downloadable)
+        val first = launch { guide.prepare() }
+        testScheduler.advanceTimeBy(100)
+        assertIs<GuideAvailability.Downloading>(guide.availability.value)
+
+        first.cancelAndJoin()
+        assertEquals(GuideAvailability.Downloadable, guide.availability.value)
+
+        guide.prepare()
+        assertEquals(GuideAvailability.Ready, guide.availability.value)
     }
 
     @Test

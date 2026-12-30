@@ -21,4 +21,4 @@ val aiModule: Module = module {
 }
 
 /** Starts before its download, so the demo shows that too. */
-private fun demoGuide() = CheckedArtGuide(FakeArtGuide(GuideAvailability.Downloading(0f)))
+private fun demoGuide() = CheckedArtGuide(FakeArtGuide(GuideAvailability.Downloadable))

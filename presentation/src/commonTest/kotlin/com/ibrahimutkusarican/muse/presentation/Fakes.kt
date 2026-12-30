@@ -179,6 +179,10 @@ internal class ScriptedArtGuide(initial: GuideAvailability = GuideAvailability.R
 
     /** What the next [prepare] finds. */
     var afterPrepare: GuideAvailability = initial
+
+    /** What the next [check] finds. Null: the same as [prepare]. */
+    var afterCheck: GuideAvailability? = null
+    var checkCalls = 0
     var prepareCalls = 0
 
     /** Every [explain], with the channel its answer comes through. Close it to finish the answer. */
@@ -192,6 +196,11 @@ internal class ScriptedArtGuide(initial: GuideAvailability = GuideAvailability.R
         var isCollected = true
 
         fun say(text: String) = channel.trySend(GuideAnswer.Text(text))
+    }
+
+    override suspend fun check() {
+        checkCalls++
+        availability.value = afterCheck ?: afterPrepare
     }
 
     override suspend fun prepare() {
