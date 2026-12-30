@@ -19,7 +19,7 @@ Versions live in `gradle/libs.versions.toml`. This table says what we chose and 
 | Database | Room 3 (`androidx.room3`) with `room3-paging` | 3.0.3 | KMP, returns Flow and `PagingSource` | T7 |
 | SQLite driver | `androidx.sqlite:sqlite-bundled` | 2.7.1 | Same SQLite on both platforms | T7 |
 | Annotation processing | KSP | 2.3.16 | Needed by Room | T4 |
-| Paging | Paging 3 | 3.5.3 | [ADR 0005](adr/0005-paging-3.md) | T7, T12 |
+| Paging | Paging 3, `paging-compose` in the Android app | 3.5.3 | [ADR 0005](adr/0005-paging-3.md) | T7, T12 |
 | Settings | DataStore Preferences (`datastore-preferences-core`) | 1.3.0 | KMP key-value store | T12 |
 | DI | Koin | 4.2.2 | KMP, small setup | T4 |
 | ViewModel | `androidx.lifecycle` | 2.11.1 | KMP `ViewModel` | T4 |

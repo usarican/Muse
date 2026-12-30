@@ -24,7 +24,7 @@ Goal: two working days. Day 1 ends with frozen contracts, day 2 builds both UIs 
 | [T26](T26-guide-download-on-tap.md) | The model downloads when the Guide is first opened. Contract change before the screens | T13 | agent | ✅ |
 | [T27](T27-shared-navigator.md) | Shared `Navigator`, native back stacks | T13, frame of T14 | agent | ✅ |
 | **Screens** | | | | |
-| [T14](T14-android-discover-detail.md) | Android Discover and Detail. The frame is done | T9, T13 | agent | 🔵 |
+| [T14](T14-android-discover-detail.md) | Android Discover and Detail | T9, T13 | agent | ✅ |
 | [T15](T15-android-search-favorites-settings.md) | Android Search, Favorites, Settings | T9, T13, frame of T14 | agent | ⬜ |
 | [T16](T16-ios-discover-detail.md) | iOS Discover and Detail | T10, T11, T13 | agent | ⬜ |
 | [T17](T17-ios-search-favorites-settings.md) | iOS Search, Favorites, Settings | T10, T11, T13 | agent | ⬜ |
