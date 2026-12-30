@@ -13,8 +13,9 @@ data class FavoritesState(
     val content: Content,            // Loading, Ready, Error(UiText)
 )
 sealed interface FavoritesIntent { ChangeSort(sort); Remove(id); OpenArtwork(id); BrowseDiscover; Retry }
-sealed interface FavoritesEffect { NavigateToDiscover; NavigateToDetail(id) }
 ```
+
+No `Effect`: opening a work and browsing Discover go through the [`Navigator`](../architecture.md#navigation).
 
 ## Behavior
 

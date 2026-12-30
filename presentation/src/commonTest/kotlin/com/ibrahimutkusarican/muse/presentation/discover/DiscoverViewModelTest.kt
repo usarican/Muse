@@ -14,6 +14,8 @@ import com.ibrahimutkusarican.muse.presentation.ViewModelTestScope
 import com.ibrahimutkusarican.muse.presentation.artwork
 import com.ibrahimutkusarican.muse.presentation.failed
 import com.ibrahimutkusarican.muse.presentation.loadStates
+import com.ibrahimutkusarican.muse.presentation.navigation.NavigationCommand
+import com.ibrahimutkusarican.muse.presentation.navigation.Route
 import com.ibrahimutkusarican.muse.presentation.viewModelTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -25,7 +27,7 @@ import kotlin.time.Duration.Companion.hours
 class DiscoverViewModelTest {
 
     private fun ViewModelTestScope.open() =
-        open(DiscoverViewModel(artworks, todaysPick, favorites, guide, messageCenter, FixedClock))
+        open(DiscoverViewModel(artworks, todaysPick, favorites, guide, messageCenter, navigator, FixedClock))
 
     private fun ViewModelTestScope.report(
         viewModel: DiscoverViewModel,
@@ -195,18 +197,17 @@ class DiscoverViewModelTest {
     @Test
     fun `opening a work says if the Guide was asked for`() = viewModelTest {
         val viewModel = open()
-        val effects = collected(viewModel.effects)
 
         viewModel.onIntent(DiscoverIntent.OpenArtwork(1))
         viewModel.onIntent(DiscoverIntent.OpenGuide(2))
         settle()
 
         assertEquals(
-            listOf<DiscoverEffect>(
-                DiscoverEffect.NavigateToDetail(1, openGuide = false),
-                DiscoverEffect.NavigateToDetail(2, openGuide = true),
+            listOf<NavigationCommand>(
+                NavigationCommand.Open(Route.Detail(1, openGuide = false)),
+                NavigationCommand.Open(Route.Detail(2, openGuide = true)),
             ),
-            effects,
+            navigation,
         )
     }
 }

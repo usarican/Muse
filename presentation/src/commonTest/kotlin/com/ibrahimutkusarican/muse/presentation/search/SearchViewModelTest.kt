@@ -12,14 +12,16 @@ import com.ibrahimutkusarican.muse.presentation.UiText
 import com.ibrahimutkusarican.muse.presentation.ViewModelTestScope
 import com.ibrahimutkusarican.muse.presentation.failed
 import com.ibrahimutkusarican.muse.presentation.loadStates
+import com.ibrahimutkusarican.muse.presentation.navigation.NavigationCommand
+import com.ibrahimutkusarican.muse.presentation.navigation.Route
 import com.ibrahimutkusarican.muse.presentation.viewModelTest
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.advanceTimeBy
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.advanceTimeBy
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SearchViewModelTest {
@@ -55,7 +57,7 @@ class SearchViewModelTest {
     }
 
     private fun ViewModelTestScope.openSearch() =
-        Screen(open(SearchViewModel(artworks, recentSearches, guide, messageCenter, FixedClock)), this)
+        Screen(open(SearchViewModel(artworks, recentSearches, guide, messageCenter, FixedClock, navigator)), this)
 
     private fun ViewModelTestScope.answer(query: String, intent: SearchIntent?) {
         model.interpretations.getValue(query).complete(intent)
@@ -238,6 +240,13 @@ class SearchViewModelTest {
         model.availability.value = GuideAvailability.Downloading(0.5f)
         settle()
         assertFalse(screen.state.isSmartSearchAvailable)
+    }
+
+    @Test
+    fun `a result opens its work`() = viewModelTest {
+        openSearch().send(SearchAction.OpenArtwork(1))
+
+        assertEquals(listOf<NavigationCommand>(NavigationCommand.Open(Route.Detail(1))), navigation)
     }
 
     @Test

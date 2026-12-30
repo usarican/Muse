@@ -7,6 +7,6 @@ import com.ibrahimutkusarican.muse.ui.component.PlaceholderScreen
 
 /** Only its title until T15 builds it. */
 @Composable
-fun FavoritesScreen(openDetail: (id: Long) -> Unit, contentPadding: PaddingValues) {
+fun FavoritesScreen(contentPadding: PaddingValues) {
     PlaceholderScreen(MuseTab.Favorites.label, contentPadding)
 }

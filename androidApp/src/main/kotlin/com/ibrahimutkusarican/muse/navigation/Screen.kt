@@ -4,18 +4,18 @@ import androidx.navigation3.runtime.NavKey
 import com.ibrahimutkusarican.muse.ui.component.MuseTab
 import kotlinx.serialization.Serializable
 
-/** Every place the app can be. Saved with the back stack, so the app comes back to it after process death. */
+/** What can be in a back stack. Saved with it, so the app comes back to it after process death. */
 @Serializable
-sealed interface Route : NavKey {
+sealed interface Screen : NavKey {
 
     /** The first screen of a tab. */
     @Serializable
-    data class Root(val tab: MuseTab) : Route
+    data class Root(val tab: MuseTab) : Screen
 
     /**
      * [tab] is where it was opened. The same work can be open in two tabs, and Navigation 3 tells screens
-     * and their ViewModels apart by their route.
+     * and their ViewModels apart by their key.
      */
     @Serializable
-    data class Detail(val id: Long, val openGuide: Boolean, val tab: MuseTab) : Route
+    data class Detail(val id: Long, val openGuide: Boolean, val tab: MuseTab) : Screen
 }

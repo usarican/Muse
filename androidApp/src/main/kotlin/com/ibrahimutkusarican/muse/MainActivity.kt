@@ -5,9 +5,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.ibrahimutkusarican.muse.presentation.MessageCenter
+import com.ibrahimutkusarican.muse.presentation.navigation.Navigator
 import org.koin.android.ext.android.inject
 
 class MainActivity : ComponentActivity() {
+    private val navigator: Navigator by inject()
     private val messages: MessageCenter by inject()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -15,7 +17,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            MuseApp(messages)
+            MuseApp(navigator, messages)
         }
     }
 }

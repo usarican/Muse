@@ -9,6 +9,7 @@ import com.ibrahimutkusarican.muse.presentation.Content
 import com.ibrahimutkusarican.muse.presentation.UiText
 import com.ibrahimutkusarican.muse.presentation.ViewModelTestScope
 import com.ibrahimutkusarican.muse.presentation.artwork
+import com.ibrahimutkusarican.muse.presentation.navigation.NavigationCommand
 import com.ibrahimutkusarican.muse.presentation.viewModelTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -19,7 +20,7 @@ import kotlin.test.assertTrue
 class DetailViewModelTest {
 
     private fun ViewModelTestScope.open(openGuide: Boolean = false) =
-        open(DetailViewModel(7, openGuide, artworks, favorites, guide, messageCenter))
+        open(DetailViewModel(7, openGuide, artworks, favorites, guide, messageCenter, navigator))
 
     private fun ViewModelTestScope.send(viewModel: DetailViewModel, vararg intents: DetailIntent) {
         intents.forEach(viewModel::onIntent)
@@ -138,6 +139,13 @@ class DetailViewModelTest {
             listOf(GuideSource.Title, GuideSource.Artist, GuideSource.Date, GuideSource.Medium),
             viewModel.state.value.guideSources,
         )
+    }
+
+    @Test
+    fun `the back button goes back`() = viewModelTest {
+        send(open(), DetailIntent.GoBack)
+
+        assertEquals(listOf<NavigationCommand>(NavigationCommand.Back), navigation)
     }
 
     // The Guide

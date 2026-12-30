@@ -18,6 +18,7 @@ import com.ibrahimutkusarican.muse.presentation.Message
 import com.ibrahimutkusarican.muse.presentation.MessageAction
 import com.ibrahimutkusarican.muse.presentation.MessageCenter
 import com.ibrahimutkusarican.muse.presentation.UiText
+import com.ibrahimutkusarican.muse.presentation.navigation.Navigator
 import com.ibrahimutkusarican.muse.presentation.toUi
 import com.ibrahimutkusarican.muse.presentation.toUiText
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -42,6 +43,7 @@ class DetailViewModel(
     private val favorites: FavoritesRepository,
     private val guide: SwitchedArtGuide,
     private val messages: MessageCenter,
+    private val navigator: Navigator,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(DetailState())
@@ -93,6 +95,7 @@ class DetailViewModel(
             }
             DetailIntent.OpenDescription ->
                 if (state.value.artwork?.description != null) _effects.trySend(DetailEffect.ShowDescription)
+            DetailIntent.GoBack -> navigator.back()
         }
     }
 

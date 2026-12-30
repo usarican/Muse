@@ -7,6 +7,6 @@ import com.ibrahimutkusarican.muse.ui.component.PlaceholderScreen
 
 /** Only its title until T14 builds it. */
 @Composable
-fun DiscoverScreen(openDetail: (id: Long, openGuide: Boolean) -> Unit, contentPadding: PaddingValues) {
+fun DiscoverScreen(contentPadding: PaddingValues) {
     PlaceholderScreen(MuseTab.Discover.label, contentPadding)
 }
