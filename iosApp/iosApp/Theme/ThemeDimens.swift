@@ -7,6 +7,14 @@ extension MuseTheme {
         let screenMargin: CGFloat = IosDimens.shared.screenMargin
         let touchTarget: CGFloat = IosDimens.shared.touchTarget
 
+        let iconGround: CGFloat = IosDimens.shared.iconGround
+        let chip: CGFloat = IosDimens.shared.chip
+        let controlLarge: CGFloat = IosDimens.shared.controlLarge
+        let illustration: CGFloat = IosDimens.shared.illustration
+        let hairline: CGFloat = IosDimens.shared.hairline
+        let skeletonLine: CGFloat = IosDimens.shared.skeletonLine
+        let segmentInset: CGFloat = IosDimens.shared.segmentInset
+
         let space4: CGFloat = Spacing.shared.space4
         let space8: CGFloat = Spacing.shared.space8
         let space12: CGFloat = Spacing.shared.space12

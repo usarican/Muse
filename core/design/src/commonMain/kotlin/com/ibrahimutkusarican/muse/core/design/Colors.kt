@@ -78,7 +78,7 @@ object IosColors : MuseColors {
     /** 1px edge of AI-tinted chips and the Guide card. Decorative: the amber text carries the meaning. */
     val aiTintBorder = ColorToken(light = 0x597A5200, dark = 0x59F2C46D)
 
-    /** Glass stand-in for the controls layer: tab bar, search field, glass buttons. For mocks only: code uses .glassEffect(). */
+    /** Ground of `museGlass` where the system's glass is not available: before iOS 26, or built with an older Xcode. */
     val glassBg = ColorToken(light = 0x99FFFFFF, dark = 0x66242428)
 
     /** 1px rim of glass controls. */

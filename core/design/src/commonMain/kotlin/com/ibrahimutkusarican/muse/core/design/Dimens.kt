@@ -41,6 +41,27 @@ interface MuseDimens {
 object IosDimens : MuseDimens {
     override val screenMargin = Spacing.space20
     override val touchTarget = 44.0
+
+    /** Colored ground behind an icon: the heart on a tile, the stop button of the Guide. */
+    val iconGround = 32.0
+
+    /** Visible height of a chip. Its hit area is still [touchTarget]. */
+    val chip = 36.0
+
+    /** Height of the main button of a screen. */
+    val controlLarge = 48.0
+
+    /** The empty-state illustration. */
+    val illustration = 120.0
+
+    /** Edges of glass, chips and the Guide card, and lines between rows. */
+    val hairline = 1.0
+
+    /** Height of a text line in a loading skeleton. */
+    val skeletonLine = 12.0
+
+    /** Ground behind the selected part of a segmented control: its distance to the edge. */
+    val segmentInset = 3.0
 }
 
 object AndroidDimens : MuseDimens {
