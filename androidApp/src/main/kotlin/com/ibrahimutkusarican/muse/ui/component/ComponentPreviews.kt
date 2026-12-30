@@ -15,6 +15,7 @@ import coil3.ColorImage
 import coil3.annotation.ExperimentalCoilApi
 import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
+import com.ibrahimutkusarican.muse.presentation.ArtworkUi
 import com.ibrahimutkusarican.muse.theme.MuseTheme
 
 /** Every component is previewed in light, in dark, and with the largest text size of the system. */
@@ -41,3 +42,19 @@ internal fun PreviewSurface(content: @Composable ColumnScope.() -> Unit) {
         }
     }
 }
+
+internal val previewArtwork = ArtworkUi(
+    id = 1,
+    title = "The Bedroom",
+    artist = "Vincent van Gogh",
+    date = "1889",
+    subtitle = "Vincent van Gogh · 1889",
+    medium = "Oil on canvas",
+    style = "Post-Impressionism",
+    gallery = "Gallery 241",
+    isOnView = true,
+    description = "Van Gogh painted his bedroom in Arles three times.",
+    gridImageUrl = "",
+    detailImageUrl = "",
+    imageLabel = "The Bedroom, Vincent van Gogh",
+)
