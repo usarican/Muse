@@ -24,19 +24,17 @@ struct ArtworkImage: View {
             .overlay {
                 LazyImage(url: url.flatMap(URL.init(string:))) { state in
                     if let image = state.image {
-                        image.resizable().scaledToFill()
+                        image.resizable().scaledToFill().accessibilityHidden(true)
                     } else if state.error != nil {
-                        Color.clear.onAppear { isBroken = true }
+                        broken
+                            .onAppear { isBroken = true }
+                            .onDisappear { isBroken = false }
                     }
                 }
                 .id(load)
             }
             .clipped()
-            .accessibilityHidden(true)
-            .overlay {
-                if isBroken { broken }
-            }
-            .onChange(of: attempt) { if isBroken { retry() } }
+            .onChange(of: attempt) { if isBroken { load += 1 } }
     }
 
     private var broken: some View {
@@ -46,14 +44,9 @@ struct ArtworkImage: View {
                 .foregroundStyle(MuseTheme.colors.textSecondary)
                 .accessibilityLabel("The image didn’t load")
             if canRetry {
-                MuseButton(title: String(localized: "Try again"), style: .text, action: retry)
+                MuseButton(title: String(localized: "Try again"), style: .text) { load += 1 }
             }
         }
-    }
-
-    private func retry() {
-        isBroken = false
-        load += 1
     }
 }
 

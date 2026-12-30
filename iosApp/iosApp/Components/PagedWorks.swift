@@ -1,13 +1,14 @@
 import SwiftUI
 
-/// The two columns of works that Discover, Search and Favorites have.
+/// The two columns of works that Discover, Search and Favorites have. One column for the largest text sizes.
 struct WorkGrid<Tiles: View>: View {
+    @Environment(\.dynamicTypeSize) private var textSize
     @ViewBuilder let tiles: Tiles
 
     var body: some View {
         let gap = MuseTheme.dimens.space12
         LazyVGrid(
-            columns: Array(repeating: GridItem(.flexible(), spacing: gap, alignment: .top), count: 2),
+            columns: Array(repeating: GridItem(.flexible(), spacing: gap, alignment: .top), count: textSize.isAccessibilitySize ? 1 : 2),
             spacing: MuseTheme.dimens.space20
         ) { tiles }
     }
