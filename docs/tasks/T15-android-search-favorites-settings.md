@@ -8,3 +8,4 @@ A screen task is done when:
 - [ ] The acceptance criteria in the spec are checked off
 - [ ] It works in light and dark, with large text and with a screen reader
 - [ ] No logic was added to the view
+- [ ] With the demo switch: a failed Guide on Detail, the open box in `specs/detail.md`
