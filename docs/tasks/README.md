@@ -8,7 +8,7 @@ Goal: two working days. Day 1 ends with frozen contracts, day 2 builds both UIs 
 | [T1](T1-first-commit.md) | First commit | – | me | ✅ |
 | [T2](T2-macos-xcode.md) | macOS 26.6 and Xcode 27 | – | me | ⏸ |
 | [T3](T3-project-docs.md) | Docs, specs, ADRs, agents, hooks | T1 | agent | ✅ |
-| [T4](T4-modules-koin.md) | Modules, version catalog, Koin. Merged; emulator and Xcode checks open | T3 | agent | 🔵 |
+| [T4](T4-modules-koin.md) | Modules, version catalog, Koin | T3 | agent | ✅ |
 | [T5](T5-lint-ci.md) | detekt, ktlint, first CI job | T4 | me, by hand | ⬜ |
 | **Building blocks** | | | | |
 | [T6](T6-core-network.md) | `core:network` | T4 | agent | ✅ |
@@ -23,11 +23,11 @@ Goal: two working days. Day 1 ends with frozen contracts, day 2 builds both UIs 
 | [T13](T13-presentation.md) | `presentation` | T8, T12 | agent | ✅ |
 | [T26](T26-guide-download-on-tap.md) | The model downloads when the Guide is first opened. Contract change before the screens | T13 | agent | ✅ |
 | **Screens** | | | | |
-| [T14](T14-android-discover-detail.md) | Android Discover and Detail | T9, T13 | agent | ⬜ |
-| [T15](T15-android-search-favorites-settings.md) | Android Search, Favorites, Settings | T9, T13 | agent | ⬜ |
+| [T14](T14-android-discover-detail.md) | Android Discover and Detail. The frame is done | T9, T13 | agent | 🔵 |
+| [T15](T15-android-search-favorites-settings.md) | Android Search, Favorites, Settings | T9, T13, frame of T14 | agent | ⬜ |
 | [T16](T16-ios-discover-detail.md) | iOS Discover and Detail | T10, T11, T13 | agent | ⏸ |
 | [T17](T17-ios-search-favorites-settings.md) | iOS Search, Favorites, Settings | T10, T11, T13 | agent | ⏸ |
-| [T18](T18-android-artguide.md) | Android `ArtGuide` with ML Kit. Emulator check open | T8 | agent | 🔵 |
+| [T18](T18-android-artguide.md) | Android `ArtGuide` with ML Kit | T8 | agent | ✅ |
 | [T19](T19-ios-artguide.md) | iOS `ArtGuide` with Foundation Models | T8, T11 | agent | ⏸ |
 | **Delivery** | | | | |
 | [T20](T20-ui-tests.md) | UI tests | T14–T17 | me first, then agent | ⬜ |

@@ -14,4 +14,32 @@
     <string name="chip_remove">Remove %1$s</string>
     <string name="search_clear">Clear search</string>
     <string name="guide_stop">Stop the Guide</string>
+
+    <string name="retry">Retry</string>
+    <string name="undo">Undo</string>
+
+    <!-- Errors. Shown in a message, or below the title of an error screen. -->
+    <string name="error_no_internet">You’re offline</string>
+    <string name="error_timeout">The museum took too long to answer</string>
+    <string name="error_museum_not_responding">The museum isn’t responding</string>
+    <string name="error_disk_full">Your phone is out of storage</string>
+    <string name="error_storage_failed">Couldn’t read or save on this phone</string>
+    <string name="error_guide_not_ready">The Guide isn’t ready yet.</string>
+    <string name="error_guide_download_failed">The Guide couldn’t be downloaded.</string>
+    <string name="error_guide_blocked">The Guide can’t talk about this work.</string>
+    <string name="error_guide_quota_exceeded">The Guide needs a rest. Try again later.</string>
+    <string name="error_guide_failed">It couldn’t finish this answer on your phone. Nothing is wrong with your connection.</string>
+
+    <!-- How old saved works are, as in "Showing works saved 2 h ago". -->
+    <string name="age_just_now">just now</string>
+    <string name="age_minutes">%1$d min ago</string>
+    <string name="age_hours">%1$d h ago</string>
+    <plurals name="age_days">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
+
+    <!-- %1$s is the title of a work. -->
+    <string name="message_favorite_removed">Removed %1$s</string>
+    <string name="message_cache_cleared">Cache cleared</string>
 </resources>
