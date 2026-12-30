@@ -54,6 +54,9 @@ sealed interface DetailIntent {
     data object Retry : DetailIntent
     data object Share : DetailIntent
     data object OpenDescription : DetailIntent
+
+    /** The back button on the screen. The system's Back does not come through here. */
+    data object GoBack : DetailIntent
 }
 
 sealed interface DetailEffect {

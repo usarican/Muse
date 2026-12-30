@@ -21,7 +21,7 @@ data class DiscoverState(
 sealed interface DiscoverIntent {
     ListChanged(loadStates, itemCount); Refresh; Retry; ToggleTodaysPickFavorite; OpenArtwork(id); OpenGuide(id)
 }
-sealed interface DiscoverEffect { NavigateToDetail(id, openGuide); RefreshList; RetryList }
+sealed interface DiscoverEffect { RefreshList; RetryList }
 ```
 
 ## Behavior

@@ -41,7 +41,7 @@ data class FavoritesState(
     val content: Content,        // sealed: Loading, Ready, Error(UiText)
 )
 sealed interface FavoritesIntent { /* ChangeSort, Remove, Retry, … */ }
-sealed interface FavoritesEffect { /* one-off: NavigateToDetail, … */ }
+sealed interface DetailEffect { /* one-off: ShareArtwork, … */ } // only if the screen has any
 ```
 
 - `State` is a flat `data class`. Variants are `sealed interface`.
@@ -56,7 +56,7 @@ Short messages that must outlive the screen that caused them go through one `Mes
 
 | Goes through `MessageCenter` | Stays in the screen |
 | --- | --- |
-| "Removed · Undo" | Navigation, share, `RefreshList`: `Effect` |
+| "Removed · Undo" | Share, `RefreshList`: `Effect` |
 | A refresh that failed, with Retry | Full-screen errors, banners, footers: `State` |
 | Something could not be saved | A used up AI quota: the Guide card |
 | "Cache cleared" | |
@@ -78,4 +78,9 @@ A SwiftUI View never imports `SharedLogic`. It uses its wrapper's plain Swift pr
 
 ## Navigation
 
-Each platform owns its own: Navigation 3 on Android, `TabView` and `NavigationStack` on iOS. Shared code never knows about routes. `DetailViewModel` takes an artwork `id`, and whether to open the Guide.
+ViewModels decide where to go, each platform owns how. Why: [ADR 0010](adr/0010-shared-navigator.md).
+
+- `Navigator` is a singleton in `presentation`. A ViewModel calls `open(Route)`, `back()` or `select(Tab)`. No screen passes navigation callbacks around.
+- The root of each UI collects `commands`, in one place only, and applies them to its own back stacks: `BackStacks` with Navigation 3 on Android, `TabView` and `NavigationStack` on iOS (T10).
+- **Stays native:** the stacks and saving them, the system's Back and swipe back, taps on the tab bar, animations.
+- A new screen on top of a tab is a new `Route`. Then the `when` in both roots has to handle it.

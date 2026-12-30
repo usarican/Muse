@@ -22,6 +22,8 @@ import com.ibrahimutkusarican.muse.presentation.Message
 import com.ibrahimutkusarican.muse.presentation.MessageAction
 import com.ibrahimutkusarican.muse.presentation.MessageCenter
 import com.ibrahimutkusarican.muse.presentation.UiText
+import com.ibrahimutkusarican.muse.presentation.navigation.Navigator
+import com.ibrahimutkusarican.muse.presentation.navigation.Route
 import com.ibrahimutkusarican.muse.presentation.savedAgo
 import com.ibrahimutkusarican.muse.presentation.toDataError
 import com.ibrahimutkusarican.muse.presentation.toFooter
@@ -50,6 +52,7 @@ class DiscoverViewModel(
     private val favorites: FavoritesRepository,
     private val guide: SwitchedArtGuide,
     private val messages: MessageCenter,
+    private val navigator: Navigator,
     private val clock: Clock,
 ) : ViewModel() {
 
@@ -95,9 +98,9 @@ class DiscoverViewModel(
             DiscoverIntent.Retry -> retry()
             DiscoverIntent.ToggleTodaysPickFavorite -> toggleTodaysPickFavorite()
             is DiscoverIntent.OpenArtwork ->
-                _effects.trySend(DiscoverEffect.NavigateToDetail(intent.id, openGuide = false))
+                navigator.open(Route.Detail(intent.id))
             is DiscoverIntent.OpenGuide ->
-                _effects.trySend(DiscoverEffect.NavigateToDetail(intent.id, openGuide = true))
+                navigator.open(Route.Detail(intent.id, openGuide = true))
         }
     }
 

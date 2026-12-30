@@ -49,8 +49,6 @@ sealed interface SearchAction {
 }
 
 sealed interface SearchEffect {
-    data class NavigateToDetail(val id: Long) : SearchEffect
-
     /** Call retry() on the list. */
     data object RetryList : SearchEffect
 }

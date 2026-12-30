@@ -7,6 +7,6 @@ import com.ibrahimutkusarican.muse.ui.component.PlaceholderScreen
 
 /** Only a title until T14 builds it. [openGuide]: the user came through a Guide button. */
 @Composable
-fun DetailScreen(id: Long, openGuide: Boolean, goBack: () -> Unit, contentPadding: PaddingValues) {
+fun DetailScreen(id: Long, openGuide: Boolean, contentPadding: PaddingValues) {
     PlaceholderScreen(R.string.app_name, contentPadding)
 }

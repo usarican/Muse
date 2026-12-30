@@ -20,8 +20,3 @@ sealed interface FavoritesIntent {
     data object BrowseDiscover : FavoritesIntent
     data object Retry : FavoritesIntent
 }
-
-sealed interface FavoritesEffect {
-    data object NavigateToDiscover : FavoritesEffect
-    data class NavigateToDetail(val id: Long) : FavoritesEffect
-}

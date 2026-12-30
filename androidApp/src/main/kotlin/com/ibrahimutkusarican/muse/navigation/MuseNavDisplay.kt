@@ -22,20 +22,20 @@ import com.ibrahimutkusarican.muse.ui.settings.SettingsScreen
 
 /** [contentPadding] is the room that the bars take. Each screen adds it to its own content. */
 @Composable
-fun MuseNavDisplay(navigator: Navigator, contentPadding: PaddingValues, modifier: Modifier = Modifier) {
+fun MuseNavDisplay(backStacks: BackStacks, contentPadding: PaddingValues, modifier: Modifier = Modifier) {
     val screens = entryProvider<NavKey> {
-        entry<Route.Root> { route ->
-            when (route.tab) {
-                MuseTab.Discover -> DiscoverScreen(navigator::openDetail, contentPadding)
-                MuseTab.Search -> SearchScreen({ navigator.openDetail(it) }, contentPadding)
-                MuseTab.Favorites -> FavoritesScreen({ navigator.openDetail(it) }, contentPadding)
+        entry<Screen.Root> { screen ->
+            when (screen.tab) {
+                MuseTab.Discover -> DiscoverScreen(contentPadding)
+                MuseTab.Search -> SearchScreen(contentPadding)
+                MuseTab.Favorites -> FavoritesScreen(contentPadding)
                 MuseTab.Settings -> SettingsScreen(contentPadding)
             }
         }
-        entry<Route.Detail> { route -> DetailScreen(route.id, route.openGuide, navigator::goBack, contentPadding) }
+        entry<Screen.Detail> { screen -> DetailScreen(screen.id, screen.openGuide, contentPadding) }
     }
     // All tabs, not only the visible ones: a tab in the background keeps its ViewModels and scroll positions.
-    val entries = navigator.stacks.mapValues { (_, stack) ->
+    val entries = backStacks.stacks.mapValues { (_, stack) ->
         rememberDecoratedNavEntries(
             backStack = stack,
             entryDecorators = listOf(
@@ -45,7 +45,7 @@ fun MuseNavDisplay(navigator: Navigator, contentPadding: PaddingValues, modifier
             entryProvider = screens,
         )
     }
-    val visible = navigator.tabsInUse.flatMap { entries.getValue(it) }
+    val visible = backStacks.tabsInUse.flatMap { entries.getValue(it) }
 
     if (MuseTheme.reduceMotion) {
         val none = ContentTransform(EnterTransition.None, ExitTransition.None)
@@ -55,9 +55,9 @@ fun MuseNavDisplay(navigator: Navigator, contentPadding: PaddingValues, modifier
             transitionSpec = { none },
             popTransitionSpec = { none },
             predictivePopTransitionSpec = { none },
-            onBack = navigator::goBack,
+            onBack = backStacks::goBack,
         )
     } else {
-        NavDisplay(entries = visible, modifier = modifier, onBack = navigator::goBack)
+        NavDisplay(entries = visible, modifier = modifier, onBack = backStacks::goBack)
     }
 }

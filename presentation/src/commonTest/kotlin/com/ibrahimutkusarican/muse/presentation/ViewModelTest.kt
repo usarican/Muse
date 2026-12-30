@@ -8,6 +8,8 @@ import androidx.paging.LoadStates
 import com.ibrahimutkusarican.muse.core.ai.SwitchedArtGuide
 import com.ibrahimutkusarican.muse.core.domain.DataError
 import com.ibrahimutkusarican.muse.core.domain.DataErrorException
+import com.ibrahimutkusarican.muse.presentation.navigation.NavigationCommand
+import com.ibrahimutkusarican.muse.presentation.navigation.Navigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
@@ -32,9 +34,13 @@ internal class ViewModelTestScope(val test: TestScope) {
     val demo = ScriptedArtGuide()
     val guide = SwitchedArtGuide(model, demo, settings, test.backgroundScope)
     val messageCenter = MessageCenter(test.backgroundScope)
+    val navigator = Navigator()
 
     val messages: List<Message> = collected(messageCenter.messages)
     val texts: List<UiText> get() = messages.map { it.text }
+
+    /** Everywhere the ViewModels wanted to go. */
+    val navigation: List<NavigationCommand> = collected(navigator.commands)
 
     private val viewModels = mutableListOf<ViewModel>()
 

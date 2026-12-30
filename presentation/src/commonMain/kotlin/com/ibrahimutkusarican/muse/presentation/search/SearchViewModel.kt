@@ -19,11 +19,15 @@ import com.ibrahimutkusarican.muse.presentation.Footer
 import com.ibrahimutkusarican.muse.presentation.ListReport
 import com.ibrahimutkusarican.muse.presentation.Message
 import com.ibrahimutkusarican.muse.presentation.MessageCenter
+import com.ibrahimutkusarican.muse.presentation.navigation.Navigator
+import com.ibrahimutkusarican.muse.presentation.navigation.Route
 import com.ibrahimutkusarican.muse.presentation.savedAgo
 import com.ibrahimutkusarican.muse.presentation.toDataError
 import com.ibrahimutkusarican.muse.presentation.toFooter
 import com.ibrahimutkusarican.muse.presentation.toUi
 import com.ibrahimutkusarican.muse.presentation.toUiText
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -40,8 +44,6 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlin.time.Clock
-import kotlin.time.Duration.Companion.milliseconds
 
 private val DEBOUNCE = 300.milliseconds
 
@@ -52,6 +54,7 @@ class SearchViewModel(
     private val guide: SwitchedArtGuide,
     private val messages: MessageCenter,
     private val clock: Clock,
+    private val navigator: Navigator,
 ) : ViewModel() {
 
     /** What the list searches for. The query while typing, or the chips joined. */
@@ -110,7 +113,7 @@ class SearchViewModel(
                 attempt.update { it + 1 }
                 _effects.trySend(SearchEffect.RetryList)
             }
-            is SearchAction.OpenArtwork -> _effects.trySend(SearchEffect.NavigateToDetail(action.id))
+            is SearchAction.OpenArtwork -> navigator.open(Route.Detail(action.id))
         }
     }
 

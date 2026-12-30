@@ -13,11 +13,12 @@ import com.ibrahimutkusarican.muse.presentation.Message
 import com.ibrahimutkusarican.muse.presentation.MessageAction
 import com.ibrahimutkusarican.muse.presentation.MessageCenter
 import com.ibrahimutkusarican.muse.presentation.UiText
+import com.ibrahimutkusarican.muse.presentation.navigation.Navigator
+import com.ibrahimutkusarican.muse.presentation.navigation.Route
+import com.ibrahimutkusarican.muse.presentation.navigation.Tab
 import com.ibrahimutkusarican.muse.presentation.toUi
 import com.ibrahimutkusarican.muse.presentation.toUiText
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,7 +26,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -34,13 +34,11 @@ class FavoritesViewModel(
     private val favorites: FavoritesRepository,
     private val settings: SettingsRepository,
     private val messages: MessageCenter,
+    private val navigator: Navigator,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(FavoritesState())
     val state: StateFlow<FavoritesState> = _state.asStateFlow()
-
-    private val _effects = Channel<FavoritesEffect>(Channel.BUFFERED)
-    val effects: Flow<FavoritesEffect> = _effects.receiveAsFlow()
 
     /** Goes up with every retry: a database flow ends when it fails, so it has to be collected again. */
     private val attempt = MutableStateFlow(0)
@@ -62,8 +60,8 @@ class FavoritesViewModel(
             is FavoritesIntent.ChangeSort ->
                 viewModelScope.launch { settings.setFavoriteSort(intent.sort).reportFailure() }
             is FavoritesIntent.Remove -> remove(intent.id)
-            is FavoritesIntent.OpenArtwork -> _effects.trySend(FavoritesEffect.NavigateToDetail(intent.id))
-            FavoritesIntent.BrowseDiscover -> _effects.trySend(FavoritesEffect.NavigateToDiscover)
+            is FavoritesIntent.OpenArtwork -> navigator.open(Route.Detail(intent.id))
+            FavoritesIntent.BrowseDiscover -> navigator.select(Tab.Discover)
             FavoritesIntent.Retry -> {
                 _state.update { it.copy(content = Content.Loading) }
                 attempt.update { it + 1 }

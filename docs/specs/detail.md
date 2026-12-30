@@ -19,7 +19,7 @@ data class DetailState(
     val isFavorite: Boolean,
 )
 sealed interface DetailIntent {
-    SelectTab(tab); ToggleFavorite; ChangeStyle(style); StopGuide; RetryGuide; Retry; Share; OpenDescription
+    SelectTab(tab); ToggleFavorite; ChangeStyle(style); StopGuide; RetryGuide; Retry; Share; OpenDescription; GoBack
 }
 sealed interface DetailEffect { ShareArtwork(title, url); ShowDescription }
 ```

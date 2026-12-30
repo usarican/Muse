@@ -8,6 +8,9 @@ import com.ibrahimutkusarican.muse.presentation.NOW
 import com.ibrahimutkusarican.muse.presentation.UiText
 import com.ibrahimutkusarican.muse.presentation.ViewModelTestScope
 import com.ibrahimutkusarican.muse.presentation.artwork
+import com.ibrahimutkusarican.muse.presentation.navigation.NavigationCommand
+import com.ibrahimutkusarican.muse.presentation.navigation.Route
+import com.ibrahimutkusarican.muse.presentation.navigation.Tab
 import com.ibrahimutkusarican.muse.presentation.viewModelTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -21,7 +24,7 @@ class FavoritesViewModelTest {
         Favorite(artwork(3, "American Gothic"), NOW - 1.hours),
     )
 
-    private fun ViewModelTestScope.open() = open(FavoritesViewModel(favorites, settings, messageCenter))
+    private fun ViewModelTestScope.open() = open(FavoritesViewModel(favorites, settings, messageCenter, navigator))
 
     private val FavoritesViewModel.ids get() = state.value.items.map { it.id }
 
@@ -92,14 +95,16 @@ class FavoritesViewModelTest {
     }
 
     @Test
-    fun `opening a work and browsing are effects`() = viewModelTest {
+    fun `opening a work and browsing go through the Navigator`() = viewModelTest {
         val viewModel = open()
-        val effects = collected(viewModel.effects)
 
         viewModel.onIntent(FavoritesIntent.OpenArtwork(2))
         viewModel.onIntent(FavoritesIntent.BrowseDiscover)
         settle()
 
-        assertEquals(listOf(FavoritesEffect.NavigateToDetail(2), FavoritesEffect.NavigateToDiscover), effects)
+        assertEquals(
+            listOf(NavigationCommand.Open(Route.Detail(2)), NavigationCommand.Select(Tab.Discover)),
+            navigation,
+        )
     }
 }

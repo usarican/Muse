@@ -36,8 +36,6 @@ sealed interface DiscoverIntent {
 }
 
 sealed interface DiscoverEffect {
-    data class NavigateToDetail(val id: Long, val openGuide: Boolean) : DiscoverEffect
-
     /** Call refresh() on the list. */
     data object RefreshList : DiscoverEffect
 

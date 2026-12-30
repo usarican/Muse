@@ -23,7 +23,7 @@ sealed interface SearchAction {
     ListChanged(loadStates, itemCount); ChangeQuery(text); Submit; RemoveChip(chip); UseKeywords; Clear
     ClearRecent; Retry; OpenArtwork(id)
 }
-sealed interface SearchEffect { NavigateToDetail(id); RetryList }
+sealed interface SearchEffect { RetryList }
 ```
 
 `SearchIntent` is already the domain type for an interpreted query, so this screen's MVI intent is called `SearchAction`, sent with `onAction()`. A tap on a recent search or a suggestion is `ChangeQuery` and then `Submit`.
