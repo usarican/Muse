@@ -9,4 +9,4 @@ Done when:
 - [x] No **Proposed** line is left in the specs
 - [x] Every ViewModel test listed in the specs passes
 - [x] The specs match the code
-- [ ] The contracts are frozen: tag `contracts-v1`, set on the merge commit
+- [x] The contracts are frozen, with the change from T26

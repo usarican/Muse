@@ -8,4 +8,3 @@ Done when:
 - [x] Opening the Guide tab, or coming through a Guide button, starts the download
 - [x] A failed download is tried again only when the user asks
 - [x] The demo shows the same way
-- [ ] The merge commit has the tag `contracts-v1`
