@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import com.materialkolor.hct.Hct
+import com.materialkolor.palettes.TonalPalette
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -44,6 +45,18 @@ class ArtworkColorsTest {
         for (color in listOf(colors.primary, colors.primaryContainer).map(::hct)) {
             val isAmber = color.chroma > amber.chroma / 2 && color.hue in amber.hue - 20..amber.hue + 20
             assertTrue(!isAmber, "$name gives hue ${color.hue}, chroma ${color.chroma}")
+        }
+    }
+
+    @Test
+    fun `a reddish artwork gives a warm gray and not peach`() {
+        for (dark in listOf(false, true)) for (hue in listOf(35.0, 40.0, 45.0)) {
+            val artwork = Color(TonalPalette.fromHueAndChroma(hue, 60.0).tone(50))
+            val colors = themeColors(dark).withArtwork(artwork, dark)
+            for (color in listOf(colors.primary, colors.primaryContainer).map(::hct)) {
+                // The muted chroma is 10. The rest is rounding.
+                assertTrue(color.chroma < 13, "hue $hue gives chroma ${color.chroma}, dark: $dark")
+            }
         }
     }
 

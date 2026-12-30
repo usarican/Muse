@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
@@ -63,23 +64,31 @@ internal fun TodaysPick(
         // Gives the card its shape. With large text the texts below make it taller.
         Spacer(Modifier.fillMaxWidth().aspectRatio(PICK_RATIO))
         OnImage(dark = true) {
+            val ground = MuseTheme.colors.background.copy(alpha = PICK_GROUND_ALPHA)
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .fillMaxWidth()
-                    .padding(top = dimens.space48) // room for the label
-                    .background(Brush.verticalGradient(listOf(Color.Transparent, MuseTheme.colors.background)))
-                    .padding(
-                        start = dimens.space20,
-                        top = dimens.space48,
-                        end = dimens.space20,
-                        bottom = dimens.space20,
-                    ),
-                verticalArrangement = Arrangement.spacedBy(dimens.space4),
+                    .padding(top = dimens.space48), // room for the label
             ) {
-                PickTexts(artwork)
-                OnImage(dark = false) {
-                    PickActions(artwork.title, isFavorite, isGuideAvailable, onOpenGuide, onToggleFavorite)
+                // The fade ends above the title, so that the texts are readable on a pale work too.
+                Spacer(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(dimens.space48)
+                        .background(Brush.verticalGradient(listOf(Color.Transparent, ground))),
+                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(ground)
+                        .padding(start = dimens.space20, end = dimens.space20, bottom = dimens.space20),
+                    verticalArrangement = Arrangement.spacedBy(dimens.space4),
+                ) {
+                    PickTexts(artwork)
+                    OnImage(dark = false) {
+                        PickActions(artwork.title, isFavorite, isGuideAvailable, onOpenGuide, onToggleFavorite)
+                    }
                 }
             }
         }
@@ -162,6 +171,9 @@ private fun PickActions(
 
 /** Width to height, also for its skeleton. */
 internal const val PICK_RATIO = 0.85f
+
+/** How much the dark ground behind the texts covers the image. */
+internal const val PICK_GROUND_ALPHA = 0.85f
 
 @ComponentPreviews
 @Composable

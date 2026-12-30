@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -38,6 +40,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -117,11 +120,18 @@ private fun DetailContent(
     val dimens = MuseTheme.dimens
     val artwork = state.artwork
     val content = state.content
+    val direction = LocalLayoutDirection.current
+    // In landscape the system bar can be at the side.
+    val sides = PaddingValues(
+        start = contentPadding.calculateStartPadding(direction),
+        end = contentPadding.calculateEndPadding(direction),
+    )
     Box(Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
+                .padding(sides)
                 .padding(bottom = contentPadding.calculateBottomPadding() + dimens.space24),
         ) {
             when {
@@ -141,6 +151,7 @@ private fun DetailContent(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .padding(sides)
                 .padding(top = contentPadding.calculateTopPadding())
                 .padding(horizontal = dimens.space12, vertical = dimens.space8),
             horizontalArrangement = Arrangement.SpaceBetween,
