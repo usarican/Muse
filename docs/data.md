@@ -126,3 +126,11 @@ Every connection problem that is not a timeout is `NoInternet`, also when the mu
 - A database that cannot be read is a `Failure`, not an exception.
 - `PagedArtworks` asks for page 2 when the last item becomes visible.
 - Clearing the cache keeps favorites.
+
+## Images
+
+Images are not in Room. Each platform's image library loads them and keeps them on disk, and `ImageCache` in `core:domain` is what the shared code knows of it: `size`, `clear` and `save`, each told which URLs belong to favorites. Android has `CoilImageCache`. iOS has none until T17.
+
+- `ArtworkRepository` adds the images to the cache size and to Clear cache.
+- `keepFavoriteImages()` runs as long as the app and saves the images of favorites, so they open offline.
+- Nothing in `ImageCache` fails. An image that is missing is only a picture less.

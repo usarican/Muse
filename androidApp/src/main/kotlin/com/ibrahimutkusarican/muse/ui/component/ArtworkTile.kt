@@ -24,12 +24,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.style.TextOverflow
-import coil3.compose.AsyncImage
 import com.ibrahimutkusarican.muse.theme.MuseTheme
 
 /**
@@ -56,15 +55,13 @@ fun ArtworkTile(
                 .clickable(onClick = onClick, role = Role.Button),
         ) {
             // No label of its own: the title and the artist right below are read with it.
-            AsyncImage(
-                model = imageUrl,
+            ArtworkImage(
+                url = imageUrl,
                 contentDescription = null,
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(1f)
-                    .clip(tileShape(mirrored))
-                    .background(MuseTheme.colors.surfaceContainerLow),
-                contentScale = ContentScale.Crop,
+                    .clip(tileShape(mirrored)),
             )
             Column(
                 Modifier.padding(horizontal = MuseTheme.dimens.space4, vertical = MuseTheme.dimens.space8),

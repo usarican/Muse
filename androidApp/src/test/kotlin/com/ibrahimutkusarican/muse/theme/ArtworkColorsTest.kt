@@ -54,8 +54,8 @@ class ArtworkColorsTest {
             val artwork = Color(TonalPalette.fromHueAndChroma(hue, 60.0).tone(50))
             val colors = themeColors(dark).withArtwork(artwork, dark)
             for (color in listOf(colors.primary, colors.primaryContainer).map(::hct)) {
-                // The muted chroma is 10. The rest is rounding.
-                assertTrue(color.chroma < 13, "hue $hue gives chroma ${color.chroma}, dark: $dark")
+                // The muted chroma is 6. The rest is rounding.
+                assertTrue(color.chroma < 9, "hue $hue gives chroma ${color.chroma}, dark: $dark")
             }
         }
     }

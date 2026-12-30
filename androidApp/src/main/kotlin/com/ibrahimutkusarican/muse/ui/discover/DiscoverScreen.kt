@@ -1,43 +1,38 @@
 package com.ibrahimutkusarican.muse.ui.discover
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.calculateEndPadding
-import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
-import androidx.paging.compose.itemContentType
-import androidx.paging.compose.itemKey
 import com.ibrahimutkusarican.muse.R
+import com.ibrahimutkusarican.muse.core.ai.GuideAvailability.Ready
 import com.ibrahimutkusarican.muse.presentation.ArtworkUi
 import com.ibrahimutkusarican.muse.presentation.Content
 import com.ibrahimutkusarican.muse.presentation.Footer
@@ -48,18 +43,20 @@ import com.ibrahimutkusarican.muse.presentation.discover.DiscoverIntent
 import com.ibrahimutkusarican.muse.presentation.discover.DiscoverState
 import com.ibrahimutkusarican.muse.presentation.discover.DiscoverViewModel
 import com.ibrahimutkusarican.muse.theme.MuseTheme
-import com.ibrahimutkusarican.muse.ui.component.ArtworkTile
-import com.ibrahimutkusarican.muse.ui.component.ArtworkTileSkeleton
+import com.ibrahimutkusarican.muse.ui.component.ArtworkGrid
 import com.ibrahimutkusarican.muse.ui.component.Banner
 import com.ibrahimutkusarican.muse.ui.component.ComponentPreviews
 import com.ibrahimutkusarican.muse.ui.component.EmptyState
-import com.ibrahimutkusarican.muse.ui.component.EndFooter
-import com.ibrahimutkusarican.muse.ui.component.ErrorFooter
 import com.ibrahimutkusarican.muse.ui.component.LoadingFooter
+import com.ibrahimutkusarican.muse.ui.component.LocalImageAttempt
 import com.ibrahimutkusarican.muse.ui.component.MuseButton
-import com.ibrahimutkusarican.muse.ui.component.OfflineFooter
+import com.ibrahimutkusarican.muse.ui.component.PagedFooter
 import com.ibrahimutkusarican.muse.ui.component.PreviewSurface
+import com.ibrahimutkusarican.muse.ui.component.ScreenTitle
+import com.ibrahimutkusarican.muse.ui.component.pagedWorks
 import com.ibrahimutkusarican.muse.ui.component.skeleton
+import com.ibrahimutkusarican.muse.ui.component.skeletonWorks
+import com.ibrahimutkusarican.muse.ui.component.wide
 import com.ibrahimutkusarican.muse.ui.museViewModel
 import com.ibrahimutkusarican.muse.ui.resolve
 import kotlinx.coroutines.flow.flowOf
@@ -82,7 +79,12 @@ fun DiscoverScreen(contentPadding: PaddingValues) {
             }
         }
     }
-    DiscoverContent(state, artworks, viewModel::onIntent, contentPadding)
+    // Broken images get another chance once a refresh is over.
+    var imageAttempt by rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(state.isRefreshing) { if (!state.isRefreshing) imageAttempt++ }
+    CompositionLocalProvider(LocalImageAttempt provides imageAttempt) {
+        DiscoverContent(state, artworks, viewModel::onIntent, contentPadding)
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -93,25 +95,12 @@ private fun DiscoverContent(
     onIntent: (DiscoverIntent) -> Unit,
     contentPadding: PaddingValues,
 ) {
-    val dimens = MuseTheme.dimens
-    val direction = LocalLayoutDirection.current
     PullToRefreshBox(
         isRefreshing = state.isRefreshing,
         onRefresh = { onIntent(DiscoverIntent.Refresh) },
         modifier = Modifier.fillMaxSize(),
     ) {
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(COLUMNS),
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(
-                start = contentPadding.calculateStartPadding(direction) + dimens.screenMargin,
-                top = contentPadding.calculateTopPadding() + dimens.space16,
-                end = contentPadding.calculateEndPadding(direction) + dimens.screenMargin,
-                bottom = contentPadding.calculateBottomPadding() + dimens.space16,
-            ),
-            horizontalArrangement = Arrangement.spacedBy(dimens.space12),
-            verticalArrangement = Arrangement.spacedBy(dimens.space16),
-        ) {
+        ArtworkGrid(contentPadding) {
             wide("header") { Header() }
             when (val content = state.content) {
                 Content.Loading -> loading()
@@ -119,13 +108,6 @@ private fun DiscoverContent(
                 Content.Ready -> works(state, artworks, onIntent)
             }
         }
-        // Keeps the status bar readable while works scroll below it.
-        Spacer(
-            Modifier
-                .fillMaxWidth()
-                .height(contentPadding.calculateTopPadding())
-                .background(MuseTheme.colors.background),
-        )
     }
 }
 
@@ -148,27 +130,9 @@ private fun LazyGridScope.works(
         }
         wide("keepExploring") { KeepExploring() }
     }
-    items(
-        count = artworks.itemCount,
-        key = artworks.itemKey { it.id },
-        contentType = artworks.itemContentType { "work" },
-    ) { index ->
-        val mirrored = index % COLUMNS == 1
-        val artwork = artworks[index]
-        if (artwork == null) {
-            ArtworkTileSkeleton(mirrored = mirrored)
-        } else {
-            ArtworkTile(
-                title = artwork.title,
-                byline = artwork.subtitle.ifEmpty { null },
-                imageUrl = artwork.gridImageUrl,
-                onClick = { onIntent(DiscoverIntent.OpenArtwork(artwork.id)) },
-                mirrored = mirrored,
-            )
-        }
-    }
+    pagedWorks(artworks) { onIntent(DiscoverIntent.OpenArtwork(it)) }
     if (state.footer != Footer.Idle) {
-        wide("footer") { DiscoverFooter(state.footer) { onIntent(DiscoverIntent.Retry) } }
+        wide("footer") { PagedFooter(state.footer) { onIntent(DiscoverIntent.Retry) } }
     }
 }
 
@@ -185,14 +149,8 @@ private fun LazyGridScope.loading() {
         }
     }
     wide("keepExploring") { KeepExploring() }
-    items(SKELETON_TILES, contentType = { "skeleton" }) { index ->
-        ArtworkTileSkeleton(mirrored = index % COLUMNS == 1)
-    }
+    skeletonWorks()
 }
-
-/** One item over the full width. */
-private fun LazyGridScope.wide(key: String, content: @Composable () -> Unit) =
-    item(key = key, span = { GridItemSpan(maxLineSpan) }, contentType = key) { content() }
 
 @Composable
 private fun Header() {
@@ -202,12 +160,7 @@ private fun Header() {
             color = MuseTheme.colors.textSecondary,
             style = MuseTheme.typography.labelMedium,
         )
-        Text(
-            text = stringResource(R.string.tab_discover),
-            modifier = Modifier.semantics { heading() },
-            color = MuseTheme.colors.textPrimary,
-            style = MuseTheme.typography.titleLarge,
-        )
+        ScreenTitle(stringResource(R.string.tab_discover))
     }
 }
 
@@ -257,27 +210,6 @@ private fun NothingSaved(error: UiText, onRetry: () -> Unit) {
     }
 }
 
-@Composable
-private fun DiscoverFooter(footer: Footer, onRetry: () -> Unit) = when (footer) {
-    Footer.Idle -> Unit
-    Footer.LoadingMore -> LoadingFooter(stringResource(R.string.footer_loading))
-    Footer.EndReached -> EndFooter(stringResource(R.string.footer_end))
-    is Footer.Error -> ErrorFooter(
-        title = footer.error.resolve(),
-        supporting = stringResource(R.string.footer_error_supporting),
-        retryLabel = stringResource(R.string.retry),
-        onRetry = onRetry,
-    )
-    is Footer.Offline -> OfflineFooter(
-        title = stringResource(R.string.footer_offline_title),
-        supporting = stringResource(R.string.footer_offline_supporting),
-        retryLabel = stringResource(R.string.try_again),
-        onRetry = onRetry,
-    )
-}
-
-private const val COLUMNS = 2
-private const val SKELETON_TILES = 4
 
 @ComponentPreviews
 @Composable
@@ -286,8 +218,8 @@ private fun DiscoverBannersAndFootersPreview() = PreviewSurface {
     DiscoverBanner(Banner.Offline)
     DiscoverBanner(Banner.RefreshFailed(UiText.HoursAgo(2)))
     KeepExploring()
-    DiscoverFooter(Footer.Error(UiText.Timeout), onRetry = {})
-    DiscoverFooter(Footer.Offline(UiText.HoursAgo(2)), onRetry = {})
+    PagedFooter(Footer.Error(UiText.Timeout), onRetry = {})
+    PagedFooter(Footer.Offline(UiText.HoursAgo(2)), onRetry = {})
 }
 
 @ComponentPreviews

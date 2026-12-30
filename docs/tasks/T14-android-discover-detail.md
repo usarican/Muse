@@ -16,7 +16,7 @@ A screen task is done when:
 
 Seen on an emulator with the museum's real data. Open:
 - A screen reader and a real phone were not tried: T22.
-- The failed Guide is tested in the ViewModel and has a preview. It can be seen by hand once Settings has the demo switch: T15.
+- The failed Guide is tested in the ViewModel and has a preview. T15 looked at it with a temporary change.
 
 Different from the mockups on purpose:
 - Today's pick stays when the phone is offline, as the spec says. It fills the width, because there is only one.

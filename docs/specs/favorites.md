@@ -20,7 +20,7 @@ No `Effect`: opening a work and browsing Discover go through the [`Navigator`](.
 ## Behavior
 
 - Reads Room only. No network, no paging.
-- Favorites are never removed by cache cleanup, and their images are kept too.
+- Favorites are never removed by cache cleanup, and their images are kept too. `keepFavoriteImages()` loads both sizes as soon as a work is saved, and tries missing ones again at the next start.
 - Removing one offers Undo, through the [`MessageCenter`](../architecture.md#messages). It still works after the user has left the screen.
 - Empty (`Ready` without items): "Start your own gallery", with a button to Discover.
 - Sort defaults to Recent and is remembered.
@@ -28,10 +28,12 @@ No `Effect`: opening a work and browsing Discover go through the [`Navigator`](.
 
 ## Accepted when
 
-- [ ] A work saved on Detail appears here at once.
-- [ ] In airplane mode the list, the images and Detail all open.
-- [ ] Clearing the cache changes nothing here.
-- [ ] Undo puts the work back in the same place.
+Ticked means seen on Android, on an emulator (T15). T17 checks the same list on iOS.
+
+- [x] A work saved on Detail appears here at once.
+- [x] In airplane mode the list, the images and Detail all open.
+- [x] Clearing the cache changes nothing here.
+- [x] Undo puts the work back in the same place. (Seen with one work. The order is tested.)
 
 ## Tests
 

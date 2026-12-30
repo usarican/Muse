@@ -21,6 +21,7 @@ import com.ibrahimutkusarican.muse.presentation.Message
 import com.ibrahimutkusarican.muse.presentation.MessageCenter
 import com.ibrahimutkusarican.muse.presentation.navigation.Navigator
 import com.ibrahimutkusarican.muse.presentation.navigation.Route
+import com.ibrahimutkusarican.muse.presentation.navigation.Tab
 import com.ibrahimutkusarican.muse.presentation.savedAgo
 import com.ibrahimutkusarican.muse.presentation.toDataError
 import com.ibrahimutkusarican.muse.presentation.toFooter
@@ -114,6 +115,7 @@ class SearchViewModel(
                 _effects.trySend(SearchEffect.RetryList)
             }
             is SearchAction.OpenArtwork -> navigator.open(Route.Detail(action.id))
+            SearchAction.BrowseFavorites -> navigator.select(Tab.Favorites)
         }
     }
 

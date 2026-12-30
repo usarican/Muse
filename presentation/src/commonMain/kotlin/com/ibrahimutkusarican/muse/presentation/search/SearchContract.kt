@@ -46,6 +46,9 @@ sealed interface SearchAction {
     data object ClearRecent : SearchAction
     data object Retry : SearchAction
     data class OpenArtwork(val id: Long) : SearchAction
+
+    /** Offered with an error: favorites open without a connection. */
+    data object BrowseFavorites : SearchAction
 }
 
 sealed interface SearchEffect {

@@ -12,7 +12,7 @@ import kotlin.time.Clock
 
 val dataModule: Module = module {
     single<Clock> { Clock.System }
-    single<ArtworkRepository> { OfflineFirstArtworkRepository(get(), get(), get(), get()) }
+    single<ArtworkRepository> { OfflineFirstArtworkRepository(get(), get(), get(), get(), get(), get()) }
     single<FavoritesRepository> { RoomFavoritesRepository(get(), get()) }
     single<RecentSearchRepository> { RoomRecentSearchRepository(get(), get()) }
     single<TodaysPickRepository> { RoomTodaysPickRepository(get(), get(), get()) }

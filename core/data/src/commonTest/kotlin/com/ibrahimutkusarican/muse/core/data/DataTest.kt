@@ -23,7 +23,15 @@ import kotlin.time.Duration.Companion.seconds
 internal class DataTestScope(val database: MuseDatabase, val test: TestScope) {
     val api = FakeArtworkApi()
     val clock = FakeClock()
-    val artworks = OfflineFirstArtworkRepository(api, database.pageDao(), database.workDao(), clock)
+    val images = FakeImageCache()
+    val artworks = OfflineFirstArtworkRepository(
+        api,
+        database.pageDao(),
+        database.workDao(),
+        database.favoriteDao(),
+        images,
+        clock,
+    )
     val favorites = RoomFavoritesRepository(database.favoriteDao(), clock)
     val todaysPick =
         RoomTodaysPickRepository(database.todaysPickDao(), database.pageDao(), clock, timeZone = { TimeZone.UTC })

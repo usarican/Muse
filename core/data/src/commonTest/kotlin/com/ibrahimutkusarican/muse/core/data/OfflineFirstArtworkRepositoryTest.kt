@@ -5,7 +5,11 @@ import com.ibrahimutkusarican.muse.core.domain.ArtworkList
 import com.ibrahimutkusarican.muse.core.domain.DataError
 import com.ibrahimutkusarican.muse.core.domain.DomainResult
 import com.ibrahimutkusarican.muse.core.domain.FavoriteSort
+import com.ibrahimutkusarican.muse.core.domain.imageUrls
+import com.ibrahimutkusarican.muse.core.domain.keepFavoriteImages
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.launch
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -81,6 +85,32 @@ class OfflineFirstArtworkRepositoryTest {
 
         assertTrue(one in 1..<both, "one: $one, both: $both")
         assertEquals(0, artworks.observeCacheSize().firstValue())
+    }
+
+    @Test
+    fun `clearing the cache deletes images, but not those of favorites`() = dataTest {
+        artworks.refreshArtwork(1)
+        artworks.refreshArtwork(2)
+        favorites.add(2)
+        val kept = artworks.observeArtwork(2).firstValue()!!.imageUrls
+        images.saved.value = artworks.observeArtwork(1).firstValue()!!.imageUrls + kept
+        val before = artworks.observeCacheSize().firstValue()
+
+        artworks.clearCache()
+
+        assertEquals(kept, images.saved.value)
+        assertTrue(before > 2 * FakeImageCache.IMAGE_SIZE, "$before")
+        assertEquals(0, artworks.observeCacheSize().firstValue())
+    }
+
+    @Test
+    fun `the images of a new favorite are saved`() = dataTest {
+        artworks.refreshArtwork(2)
+        test.backgroundScope.launch { keepFavoriteImages(favorites, images) }
+
+        favorites.add(2)
+
+        assertEquals(artworks.observeArtwork(2).firstValue()!!.imageUrls, images.saved.first { it.isNotEmpty() })
     }
 
     @Test
