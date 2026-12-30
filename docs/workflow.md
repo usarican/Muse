@@ -8,7 +8,7 @@ Agents write most of the code. I decide, write or approve the specs, and check t
 2. Predict: which files will appear, and what is the hard part?
 3. The agent reads `CLAUDE.md`, the task, and the docs the task names. For anything bigger than a few files, `planner` first.
 4. One branch and one PR per task. Branch: `t-6-core-network`, the task number and a short name.
-5. `reviewer` looks at the diff with a clean context.
+5. `python3 tools/review_loop.py`: `reviewer` looks at the diff with a clean context, a second agent fixes what it found, and the reviewer looks again. What is still open then comes to me.
 6. I read every line. A line I cannot explain does not get merged.
 
 ## In parallel
@@ -17,6 +17,18 @@ Agents write most of the code. I decide, write or approve the specs, and check t
 - Only tasks with no dependency between them: see the graph in [tasks/README.md](tasks/README.md).
 - `settings.gradle.kts`, `libs.versions.toml` and `docs/tasks/` are touched by everyone. Keep those edits small and rebase often.
 - After T13 the contracts in `presentation` are frozen. Changing one is its own PR.
+
+## The review loop
+
+`tools/review_loop.py` runs on my machine, on the branch of a task with everything committed. It needs the `claude` command, and uses my own plan.
+
+1. The reviewer can only read. No findings: done.
+2. Another agent gets the findings and edits files. It cannot run commands.
+3. The script runs lint and the tests. Red: one more try. Still red: nothing is committed, and I look.
+4. The fixes become one local commit. The script never pushes or merges.
+5. The second review. Findings that are left are printed for me, and the exit code is 1.
+
+It is not part of CI: the repo is public, and a job there would need a key. The tests of the script: `python3 -m unittest discover tools`.
 
 ## By hand
 

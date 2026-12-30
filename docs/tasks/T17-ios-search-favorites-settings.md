@@ -1,4 +1,5 @@
 # T17 · iOS Search, Favorites, Settings
+Includes the disk cache for images: `ArtworkImage` loads through Nuke instead of `AsyncImage`, and its images count in the cache size and in Clear cache, without those of favorites. Nuke 14 asks for Xcode 27, so this part waits for T2 or takes an older Nuke.
 
 Read: the specs for these screens, `design/README.md` and the matching screens in `design/screens/`.
 

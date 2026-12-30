@@ -16,7 +16,7 @@ Goal: two working days. Day 1 ends with frozen contracts, day 2 builds both UIs 
 | [T8](T8-core-ai.md) | `core:ai` | T4 | agent | ✅ |
 | [T25](T25-shared-design-tokens.md) | Shared design tokens in `core:design`, thin `MuseTheme` on both platforms | T4 | agent | ✅ |
 | [T9](T9-android-theme.md) | Android theme and components | T25 | agent | ✅ |
-| [T10](T10-ios-theme.md) | iOS theme and components | T25 | agent | ⬜ |
+| [T10](T10-ios-theme.md) | iOS theme and components | T25 | agent | ✅ |
 | **Shared core** | | | | |
 | [T11](T11-swift-interop-spike.md) | Swift interop spike | T4 | agent | ✅ |
 | [T12](T12-core-data.md) | `core:data` | T6, T7 | agent | ✅ |
@@ -24,7 +24,7 @@ Goal: two working days. Day 1 ends with frozen contracts, day 2 builds both UIs 
 | [T26](T26-guide-download-on-tap.md) | The model downloads when the Guide is first opened. Contract change before the screens | T13 | agent | ✅ |
 | [T27](T27-shared-navigator.md) | Shared `Navigator`, native back stacks | T13, frame of T14 | agent | ✅ |
 | **Screens** | | | | |
-| [T14](T14-android-discover-detail.md) | Android Discover and Detail. The frame is done | T9, T13 | agent | 🔵 |
+| [T14](T14-android-discover-detail.md) | Android Discover and Detail | T9, T13 | agent | ✅ |
 | [T15](T15-android-search-favorites-settings.md) | Android Search, Favorites, Settings | T9, T13, frame of T14 | agent | ⬜ |
 | [T16](T16-ios-discover-detail.md) | iOS Discover and Detail | T10, T11, T13 | agent | ⬜ |
 | [T17](T17-ios-search-favorites-settings.md) | iOS Search, Favorites, Settings | T10, T11, T13 | agent | ⬜ |
@@ -36,6 +36,7 @@ Goal: two working days. Day 1 ends with frozen contracts, day 2 builds both UIs 
 | [T22](T22-motion-accessibility.md) | Motion, accessibility, theme check | T14–T17 | me + agent | ⬜ |
 | [T23](T23-readme-demo.md) | README, screenshots, demo video | T14–T19 | me + agent | ⬜ |
 | [T24](T24-release.md) | Release, APK, LinkedIn | T20–T23 | me | ⬜ |
+| [T28](T28-review-loop.md) | Review loop: review, fix, review again | T3 | agent | ✅ |
 
 ## What can run at the same time
 

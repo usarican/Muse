@@ -16,7 +16,62 @@
     <string name="guide_stop">Stop the Guide</string>
 
     <string name="retry">Retry</string>
+    <string name="try_again">Try again</string>
     <string name="undo">Undo</string>
+
+    <!-- Discover -->
+    <string name="museum_name">Art Institute of Chicago</string>
+    <string name="todays_pick">Today’s pick</string>
+    <string name="guide">Guide</string>
+    <string name="keep_exploring">Keep exploring</string>
+    <string name="updated_daily">Updated daily</string>
+    <string name="discover_loading">Opening the collection</string>
+    <string name="discover_empty_title">Nothing on the walls yet</string>
+    <string name="discover_empty_offline">You’re offline. Connect once to fill the gallery; after that, saved works open anywhere.</string>
+    <string name="offline_banner">Offline · showing saved works</string>
+    <string name="offline_banner_supporting">New works load when you’re back online</string>
+    <!-- %1$s is an age, such as "2 h ago". -->
+    <string name="saved_banner">Showing works saved %1$s</string>
+    <string name="footer_loading">Loading more works</string>
+    <string name="footer_error_supporting">Your place in the list is kept.</string>
+    <string name="footer_offline_title">Connect to load more</string>
+    <string name="footer_offline_supporting">That’s everything saved on this phone.</string>
+    <string name="footer_end">You’ve seen it all</string>
+
+    <!-- Detail -->
+    <string name="share">Share</string>
+    <string name="detail_details">Details</string>
+    <string name="detail_loading">Loading the work</string>
+    <string name="detail_error_title">This work didn’t load</string>
+    <string name="fact_artist">Artist</string>
+    <string name="fact_date">Date</string>
+    <string name="fact_medium">Medium</string>
+    <string name="fact_style">Style</string>
+    <string name="fact_gallery">Gallery</string>
+    <string name="on_view">On view</string>
+    <!-- %1$s is the name of a room, such as Gallery 241. -->
+    <string name="on_view_in">On view · %1$s</string>
+    <string name="description_read">Read the museum’s description</string>
+    <string name="description_title">The museum’s description</string>
+    <string name="description_credit">© Art Institute of Chicago, CC BY 4.0</string>
+    <string name="guide_unavailable">The on-device Guide isn’t available on this phone. Everything else works the same.</string>
+    <string name="guide_provenance">On device · Gemini Nano</string>
+    <string name="guide_provenance_demo">Demo · saved answers</string>
+    <string name="guide_preparing">Getting the Guide ready. This happens once.</string>
+    <string name="guide_idle">The Guide can tell you about this work.</string>
+    <string name="guide_start">Ask the Guide</string>
+    <string name="guide_failed_title">The Guide lost its thread</string>
+    <!-- %1$s is a list, such as "title, date, medium". -->
+    <string name="guide_based_on">Based on the museum’s record: %1$s.</string>
+    <string name="source_title">title</string>
+    <string name="source_artist">artist</string>
+    <string name="source_date">date</string>
+    <string name="source_medium">medium</string>
+    <string name="source_style">style</string>
+    <string name="source_description">description</string>
+    <string name="style_shorter">Shorter</string>
+    <string name="style_deeper">Go deeper</string>
+    <string name="style_kids">For kids</string>
 
     <!-- Errors. Shown in a message, or below the title of an error screen. -->
     <string name="error_no_internet">You’re offline</string>

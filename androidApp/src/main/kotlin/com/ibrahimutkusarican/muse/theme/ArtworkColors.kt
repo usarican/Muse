@@ -31,5 +31,5 @@ private const val MAX_CHROMA = 36.0
  * amber buttons, so near the hue of the AI amber the colors fade to a warm gray.
  */
 private const val AI_HUE = 78.0
-private const val AI_HUE_RANGE = 32.0
+private const val AI_HUE_RANGE = 45.0
 private const val MUTED_CHROMA = 10.0

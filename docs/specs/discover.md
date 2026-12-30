@@ -37,13 +37,15 @@ sealed interface DiscoverEffect { RefreshList; RetryList }
 
 ## Accepted when
 
-- [ ] First launch online shows a skeleton, then content.
-- [ ] First launch offline shows the full-screen error, and Try again works once the network is back.
-- [ ] A later launch offline shows saved works at once, with the offline banner.
-- [ ] A failed refresh keeps the works and says how old they are.
-- [ ] A failed next page shows Retry in the footer and keeps the scroll position.
-- [ ] The next page starts loading 6 items before the end.
-- [ ] Coming back from Detail returns to the same position.
+Ticked means seen on Android, on an emulator (T14). T16 checks the same list on iOS.
+
+- [x] First launch online shows a skeleton, then content.
+- [x] First launch offline shows the full-screen error, and Try again works once the network is back.
+- [x] A later launch offline shows saved works at once, with the offline banner.
+- [x] A failed refresh keeps the works and says how old they are.
+- [x] A failed next page shows Retry in the footer and keeps the scroll position.
+- [x] The next page starts loading 6 items before the end. (Set in `core:data`, not measured on screen.)
+- [x] Coming back from Detail returns to the same position.
 
 ## Tests
 

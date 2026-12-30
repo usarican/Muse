@@ -31,7 +31,7 @@ sealed interface SettingsEffect { OpenUrl(url); ShowLicenses }
 - `Downloadable`: say that the model downloads when the Guide is first opened. Settings does not start it.
 - A failed model download offers Try again (`RetryGuide`).
 - Clear cache keeps favorites and says so before it runs. A message says when it is done.
-- The cache size counts the saved texts, and each platform formats it. Images are not in it yet: they are in Coil's and Nuke's own caches, which T15 and T17 have to add to the size and to the clearing.
+- The cache size counts the saved texts, and each platform formats it. Images are not in it yet. On Android they are in Coil's own cache, which T15 has to add to the size and to the clearing. On iOS they have no disk cache of their own yet: T17 adds Nuke's, and counts and clears it.
 - Debug builds have a "Demo Guide" switch: [on-device-ai.md](../on-device-ai.md).
 - About: museum API credit, open-source licenses, source code, version.
 

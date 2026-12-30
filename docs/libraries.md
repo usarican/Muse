@@ -19,7 +19,7 @@ Versions live in `gradle/libs.versions.toml`. This table says what we chose and 
 | Database | Room 3 (`androidx.room3`) with `room3-paging` | 3.0.3 | KMP, returns Flow and `PagingSource` | T7 |
 | SQLite driver | `androidx.sqlite:sqlite-bundled` | 2.7.1 | Same SQLite on both platforms | T7 |
 | Annotation processing | KSP | 2.3.16 | Needed by Room | T4 |
-| Paging | Paging 3 | 3.5.3 | [ADR 0005](adr/0005-paging-3.md) | T7, T12 |
+| Paging | Paging 3, `paging-compose` in the Android app | 3.5.3 | [ADR 0005](adr/0005-paging-3.md) | T7, T12 |
 | Settings | DataStore Preferences (`datastore-preferences-core`) | 1.3.0 | KMP key-value store | T12 |
 | DI | Koin | 4.2.2 | KMP, small setup | T4 |
 | ViewModel | `androidx.lifecycle` | 2.11.1 | KMP `ViewModel` | T4 |
@@ -29,7 +29,7 @@ Versions live in `gradle/libs.versions.toml`. This table says what we chose and 
 | Android navigation | Navigation 3 | 1.2.2, `lifecycle-viewmodel-navigation3` 2.11.1 | Back stack is plain state; a ViewModel lives as long as its entry | T14 |
 | Android images | Coil 3 | 3.7.0 | Disk cache | T9 |
 | Android colors from the artwork | `com.materialkolor:material-color-utilities` | 6.1.0 | Google's color math (HCT, tonal palettes) as a small library. Material 3 keeps its own copy internal | T9 |
-| iOS images | Nuke | 14.0, last seen | Disk cache; its notes ask for Xcode 27 | T10 |
+| iOS images | Nuke | 14.0, last seen | Disk cache; its notes ask for Xcode 27. Not in the project yet: until then `AsyncImage`, without a disk cache of its own | T17 |
 | Android AI | ML Kit GenAI Prompt API | 1.0.0 | Gemini Nano on the device; Google's [GenAI terms](https://developers.google.com/ml-kit/genai-terms) apply | T18 |
 | iOS AI | Foundation Models | system | Apple's on-device model | T19 |
 | Flow tests | Turbine | 1.2.1 | | T4 |
