@@ -25,7 +25,7 @@ struct ArtworkImage: View {
                 LazyImage(url: url.flatMap(URL.init(string:))) { state in
                     if let image = state.image {
                         image.resizable().scaledToFill().accessibilityHidden(true)
-                    } else if state.error != nil {
+                    } else if url != nil, state.error != nil { // Nuke reports a missing URL as an error too
                         broken
                             .onAppear { isBroken = true }
                             .onDisappear { isBroken = false }

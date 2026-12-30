@@ -32,7 +32,8 @@ Goal: two working days. Day 1 ends with frozen contracts, day 2 builds both UIs 
 | [T19](T19-ios-artguide.md) | iOS `ArtGuide` with Foundation Models | T2 to compile, T8, T11 | agent | ⏸ |
 | **Delivery** | | | | |
 | [T20](T20-ui-tests.md) | UI tests | T14–T17 | me first, then agent | ⬜ |
-| [T21](T21-ios-ci.md) | iOS CI job, coverage | T5, T16 | agent | ⬜ |
+| [T29](T29-ios-wrapper-tests.md) | Test target and tests for the iOS wrappers | T16 | agent | ⬜ |
+| [T21](T21-ios-ci.md) | iOS CI job, coverage | T5, T16, T29 | agent | ⬜ |
 | [T22](T22-motion-accessibility.md) | Motion, accessibility, theme check | T14–T17 | me + agent | ⬜ |
 | [T23](T23-readme-demo.md) | README, screenshots, demo video | T14–T19 | me + agent | ⬜ |
 | [T24](T24-release.md) | Release, APK, LinkedIn | T20–T23 | me | ⬜ |

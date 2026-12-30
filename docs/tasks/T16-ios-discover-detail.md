@@ -19,4 +19,6 @@ Different from the mockups on purpose:
 - The tab bar and the bar on Detail are the system's own. They get Liquid Glass with Xcode 26 or later.
 - The largest text sizes have one column of works.
 
-Open: a screen reader and a real iPhone were not tried: T22.
+Open:
+- A screen reader and a real iPhone were not tried: T22.
+- The new Swift code has no tests, because the Xcode project has no test target yet: [T29](T29-ios-wrapper-tests.md).
