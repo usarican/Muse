@@ -25,6 +25,18 @@ class SettingsViewModelTest {
     }
 
     @Test
+    fun `the state says when the saved theme is known`() = viewModelTest {
+        settings.setThemeMode(ThemeMode.Dark)
+        val viewModel = SettingsViewModel(settings, artworks, guide, messageCenter, AppInfo("1.0", isDebug = true))
+        assertFalse(viewModel.state.value.isLoaded)
+
+        open(viewModel)
+
+        assertTrue(viewModel.state.value.isLoaded)
+        assertEquals(ThemeMode.Dark, viewModel.state.value.themeMode)
+    }
+
+    @Test
     fun `a new theme is saved`() = viewModelTest {
         val viewModel = open()
         assertEquals(ThemeMode.System, viewModel.state.value.themeMode)

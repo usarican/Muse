@@ -14,5 +14,6 @@ Different from the mockups on purpose:
 - The suggestions are the ones of Android, without a color swatch.
 
 Open:
+- See the launch with Light saved on a dark phone, and Dark on a light one. The tabs wait for the saved theme, but this was not seen yet, so the criterion in [settings.md](../specs/settings.md) is not ticked.
 - A screen reader and a real iPhone: T22.
 - No tests for the new Swift code yet: [T29](T29-ios-wrapper-tests.md), which now also has `SearchModel`, `FavoritesModel`, `SettingsModel` and `MuseumImages`.

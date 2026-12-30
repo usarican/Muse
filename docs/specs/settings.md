@@ -8,6 +8,7 @@ Screens: `design/screens/{ios,android}/settings.webp`
 
 ```kotlin
 data class SettingsState(
+    val isLoaded: Boolean,           // false until the saved settings were read
     val themeMode: ThemeMode,        // System, Light, Dark
     val isGuideEnabled: Boolean,
     val isGuideSupported: Boolean,
@@ -37,9 +38,9 @@ sealed interface SettingsEffect { OpenUrl(url); ShowLicenses }
 
 ## Accepted when
 
-Ticked means seen on Android, on an emulator (T15), and on iOS, in a simulator (T17). Not tried on iOS: changing the phone's theme while the app is open, and the first frame at launch, which follows the phone until the setting is read.
+Ticked means seen on Android, on an emulator (T15), and on iOS, in a simulator (T17). Not tried on iOS: changing the phone's theme while the app is open, and the launch with a theme other than the phone's. Until the setting is read, iOS draws only the plain background, in the phone's theme.
 
-- [x] The theme survives a restart, with no flash of the wrong theme at launch. (Before Android 12 the empty launch window follows the phone and not the setting.)
+- [ ] The theme survives a restart, with no flash of the wrong theme at launch. (Seen on Android. On iOS the launch still has to be seen. Before Android 12 the empty launch window follows the phone and not the setting.)
 - [x] System follows the phone while the app is open.
 - [x] Clear cache updates the size and keeps favorites.
 - [x] The Demo Guide switch is not in release builds. (Tested in the ViewModel.)

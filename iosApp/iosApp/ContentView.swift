@@ -6,6 +6,18 @@ struct ContentView: View {
     let screens: ScreenModels
 
     var body: some View {
+        ZStack {
+            // An empty screen for a moment is better than the wrong theme for a moment.
+            if screens.settings.state.isLoaded {
+                tabs
+            } else {
+                MuseTheme.colors.background.ignoresSafeArea()
+            }
+        }
+        .museTheme(screens.settings.state.theme.colorScheme)
+    }
+
+    private var tabs: some View {
         TabView(selection: $app.tab) {
             Tab("Discover", systemImage: "square.grid.2x2", value: AppTab.discover) {
                 stack(.discover) { DiscoverScreen(model: screens.discover) }
@@ -21,7 +33,6 @@ struct ContentView: View {
             }
         }
         .overlay(alignment: .bottom) { message }
-        .museTheme(screens.settings.state.theme.colorScheme)
     }
 
     private func stack(_ tab: AppTab, @ViewBuilder root: () -> some View) -> some View {

@@ -20,6 +20,8 @@ struct SettingsScreenState {
         case failed(String)
     }
 
+    /// False until the saved settings were read. Until then the theme is only the default.
+    var isLoaded = false
     var theme = AppTheme.system
     var isGuideEnabled = true
     var isGuideSupported = true
@@ -83,6 +85,7 @@ final class SettingsModel {
 
 private extension SettingsScreenState {
     init(_ state: settings.SettingsState) {
+        isLoaded = state.isLoaded
         theme = AppTheme(state.themeMode)
         isGuideEnabled = state.isGuideEnabled
         isGuideSupported = state.isGuideSupported
