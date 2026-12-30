@@ -1,5 +1,5 @@
 # T25 · Shared design tokens
-Read: `design/README.md`, `design/tokens.md`, `design/theme-code.md`, `adr/0007-platform-native-design.md`
+Read: `design/README.md`, `design/tokens.md`, `adr/0007-platform-native-design.md`
 
 One source for every token, in shared Kotlin, so T9 and T10 never copy a value by hand and the two platforms cannot drift.
 

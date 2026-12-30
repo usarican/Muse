@@ -79,4 +79,12 @@ The compiler does not notice a forgotten iOS theme line, only a missing value in
 
 To change a value, only steps 1, 3 and 4 apply.
 
-Rules that hold everywhere are in [README.md](README.md). How themes use the tokens: [theme-code.md](theme-code.md).
+Rules that hold everywhere are in [README.md](README.md). 
+## In code
+
+- **Our code reads `MuseTheme`, not `MaterialTheme`.** On Android `MuseTheme` also fills `MaterialTheme`, so that Material's own components match. One color has two names there (`textPrimary` is `onSurface`), and `titleLarge` is a different style.
+- **Only Android passes the theme down.** Detail changes four colors with the artwork (`ArtworkTheme`), so they travel in a `CompositionLocal`. On iOS nothing changes per screen, and a dynamic `UIColor` follows light and dark by itself.
+- **iOS text styles.** `.font(MuseTheme.typography.…)` for most. Three are modifiers, because a font alone cannot do them: `museEyebrow()`, `museSubhead()` (14 pt, which no system style has) and `museReading()` (text of several lines, with the line height of the design).
+- **Glass** is `museGlass(in:overArt:)`. It is the system's glass from iOS 26 on, and a plain ground before.
+- **Motion.** Android animates with `MuseTheme.motion` and asks `MuseTheme.reduceMotion` before anything repeats or zooms. iOS asks `@Environment(\.accessibilityReduceMotion)`.
+- **Components** are in `androidApp/…/ui/component/` and `iosApp/iosApp/Components/`. They take plain values and callbacks, not types from `presentation`. Each has previews in light, in dark and with large text.
