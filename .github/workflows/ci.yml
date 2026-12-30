@@ -8,9 +8,10 @@ on:
 permissions:
   contents: read
 
-# A new push makes the run of the old one useless. On main every commit is checked.
+# On a pull request a new push cancels the old run. On main every push has its own group,
+# because GitHub keeps only one waiting run per group and cancels the others.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:

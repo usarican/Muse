@@ -20,8 +20,9 @@ on:
 permissions:
   contents: read
 
+# Same as in ci.yml: one group per pull request, one per push on main.
 concurrency:
-  group: ios-${{ github.ref }}
+  group: ios-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
