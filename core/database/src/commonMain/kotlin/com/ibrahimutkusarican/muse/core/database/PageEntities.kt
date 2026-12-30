@@ -43,3 +43,6 @@ data class PageWorkEntity(
     val workId: Long,
     val position: Int,
 )
+
+/** What is saved of a list. */
+data class SavedPages(val cachedAt: Instant, val size: Int)

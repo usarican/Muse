@@ -98,11 +98,11 @@ class PageDaoTest {
     }
 
     @Test
-    fun `a new page reaches whoever observes the meta`() = databaseTest { db ->
-        db.pageDao().observeMeta("").test {
+    fun `the age and the size reach whoever observes the list`() = databaseTest { db ->
+        db.pageDao().observeSavedPages("").test {
             assertNull(awaitItem())
             db.pageDao().replaceWithFirstPage(meta(), listOf(work(1)))
-            assertEquals(meta(), awaitItem())
+            assertEquals(SavedPages(at(0), size = 1), awaitItem())
         }
     }
 

@@ -6,9 +6,9 @@ import kotlin.time.Instant
 /** Works the user saved. Only on the device, never cleared with the cache. */
 interface FavoritesRepository {
 
-    fun observeFavorites(sort: FavoriteSort): Flow<List<Favorite>>
+    fun observeFavorites(sort: FavoriteSort): Flow<DomainResult<List<Favorite>, DataError.Local>>
 
-    fun observeIsFavorite(id: Long): Flow<Boolean>
+    fun observeIsFavorite(id: Long): Flow<DomainResult<Boolean, DataError.Local>>
 
     /** The work has to be saved on the device already, which it is once it was on screen. */
     suspend fun add(id: Long): DomainResult<Unit, DataError.Local>

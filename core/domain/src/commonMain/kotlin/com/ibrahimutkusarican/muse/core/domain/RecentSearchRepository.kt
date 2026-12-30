@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.Flow
 interface RecentSearchRepository {
 
     /** Newest first, at most 10. */
-    fun observeRecentSearches(): Flow<List<String>>
+    fun observeRecentSearches(): Flow<DomainResult<List<String>, DataError.Local>>
 
     /** Saves [text], or moves it to the top. Blank text is ignored. */
     suspend fun add(text: String): DomainResult<Unit, DataError.Local>

@@ -13,25 +13,30 @@ data class SearchState(
     val query: String,
     val chips: List<FilterChip>,     // kind, label
     val isSmart: Boolean,            // the model understood the query
+    val isSmartSearchAvailable: Boolean,
+    val isDemoGuide: Boolean,
     val recent: List<String>,
     val content: SearchContent,      // Start, Loading, Results, Empty(removable: FilterChip?), Error(UiText)
+    val footer: Footer,
 )
 sealed interface SearchAction {
-    ChangeQuery(text); Submit; RemoveChip(chip); UseKeywords; Clear; ClearRecent; Retry; OpenArtwork(id)
+    ListChanged(loadStates, itemCount); ChangeQuery(text); Submit; RemoveChip(chip); UseKeywords; Clear
+    ClearRecent; Retry; OpenArtwork(id)
 }
+sealed interface SearchEffect { NavigateToDetail(id); RetryList }
 ```
 
-`SearchIntent` is already the domain type for an interpreted query, so this screen's MVI intent is called `SearchAction`.
+`SearchIntent` is already the domain type for an interpreted query, so this screen's MVI intent is called `SearchAction`, sent with `onAction()`. A tap on a recent search or a suggestion is `ChangeQuery` and then `Submit`.
 
 ## Behavior
 
 - Smart search runs on submit, not while typing. Keyword search is debounced by 300 ms.
-- **Proposed:** the values of the remaining chips are joined into one search. A work must contain all the words: see [api.md](../api.md). Color as a real API filter comes later; the `color` field exists, in HSL.
+- The values of the remaining chips are joined into one search. A work must contain all the words: see [api.md](../api.md). Color as a real API filter comes later; the `color` field exists, in HSL.
 - Removing a chip searches again. Removing the last one goes back to the start.
 - `interpret()` returns null or AI is not available: search by keywords, no chips, no amber.
-- No results: name the narrowest chip and offer to remove it, or to search by keywords.
-- **Proposed:** the last 10 searches are kept on the device.
-- **Proposed:** the microphone in the mockup is left out. The system keyboard has dictation.
+- No results: name the narrowest chip and offer to remove it, or to search by keywords. The narrowest is a guess, in this order: mood, color, period, keyword, subject. Museum records rarely name a mood, and asking the museum again without each chip would cost a request per chip. With one chip left there is none to name.
+- Submitted searches are remembered, typed ones are not. The last 10 are kept on the device.
+- The microphone in the mockup is left out. The system keyboard has dictation.
 - Results follow the same public domain rule as Discover.
 
 ## Accepted when

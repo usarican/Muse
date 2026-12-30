@@ -1,5 +1,5 @@
 # T15 · Android Search, Favorites, Settings
-Includes the Demo Guide switch.
+Includes the Demo Guide switch, and Coil's images in the cache size and in Clear cache, without those of favorites.
 
 Read: the specs for these screens, `design/README.md` and the matching screens in `design/screens/`.
 

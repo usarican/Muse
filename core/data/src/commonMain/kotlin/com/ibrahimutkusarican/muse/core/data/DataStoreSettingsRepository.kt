@@ -53,6 +53,8 @@ internal class DataStoreSettingsRepository(
 
     override suspend fun setGuideEnabled(enabled: Boolean) = save { it[guideEnabledKey] = enabled }
 
+    override suspend fun setDemoGuideOn(on: Boolean) = save { it[demoGuideKey] = on }
+
     override suspend fun setFavoriteSort(sort: FavoriteSort) = save { it[favoriteSortKey] = sort.name }
 
     private suspend fun save(change: (MutablePreferences) -> Unit): DomainResult<Unit, DataError.Local> =
@@ -67,6 +69,7 @@ internal class DataStoreSettingsRepository(
 // The names of the enum entries are in the user's file: renaming one resets that setting.
 private val themeModeKey = stringPreferencesKey("theme_mode")
 private val guideEnabledKey = booleanPreferencesKey("guide_enabled")
+private val demoGuideKey = booleanPreferencesKey("demo_guide")
 private val favoriteSortKey = stringPreferencesKey("favorite_sort")
 
 private fun Preferences.toSettings(): Settings {
@@ -75,5 +78,6 @@ private fun Preferences.toSettings(): Settings {
         themeMode = ThemeMode.entries.find { it.name == this[themeModeKey] } ?: defaults.themeMode,
         isGuideEnabled = this[guideEnabledKey] ?: defaults.isGuideEnabled,
         favoriteSort = FavoriteSort.entries.find { it.name == this[favoriteSortKey] } ?: defaults.favoriteSort,
+        isDemoGuideOn = this[demoGuideKey] ?: defaults.isDemoGuideOn,
     )
 }

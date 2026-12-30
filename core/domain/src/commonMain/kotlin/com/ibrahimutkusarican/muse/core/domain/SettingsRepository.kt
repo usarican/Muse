@@ -11,6 +11,9 @@ interface SettingsRepository {
 
     suspend fun setGuideEnabled(enabled: Boolean): DomainResult<Unit, DataError.Local>
 
+    /** Only debug builds use it: see [Settings.isDemoGuideOn]. */
+    suspend fun setDemoGuideOn(on: Boolean): DomainResult<Unit, DataError.Local>
+
     suspend fun setFavoriteSort(sort: FavoriteSort): DomainResult<Unit, DataError.Local>
 }
 
@@ -19,6 +22,8 @@ data class Settings(
     val themeMode: ThemeMode = ThemeMode.System,
     val isGuideEnabled: Boolean = true,
     val favoriteSort: FavoriteSort = FavoriteSort.Recent,
+    /** Saved answers instead of a model. Release builds ignore it. */
+    val isDemoGuideOn: Boolean = false,
 )
 
 /** [System] follows the phone. */

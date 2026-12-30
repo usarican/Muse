@@ -80,7 +80,7 @@ class MlKitArtGuideTest {
     fun `a status check that breaks can be tried again`() = runTest {
         var broken = true
         val guide = MlKitArtGuide(
-            FakeNanoModel({ if (broken) throw error(ErrorCode.BUSY) else FeatureStatus.AVAILABLE }),
+            FakeNanoModel({ if (broken) throw error(ErrorCode.UNKNOWN) else FeatureStatus.AVAILABLE }),
         )
 
         guide.prepare()
@@ -186,8 +186,24 @@ class MlKitArtGuideTest {
     }
 
     @Test
+    fun `a used up quota has its own reason and keeps the text before it`() = runTest {
+        listOf(ErrorCode.BUSY, ErrorCode.PER_APP_BATTERY_USE_QUOTA_EXCEEDED).forEach { code ->
+            val answering = FakeNanoModel(pieces = flow { emit("A pond"); throw error(code) })
+
+            assertEquals(
+                listOf(GuideAnswer.Text("A pond"), GuideAnswer.Failed(GuideError.QuotaExceeded)),
+                MlKitArtGuide(answering).explain(record, GuideStyle.Standard).toList(),
+            )
+            assertEquals(
+                Failed(GuideError.QuotaExceeded),
+                statesDuringPrepare(FakeNanoModel({ throw error(code) })).last(),
+            )
+        }
+    }
+
+    @Test
     fun `any other model error is unknown once checked`() = runTest {
-        val guide = CheckedArtGuide(MlKitArtGuide(FakeNanoModel(pieces = flow { throw error(ErrorCode.BUSY) })))
+        val guide = CheckedArtGuide(MlKitArtGuide(FakeNanoModel(pieces = flow { throw error(ErrorCode.BACKGROUND_USE_BLOCKED) })))
         guide.prepare()
 
         assertEquals(

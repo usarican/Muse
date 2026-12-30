@@ -34,6 +34,8 @@ sealed interface GuideAnswer {
 - **`Text` holds the whole answer so far.** Foundation Models streams it that way. ML Kit streams pieces, so the Android `ArtGuide` joins them.
 - **`prepare()`** checks the device and downloads the model if needed. Before the first call the state is `Unsupported`. "Try again" after a failed download calls it again.
 - **`CheckedArtGuide`** wraps the platform's `ArtGuide`. It asks the model only when it is `Ready`, checks the output, and turns exceptions into `GuideError` (or null for search). Koin must provide the wrapped one, never the platform's own.
+- **`SwitchedArtGuide`** is what ViewModels use. It follows Settings: the device's guide, the demo in debug builds, or none. Turned off it is `Unsupported`, so no screen has to know about the switch. After it is turned on, `prepare()` has to be called again.
+- **`QuotaExceeded`** is its own `GuideError`, because only waiting helps. The user reads "try again later", and nothing retries by itself.
 
 `GuideError` is a small enum in `core:ai`. `presentation` maps it to `UiText`, because `core:ai` must not depend on `presentation`. `ArtworkRecord` and `SearchIntent` (color, mood, subject, period, keywords) live in `core:domain`. `ArtworkRecord` holds plain text, so whoever builds it removes HTML first.
 
@@ -51,7 +53,10 @@ sealed interface GuideAnswer {
 - **`checkStatus()`** maps to `Ready`, `Downloading` or `Unsupported`. Without AICore, the system app that runs the model, it says unavailable. Errors that mean "this device cannot" are `Unsupported` too. Any other error is `Failed`.
 - **`prepare()`** downloads only while someone waits for it. If the caller is cancelled, the state stays at the last progress until the next call, so every screen that shows the Guide or smart search calls it.
 - **System instructions** need Gemini Nano v3. On older versions the rules go in front of the record in the same prompt.
-- **Limits:** ML Kit works only while the app is in the foreground and has a quota per app. Going over it is `GuideError.Unknown` for now.
+- **Limits:** ML Kit works only while the app is in the foreground and has a [quota per app](https://developers.google.com/ml-kit/genai). Google gives no numbers.
+  - `BUSY`: too many requests in a short time. `PER_APP_BATTERY_USE_QUOTA_EXCEEDED`: too many in a long time, such as a day. Both are `QuotaExceeded`.
+  - `BACKGROUND_USE_BLOCKED` is `Unknown`: the user is back in the app when they read it, so a plain "Try again" is right.
+  - In search there is no message: `interpret()` returns null and the query is used as keywords.
 
 ## Fallbacks
 
@@ -61,6 +66,7 @@ sealed interface GuideAnswer {
 | `Downloading` | Progress | Keywords |
 | `Unsupported` | Tab hidden, one-line note | Keywords |
 | `Failed` | Museum's description + Try again (`prepare()`) | Keywords |
+| Quota used up | Museum's description + "try again later" | Keywords |
 | `interpret()` returns null | – | The query is used as keywords |
 
 ## Prompt rules
@@ -72,6 +78,6 @@ sealed interface GuideAnswer {
 
 ## Testing without the hardware
 
-- **Android emulator:** Gemini Nano does not run there. The real implementation reports `Unsupported`. Debug builds have a switch in Settings that turns on `FakeArtGuide`, which goes through all four states. The screen shows a "Demo" label.
+- **Android emulator:** Gemini Nano does not run there. The real implementation reports `Unsupported`. Debug builds have a switch in Settings that turns on `FakeArtGuide`. It plays a download and then answers. Turning the Guide off shows `Unsupported`, and `Failed` is reached in tests and previews with `show()`. The screen shows a "Demo" label.
 - **iOS Simulator:** uses the Mac's model. Needs Apple silicon, macOS 26 or later and Apple Intelligence turned on. Until then iOS uses `FakeArtGuide` too.
 - The README says plainly what was and was not tried on a real device.

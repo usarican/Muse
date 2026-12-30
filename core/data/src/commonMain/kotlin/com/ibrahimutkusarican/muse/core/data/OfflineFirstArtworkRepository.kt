@@ -14,6 +14,7 @@ import com.ibrahimutkusarican.muse.core.domain.ArtworkList
 import com.ibrahimutkusarican.muse.core.domain.ArtworkRepository
 import com.ibrahimutkusarican.muse.core.domain.DataError
 import com.ibrahimutkusarican.muse.core.domain.DomainResult
+import com.ibrahimutkusarican.muse.core.domain.SavedList
 import com.ibrahimutkusarican.muse.core.network.ArtworkApi
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -25,7 +26,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlin.time.Clock
-import kotlin.time.Instant
 
 internal class OfflineFirstArtworkRepository(
     private val api: ArtworkApi,
@@ -49,16 +49,22 @@ internal class OfflineFirstArtworkRepository(
     private fun pager(list: ArtworkList) = Pager(
         config = pagingConfig,
         remoteMediator = ArtworkRemoteMediator(list, api, pageDao, clock),
-        pagingSourceFactory = { pageDao.pagingSource(list.key) },
+        pagingSourceFactory = { DataErrorPagingSource(pageDao.pagingSource(list.key)) },
     )
 
-    override fun observeSavedAt(list: ArtworkList): Flow<Instant?> {
-        if (list.findsNothing) return flowOf(null)
-        return pageDao.observeMeta(list.key).map { it?.cachedAt }.distinctUntilChanged()
+    override fun observeSavedList(list: ArtworkList): Flow<DomainResult<SavedList?, DataError.Local>> {
+        if (list.findsNothing) return flowOf(DomainResult.Success(null))
+        return pageDao.observeSavedPages(list.key)
+            .distinctUntilChanged()
+            .map { pages -> pages?.let { SavedList(it.cachedAt, it.size) } }
+            .asResults()
     }
 
-    override fun observeArtwork(id: Long): Flow<Artwork?> =
-        workDao.observe(id).distinctUntilChanged().map { it?.toArtwork() }
+    override fun observeArtwork(id: Long): Flow<DomainResult<Artwork?, DataError.Local>> =
+        workDao.observe(id).distinctUntilChanged().map { it?.toArtwork() }.asResults()
+
+    override fun observeCacheSize(): Flow<DomainResult<Long, DataError.Local>> =
+        workDao.observeCacheSize().distinctUntilChanged().asResults()
 
     override suspend fun refreshArtwork(id: Long): DomainResult<Unit, DataError> =
         localCall { workDao.observe(id).first() }.then { saved ->
