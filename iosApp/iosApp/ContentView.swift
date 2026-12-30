@@ -3,25 +3,25 @@ import SwiftUI
 /// The root: the tabs, a stack of screens in each, and the messages above them.
 struct ContentView: View {
     @Bindable var app: AppModel
-    let discover: DiscoverModel
+    let screens: ScreenModels
 
     var body: some View {
         TabView(selection: $app.tab) {
             Tab("Discover", systemImage: "square.grid.2x2", value: AppTab.discover) {
-                stack(.discover) { DiscoverScreen(model: discover) }
+                stack(.discover) { DiscoverScreen(model: screens.discover) }
             }
             Tab("Favorites", systemImage: "heart", value: AppTab.favorites) {
-                stack(.favorites) { PlaceholderScreen(title: "Favorites") }
+                stack(.favorites) { FavoritesScreen(model: screens.favorites) }
             }
             Tab("Settings", systemImage: "gearshape", value: AppTab.settings) {
-                stack(.settings) { PlaceholderScreen(title: "Settings") }
+                stack(.settings) { SettingsScreen(model: screens.settings) }
             }
             Tab(value: AppTab.search, role: .search) {
-                stack(.search) { PlaceholderScreen(title: "Search") }
+                stack(.search) { SearchScreen(model: screens.search) }
             }
         }
         .overlay(alignment: .bottom) { message }
-        .museTheme()
+        .museTheme(screens.settings.state.theme.colorScheme)
     }
 
     private func stack(_ tab: AppTab, @ViewBuilder root: () -> some View) -> some View {
@@ -51,14 +51,13 @@ struct ContentView: View {
     }
 }
 
-/// Only a title until T17 builds the screen.
-private struct PlaceholderScreen: View {
-    let title: LocalizedStringKey
-
-    var body: some View {
-        Text(title)
-            .font(MuseTheme.typography.titleLarge)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .padding(MuseTheme.dimens.screenMargin)
+private extension AppTheme {
+    /// Nil follows the system.
+    var colorScheme: ColorScheme? {
+        switch self {
+        case .system: nil
+        case .light: .light
+        case .dark: .dark
+        }
     }
 }

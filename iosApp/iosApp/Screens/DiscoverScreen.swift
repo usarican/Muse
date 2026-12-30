@@ -11,7 +11,6 @@ struct DiscoverScreen: View {
 }
 
 private struct DiscoverContent: View {
-    @State private var isTitleScrolledAway = false
     let state: DiscoverScreenState
     let works: [Artwork]
     /// The work at this place in the list came on screen.
@@ -19,35 +18,13 @@ private struct DiscoverContent: View {
     let send: (DiscoverAction) -> Void
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: MuseTheme.dimens.space20) {
-                header
-                switch state.phase {
-                case .loading: loading
-                case let .failed(failure): nothingSaved(failure)
-                case .ready: ready
-                }
+        TabScreen(title: String(localized: "Discover"), eyebrow: String(localized: "Art Institute of Chicago")) {
+        } content: {
+            switch state.phase {
+            case .loading: loading
+            case let .failed(failure): nothingSaved(failure)
+            case .ready: ready
             }
-            .padding(.horizontal, MuseTheme.dimens.screenMargin)
-            .padding(.bottom, MuseTheme.dimens.space24)
-        }
-        .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 60 } action: { _, isAway in
-            isTitleScrolledAway = isAway
-        }
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text("Discover").font(MuseTheme.typography.body.weight(.semibold))
-                    .opacity(isTitleScrolledAway ? 1 : 0)
-                    .accessibilityHidden(true) // the large title is read already
-            }
-        }
-    }
-
-    private var header: some View {
-        VStack(alignment: .leading, spacing: MuseTheme.dimens.space4) {
-            Text("Art Institute of Chicago").museEyebrow().foregroundStyle(MuseTheme.colors.textSecondary)
-            Text("Discover").font(MuseTheme.typography.titleLarge).accessibilityAddTraits(.isHeader)
         }
     }
 

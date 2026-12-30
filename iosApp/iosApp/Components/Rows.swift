@@ -3,6 +3,8 @@ import SwiftUI
 /// Rows with a line between them, on one ground: Settings, and the facts on Detail.
 struct RowGroup<Content: View>: View {
     var title: String?
+    /// Small text below the rows.
+    var footnote: String?
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -26,6 +28,12 @@ struct RowGroup<Content: View>: View {
             }
             .background(MuseTheme.colors.fill, in: MuseTheme.shapes.tile)
             .clipShape(MuseTheme.shapes.tile)
+            if let footnote {
+                Text(footnote)
+                    .font(MuseTheme.typography.caption)
+                    .foregroundStyle(MuseTheme.colors.textSecondary)
+                    .padding(.horizontal, MuseTheme.dimens.space16)
+            }
         }
     }
 }
