@@ -88,7 +88,7 @@ final class DiscoverModel {
     }
 
     private func show(_ new: discover.DiscoverState) {
-        if state.isRefreshing && !new.isRefreshing { imageAttempt += 1 }
+        if state.isRefreshing, !new.isRefreshing { imageAttempt += 1 }
         state = DiscoverScreenState(
             phase: DiscoverScreenState.Phase(new.content),
             todaysPick: new.todaysPick.map(Artwork.init),

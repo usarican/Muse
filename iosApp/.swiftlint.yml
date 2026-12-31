@@ -1,0 +1,24 @@
+# SwiftLint: bugs and complexity. The format belongs to SwiftFormat. Run both with tools/swift_lint.sh.
+included:
+  - iosApp
+  - iosAppTests
+
+disabled_rules:
+  - trailing_comma # SwiftFormat adds them
+  - multiple_closures_with_trailing_closure # SwiftUI's own style: Button(action) { label }
+
+line_length: 120
+
+identifier_name:
+  excluded: [x, y, id]
+
+type_name:
+  excluded: [iOSApp]
+
+custom_rules:
+  shared_import_in_view:
+    name: Shared framework in a view
+    included: "iosApp/(Screens|Components)/.*\\.swift"
+    regex: "^\\s*(@\\w+\\s+)?import\\s+(SharedLogic|Presentation|CoreAi|CoreDesign|CoreDomain|KotlinRuntime)\\b"
+    message: "Views never import the shared framework. Go through a model (CLAUDE.md, rule 6)."
+    severity: error

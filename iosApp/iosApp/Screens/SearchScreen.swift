@@ -122,7 +122,9 @@ private struct SearchContent: View {
     private var understood: some View {
         VStack(alignment: .leading, spacing: MuseTheme.dimens.space4) {
             AiProvenance(
-                title: state.isDemoGuide ? String(localized: "Demo · understood as") : String(localized: "Understood as")
+                title: state.isDemoGuide
+                    ? String(localized: "Demo · understood as")
+                    : String(localized: "Understood as")
             )
             WrappingRow {
                 ForEach(state.filters.indices, id: \.self) { index in
@@ -155,7 +157,9 @@ private struct SearchContent: View {
 
     private func nothingFound(_ removable: SearchFilter?) -> some View {
         EmptyState(
-            title: removable == nil ? String(localized: "Nothing found") : String(localized: "Nothing matches them all"),
+            title: removable == nil
+                ? String(localized: "Nothing found")
+                : String(localized: "Nothing matches them all"),
             message: removable == nil
                 ? String(localized: "Try other words, or fewer of them.")
                 : String(localized: "Remove a filter to widen the search."),
@@ -218,4 +222,6 @@ private struct SearchSample: View {
 #Preview("Large text") { SearchSample().dynamicTypeSize(.accessibility3) }
 #Preview("Results") { SearchSample(state: SearchScreenState(phase: .results, footer: .loading)) }
 #Preview("Nothing found") { SearchSample(state: SearchScreenState(phase: .empty(removable: nil), isSmart: true)) }
-#Preview("Error") { SearchSample(state: SearchScreenState(phase: .failed(Failure(message: "You’re offline", isOffline: true)))) }
+#Preview("Error") {
+    SearchSample(state: SearchScreenState(phase: .failed(Failure(message: "You’re offline", isOffline: true))))
+}

@@ -25,7 +25,10 @@ struct TestApp {
         // An empty home, so that the tests neither see nor change the data of the app in this simulator.
         let home = FileManager.default.temporaryDirectory.appending(path: "tests-\(UUID().uuidString)")
         setenv("CFFIXED_USER_HOME", home.path, 1)
-        precondition(URL.applicationSupportDirectory.path.hasPrefix(home.path), "The tests would use the app's own data")
+        precondition(
+            URL.applicationSupportDirectory.path.hasPrefix(home.path),
+            "The tests would use the app's own data"
+        )
         FakeMuseum.install()
         images = MuseumImages(userAgent: "Muse tests")
         initKoin(imageCache: images)
@@ -47,7 +50,8 @@ func eventually(_ isTrue: () async throws -> Bool) async -> Bool {
 /// A moment in which something wrong would happen.
 func aMoment() async { try? await Task.sleep(for: .milliseconds(400)) }
 
-/// Reads a private property. The wrappers hide their ViewModel and tasks, and the tests look at them after the wrapper is gone.
+/// Reads a private property. The wrappers hide their ViewModel and tasks, and the tests look at them after the wrapper
+/// is gone.
 func hidden<Value>(_ name: String, of object: AnyObject?, as _: Value.Type) -> Value? {
     object.flatMap { Mirror(reflecting: $0).children.first { $0.label == name }?.value as? Value }
 }

@@ -21,16 +21,27 @@
 ```bash
 ./gradlew detekt ktlintCheck   # what CI runs
 ./gradlew ktlintFormat         # fixes most of the format
+tools/swift_lint.sh            # the same for Swift, macOS only
+tools/swift_lint.sh --fix
 ```
 
-detekt (`config/detekt.yml`) and ktlint (`.editorconfig`) for Kotlin. SwiftLint and SwiftFormat for Swift come with T21. Suppressing a rule needs a reason in the same line.
+detekt (`config/detekt.yml`) and ktlint (`.editorconfig`) for Kotlin. SwiftFormat (`iosApp/.swiftformat`) checks the format of the Swift code, SwiftLint (`iosApp/.swiftlint.yml`) the rest, and also that no view imports the shared framework. The script downloads both at a fixed version. Suppressing a rule needs a reason in the same line.
+
+## Coverage
+
+```bash
+./gradlew :koverHtmlReport                                   # build/reports/kover/html
+./gradlew :koverXmlReport && python3 tools/coverage.py       # the table of the pull request
+```
+
+Kover measures the shared modules, with the tests that run on the JVM. Code written by Room is left out. The Android app is not counted until it has UI tests ([T20](tasks/T20-ui-tests.md)), iOS code never. There is no minimum: the number shows what has no test, it is not a goal. The badge in the README reads `coverage.json` on the branch `badges`, which CI replaces after each push to `main`.
 
 ## CI (GitHub Actions)
 
 | When | Runner | Steps |
 | --- | --- | --- |
-| Every PR, and `main` | Ubuntu, `ci.yml` | detekt + ktlint → shared tests → `:androidApp:testDebugUnitTest` → `assembleDebug`. Coverage comes with T21 |
-| The same, if iOS or shared code changes | macOS, `ios.yml` | Shared tests in the simulator → `xcodebuild test`. SwiftLint comes with T21 |
+| Every PR, and `main` | Ubuntu, `ci.yml` | detekt + ktlint → shared tests → `:androidApp:testDebugUnitTest` → coverage → `assembleDebug` |
+| The same, if iOS or shared code changes | macOS, `ios.yml` | SwiftFormat + SwiftLint → shared tests in the simulator → `xcodebuild test` |
 | Release tag | Ubuntu | APK on GitHub Releases |
 
-Actions are pinned to a commit, because a tag can be moved. The token can only read. A red PR is not merged. Dependabot or Renovate keeps dependencies current.
+Actions are pinned to a commit, because a tag can be moved. The token can only read, except in two small jobs that run no code of the project: one writes the coverage on the pull request, one updates the badge. A red PR is not merged. Dependabot or Renovate keeps dependencies current.

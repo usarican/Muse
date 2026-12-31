@@ -10,6 +10,8 @@ class KmpLibraryPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
         pluginManager.apply("org.jetbrains.kotlin.multiplatform")
         pluginManager.apply("com.android.kotlin.multiplatform.library")
+        // Coverage of the host tests. The root project puts the modules together in one report.
+        pluginManager.apply("org.jetbrains.kotlinx.kover")
 
         extensions.configure<KotlinMultiplatformExtension> {
             iosArm64()

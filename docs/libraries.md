@@ -34,7 +34,8 @@ Versions live in `gradle/libs.versions.toml`. This table says what we chose and 
 | iOS AI | Foundation Models | system | Apple's on-device model | T19 |
 | Flow tests | Turbine | 1.2.1 | | T4 |
 | Kotlin lint | detekt, ktlint | 2.0.0-alpha.8, 1.8.0 | detekt finds bugs and complexity, ktlint checks the format | T5 |
-| Coverage | Kover | not looked up | | T21 |
+| Swift lint | SwiftFormat, SwiftLint | 0.64.8, 0.65.1 | Format, and bugs and complexity. Versions and checksums are in `tools/swift_lint.sh` | T21 |
+| Coverage | Kover | 0.9.11 | From JetBrains, knows KMP modules with an Android target. JVM tests only | T21 |
 
 ## Check these first
 

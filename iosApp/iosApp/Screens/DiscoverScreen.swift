@@ -77,11 +77,12 @@ private struct DiscoverContent: View {
     }
 
     private func nothingSaved(_ failure: Failure) -> some View {
-        EmptyState(
+        let offline = String(
+            localized: "You’re offline. Connect once to fill the gallery; after that, saved works open anywhere."
+        )
+        return EmptyState(
             title: String(localized: "Nothing on the walls yet"),
-            message: failure.isOffline
-                ? String(localized: "You’re offline. Connect once to fill the gallery; after that, saved works open anywhere.")
-                : failure.message
+            message: failure.isOffline ? offline : failure.message
         ) {
             MuseButton(title: String(localized: "Try again"), systemImage: "arrow.clockwise", large: true) {
                 send(.retry)
@@ -119,7 +120,11 @@ private struct TodaysPick: View {
             .contentShape(MuseTheme.shapes.hero)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel([String(localized: "Today’s pick"), artwork.title, artwork.byline].compactMap(\.self).joined(separator: ", "))
+        .accessibilityLabel(
+            [String(localized: "Today’s pick"), artwork.title, artwork.byline]
+                .compactMap(\.self)
+                .joined(separator: ", ")
+        )
         .overlay(alignment: .topTrailing) {
             FavoriteButton(title: artwork.title, isFavorite: isFavorite, onToggle: onToggleFavorite)
                 .padding(MuseTheme.dimens.space4)
@@ -158,11 +163,16 @@ private struct TodaysPick: View {
             .allowsHitTesting(false)
             .accessibilityHidden(true) // the card reads them
             if let onOpenGuide {
-                MuseButton(title: String(localized: "Guide"), systemImage: "sparkles", style: .guide, action: onOpenGuide)
-                    .fixedSize()
-                    .opacity(part == .button ? 1 : 0)
-                    .allowsHitTesting(part == .button)
-                    .accessibilityHidden(part == .titles)
+                MuseButton(
+                    title: String(localized: "Guide"),
+                    systemImage: "sparkles",
+                    style: .guide,
+                    action: onOpenGuide
+                )
+                .fixedSize()
+                .opacity(part == .button ? 1 : 0)
+                .allowsHitTesting(part == .button)
+                .accessibilityHidden(part == .titles)
             }
         }
         .padding(MuseTheme.dimens.space16)

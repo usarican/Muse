@@ -8,7 +8,10 @@ struct WorkGrid<Tiles: View>: View {
     var body: some View {
         let gap = MuseTheme.dimens.space12
         LazyVGrid(
-            columns: Array(repeating: GridItem(.flexible(), spacing: gap, alignment: .top), count: textSize.isAccessibilitySize ? 1 : 2),
+            columns: Array(
+                repeating: GridItem(.flexible(), spacing: gap, alignment: .top),
+                count: textSize.isAccessibilitySize ? 1 : 2
+            ),
             spacing: MuseTheme.dimens.space20
         ) { tiles }
     }

@@ -37,7 +37,9 @@ private struct SettingsContent: View {
             guide
             RowGroup(title: String(localized: "Storage")) {
                 MuseRow(title: String(localized: "Cached artworks")) {
-                    if let size = state.cacheSize { value(size.formatted(.byteCount(style: .file, spellsOutZero: false))) }
+                    if let size = state.cacheSize {
+                        value(size.formatted(.byteCount(style: .file, spellsOutZero: false)))
+                    }
                 }
                 Button { isAskingToClear = true } label: {
                     MuseRow(title: String(localized: "Clear cache"), systemImage: "trash") {}
@@ -60,7 +62,6 @@ private struct SettingsContent: View {
         }
     }
 
-    @ViewBuilder
     private var guide: some View {
         RowGroup(title: String(localized: "On-device Guide"), footnote: guideFootnote) {
             SwitchRow(
@@ -139,4 +140,5 @@ private struct SettingsSample: View {
 #Preview("Download failed") {
     SettingsSample(state: SettingsScreenState(guideModel: .failed("The Guide couldn’t be downloaded."), version: "1.0"))
 }
+
 #Preview("Not supported") { SettingsSample(state: SettingsScreenState(isGuideSupported: false, version: "1.0")) }

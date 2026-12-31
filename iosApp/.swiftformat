@@ -1,0 +1,13 @@
+# SwiftFormat: the format of the Swift code. Run it with tools/swift_lint.sh --fix.
+--swift-version 6.1
+--language-mode 5
+--max-width 120
+--ifdef no-indent
+--ranges no-space
+--trailing-commas collections-only
+# The names of unused parameters of a protocol say what they are.
+--strip-unused-args closure-only
+# Moves the braces of an empty trailing closure to a line that is then too long.
+--disable emptyBraces
+# The code decides line by line how to wrap, as in Kotlin. The width is checked by SwiftLint.
+--disable wrap,wrapArguments

@@ -29,7 +29,9 @@ struct TabScreen<Accessory: View, Content: View>: View {
             .padding(.horizontal, MuseTheme.dimens.screenMargin)
             .padding(.bottom, MuseTheme.dimens.space24)
         }
-        .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 60 } action: { _, isAway in
+        .onScrollGeometryChange(for: Bool.self) {
+            $0.contentOffset.y + $0.contentInsets.top > 60
+        } action: { _, isAway in
             isTitleScrolledAway = isAway
         }
         .navigationBarTitleDisplayMode(.inline)

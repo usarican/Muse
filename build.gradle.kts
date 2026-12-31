@@ -9,6 +9,7 @@ plugins {
     alias(libs.plugins.room) apply false
 
     alias(libs.plugins.detekt)
+    alias(libs.plugins.kover)
 }
 
 // Lint runs once, here, over the sources of every module.
@@ -27,9 +28,21 @@ tasks.named<dev.detekt.gradle.Detekt>("detekt") {
     setSource(lintedSources)
 }
 
+kover {
+    reports {
+        filters {
+            // Written by Room, not by us.
+            excludes { classes("*_Impl", "*_Impl$*", "*.MuseDatabaseConstructor") }
+        }
+    }
+}
+
 val ktlint = configurations.create("ktlint")
 
 dependencies {
+    // Coverage is one report, here, over the modules of the shared code. androidApp joins with its UI tests (T20).
+    subprojects.filter { it.path != ":androidApp" && it.buildFile.exists() }.forEach { kover(it) }
+
     ktlint(libs.ktlint.cli) {
         attributes { attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling.EXTERNAL)) }
     }

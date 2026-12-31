@@ -36,6 +36,7 @@ extension UiText {
         case let .minutesAgo(age): String(localized: "\(age.value.minutes) min ago")
         case let .hoursAgo(age): String(localized: "\(age.value.hours) h ago")
         case let .daysAgo(age):
+            // swiftlint:disable:next void_function_in_ternary - wrong here: this is the value of the switch
             age.value.days == 1 ? String(localized: "1 day ago") : String(localized: "\(age.value.days) days ago")
         case let .favoriteRemoved(work): String(localized: "Removed \(work.value.title)")
         case .cacheCleared: String(localized: "Cache cleared")
