@@ -11,7 +11,18 @@
 		4E554B450000000000000002 /* NukeUI in Frameworks */ = {isa = PBXBuildFile; productRef = 4E554B450000000000000004 /* NukeUI */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		544553540000000000000002 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BB5BC0D46A01B96249120D56 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B51497BF2FC3961C3AB2A9EA;
+			remoteInfo = iosApp;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		544553540000000000000001 /* iosAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iosAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		63516690653956247F152C68 /* Muse.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Muse.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -39,6 +50,11 @@
 			path = Configuration;
 			sourceTree = "<group>";
 		};
+		544553540000000000000003 /* iosAppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = iosAppTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -51,6 +67,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		544553540000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -59,6 +82,7 @@
 			children = (
 				249BE323088A5781C1E4CAE0 /* Configuration */,
 				910DFA963C5E981CB9B6050E /* iosApp */,
+				544553540000000000000003 /* iosAppTests */,
 				F618475F05D238BB95C751EF /* Products */,
 			);
 			sourceTree = "<group>";
@@ -67,6 +91,7 @@
 			isa = PBXGroup;
 			children = (
 				63516690653956247F152C68 /* Muse.app */,
+				544553540000000000000001 /* iosAppTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -99,6 +124,27 @@
 			productReference = 63516690653956247F152C68 /* Muse.app */;
 			productType = "com.apple.product-type.application";
 		};
+		544553540000000000000005 /* iosAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 544553540000000000000011 /* Build configuration list for PBXNativeTarget "iosAppTests" */;
+			buildPhases = (
+				544553540000000000000007 /* Sources */,
+				544553540000000000000004 /* Frameworks */,
+				544553540000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				544553540000000000000008 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				544553540000000000000003 /* iosAppTests */,
+			);
+			name = iosAppTests;
+			productName = iosAppTests;
+			productReference = 544553540000000000000001 /* iosAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -111,6 +157,10 @@
 				TargetAttributes = {
 					B51497BF2FC3961C3AB2A9EA = {
 						CreatedOnToolsVersion = 16.2;
+					};
+					544553540000000000000005 = {
+						CreatedOnToolsVersion = 16.4;
+						TestTargetID = B51497BF2FC3961C3AB2A9EA;
 					};
 				};
 			};
@@ -132,12 +182,20 @@
 			projectRoot = "";
 			targets = (
 				B51497BF2FC3961C3AB2A9EA /* iosApp */,
+				544553540000000000000005 /* iosAppTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		1228F73994F9073D87EE8012 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		544553540000000000000006 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -176,7 +234,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		544553540000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		544553540000000000000008 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B51497BF2FC3961C3AB2A9EA /* iosApp */;
+			targetProxy = 544553540000000000000002 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		1C62EC203E47D7EC95C018A8 /* Debug */ = {
@@ -358,6 +431,40 @@
 			};
 			name = Release;
 		};
+		544553540000000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "${TEAM_ID}";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ibrahimutkusarican.muse.MuseTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Muse.app/Muse";
+			};
+			name = Debug;
+		};
+		544553540000000000000010 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "${TEAM_ID}";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ibrahimutkusarican.muse.MuseTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Muse.app/Muse";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -375,6 +482,15 @@
 			buildConfigurations = (
 				D6C2D7B8F06F972EF39D57F2 /* Debug */,
 				7EC7051950995F6D71068917 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		544553540000000000000011 /* Build configuration list for PBXNativeTarget "iosAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				544553540000000000000009 /* Debug */,
+				544553540000000000000010 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

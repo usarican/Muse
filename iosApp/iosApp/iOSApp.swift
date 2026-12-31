@@ -2,6 +2,23 @@ import SharedLogic
 import SwiftUI
 
 @main
+enum Main {
+    static func main() {
+        // The unit tests run inside the app and start what they need. The app would answer the Navigator before them.
+        if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
+            iOSApp.main()
+        } else {
+            TestHost.main()
+        }
+    }
+}
+
+private struct TestHost: App {
+    var body: some Scene {
+        WindowGroup { EmptyView() }
+    }
+}
+
 struct iOSApp: App {
     // Made here and not in a view: SwiftUI makes views again and again, and only one may follow the Navigator.
     @State private var app: AppModel
