@@ -26,6 +26,7 @@ ktlint = "1.8.0"
 ktor = "3.6.3"
 material-color-utilities = "6.1.0"
 mlkit-genai-prompt = "1.0.0"
+robolectric = "4.18.1"
 turbine = "1.2.1"
 
 [libraries]
@@ -48,6 +49,8 @@ coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" 
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
 compose-material3 = { module = "androidx.compose.material3:material3" }
+compose-uiTest-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+compose-uiTest-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
 compose-uiTooling = { module = "androidx.compose.ui:ui-tooling" }
 compose-uiToolingPreview = { module = "androidx.compose.ui:ui-tooling-preview" }
 kermit = { module = "co.touchlab:kermit", version.ref = "kermit" }
@@ -69,6 +72,7 @@ ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "kto
 ktor-serialization-kotlinxJson = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
 material-color-utilities = { module = "com.materialkolor:material-color-utilities", version.ref = "material-color-utilities" }
 mlkit-genai-prompt = { module = "com.google.mlkit:genai-prompt", version.ref = "mlkit-genai-prompt" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 
 # Used by build-logic

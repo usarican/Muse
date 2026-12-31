@@ -89,7 +89,7 @@ fun DiscoverScreen(contentPadding: PaddingValues) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun DiscoverContent(
+internal fun DiscoverContent(
     state: DiscoverState,
     artworks: LazyPagingItems<ArtworkUi>,
     onIntent: (DiscoverIntent) -> Unit,

@@ -111,7 +111,7 @@ fun SearchScreen(contentPadding: PaddingValues) {
 }
 
 @Composable
-private fun SearchBody(
+internal fun SearchBody(
     state: SearchState,
     results: LazyPagingItems<ArtworkUi>,
     field: TextFieldState,

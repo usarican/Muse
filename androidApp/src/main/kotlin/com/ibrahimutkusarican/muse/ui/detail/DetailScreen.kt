@@ -117,7 +117,7 @@ private fun Context.share(title: String, url: String) {
 }
 
 @Composable
-private fun DetailContent(
+internal fun DetailContent(
     id: Long,
     state: DetailState,
     onIntent: (DetailIntent) -> Unit,

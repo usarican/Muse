@@ -100,7 +100,7 @@ private fun Context.openWebPage(url: String) {
 }
 
 @Composable
-private fun SettingsContent(state: SettingsState, onIntent: (SettingsIntent) -> Unit, contentPadding: PaddingValues) {
+internal fun SettingsContent(state: SettingsState, onIntent: (SettingsIntent) -> Unit, contentPadding: PaddingValues) {
     Box(Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier

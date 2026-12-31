@@ -16,6 +16,10 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+    testOptions {
+        // Robolectric draws the real screens on the JVM, with the strings and icons of the app.
+        unitTests.isIncludeAndroidResources = true
+    }
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -52,6 +56,19 @@ dependencies {
     implementation(libs.material.color.utilities)
     implementation(libs.mlkit.genai.prompt)
 
+    testImplementation(project(":core:network"))
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.uiTest.junit4)
     testImplementation(libs.kotlin.testJunit)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.robolectric)
+    debugImplementation(libs.compose.uiTest.manifest)
+}
+
+// The tests run on a computer, but the Android artifact only has SQLite for Android devices.
+configurations.matching { it.name.endsWith("UnitTestRuntimeClasspath") }.configureEach {
+    resolutionStrategy.dependencySubstitution {
+        substitute(module("androidx.sqlite:sqlite-bundled"))
+            .using(module(libs.androidx.sqlite.bundledJvm.get().toString()))
+    }
 }
