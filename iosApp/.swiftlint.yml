@@ -18,7 +18,7 @@ type_name:
 custom_rules:
   shared_import_in_view:
     name: Shared framework in a view
-    included: "iosApp/(Screens|Components)/.*\\.swift"
+    included: "iosApp/(Screens/.*|Components/.*|ContentView)\\.swift"
     regex: "^\\s*(@\\w+\\s+)?import\\s+(SharedLogic|Presentation|CoreAi|CoreDesign|CoreDomain|KotlinRuntime)\\b"
     message: "Views never import the shared framework. Go through a model (CLAUDE.md, rule 6)."
     severity: error
