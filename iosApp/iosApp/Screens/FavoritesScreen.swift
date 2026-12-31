@@ -53,7 +53,9 @@ private struct FavoritesContent: View {
     private var empty: some View {
         EmptyState(
             title: String(localized: "Start your own gallery"),
-            message: String(localized: "Tap the heart on any work to keep it here. Saved works open even without a connection."),
+            message: String(
+                localized: "Tap the heart on any work to keep it here. Saved works open even without a connection."
+            ),
             systemImage: "heart"
         ) {
             MuseButton(title: String(localized: "Browse Discover"), systemImage: "square.grid.2x2", large: true) {

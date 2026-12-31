@@ -12,6 +12,7 @@ on:
       - "gradle/**"
       - "*.gradle.kts"
       - "gradle.properties"
+      - "tools/swift_lint.sh"
       - ".github/workflows/ios.yml"
   push:
     branches: [main]
@@ -37,6 +38,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # First, because it takes seconds.
+      - name: Lint
+        run: tools/swift_lint.sh
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin

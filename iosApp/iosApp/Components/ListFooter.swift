@@ -29,7 +29,12 @@ struct RetryFooter: View {
         // The button moves below the message when large text leaves no room beside it.
         ViewThatFits(in: .horizontal) {
             HStack(spacing: MuseTheme.dimens.space12) {
-                texts.frame(minWidth: readableWidth, idealWidth: readableWidth, maxWidth: .infinity, alignment: .leading)
+                texts.frame(
+                    minWidth: readableWidth,
+                    idealWidth: readableWidth,
+                    maxWidth: .infinity,
+                    alignment: .leading
+                )
                 button
             }
             VStack(alignment: .leading, spacing: MuseTheme.dimens.space12) {

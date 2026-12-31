@@ -83,10 +83,10 @@ private final class Tile {
         }
         guard let image = picture.cgImage, let data = image.dataProvider?.data as Data? else { return 0 }
         var colors = Set<[UInt8]>()
-        for y in 0 ..< image.height {
-            for x in 0 ..< image.width {
+        for y in 0..<image.height {
+            for x in 0..<image.width {
                 let start = y * image.bytesPerRow + x * image.bitsPerPixel / 8
-                colors.insert(Array(data[start ..< start + 4]))
+                colors.insert(Array(data[start..<start + 4]))
             }
         }
         return colors.count

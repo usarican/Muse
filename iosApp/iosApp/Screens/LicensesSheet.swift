@@ -58,7 +58,8 @@ private let licenses = [
     License(
         name: "Apache License 2.0",
         file: "apache_2_0",
-        projects: "Kotlin, kotlinx.coroutines, kotlinx.datetime, kotlinx.serialization, AndroidX, Ktor, Okio, Koin, Kermit"
+        projects: "Kotlin, kotlinx.coroutines, kotlinx.datetime, kotlinx.serialization, "
+            + "AndroidX, Ktor, Okio, Koin, Kermit"
     ),
     License(name: "MIT License", file: "nuke_mit", projects: "Nuke"),
     License(name: "SIL Open Font License 1.1", file: "instrument_serif_ofl", projects: "Instrument Serif"),

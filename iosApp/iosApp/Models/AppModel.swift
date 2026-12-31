@@ -76,7 +76,7 @@ final class AppModel {
         message = shown
         // Longer with a button, which takes time to read and reach.
         let end = ContinuousClock.now + (new.action == nil ? .seconds(4) : .seconds(10))
-        while message?.id == shown.id && ContinuousClock.now < end && !Task.isCancelled {
+        while message?.id == shown.id, ContinuousClock.now < end, !Task.isCancelled {
             try? await Task.sleep(for: .milliseconds(200))
         }
         if message?.id == shown.id { message = nil }

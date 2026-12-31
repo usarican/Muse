@@ -4,7 +4,7 @@ import UIKit
 
 /// The museum's servers, without a network. Every request of the app ends here, also those of Ktor.
 final class FakeMuseum: URLProtocol {
-    static let works: ClosedRange<Int64> = 1 ... 6
+    static let works: ClosedRange<Int64> = 1...6
     static let imageHost = "https://images.test"
 
     /// The paths asked for, oldest first.
@@ -41,7 +41,9 @@ final class FakeMuseum: URLProtocol {
             url: url,
             statusCode: body == nil ? 404 : 200,
             httpVersion: nil,
-            headerFields: ["Content-Type": url.absoluteString.hasPrefix(Self.imageHost) ? "image/png" : "application/json"]
+            headerFields: [
+                "Content-Type": url.absoluteString.hasPrefix(Self.imageHost) ? "image/png" : "application/json",
+            ]
         )
         guard let response else { return }
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
@@ -60,7 +62,13 @@ final class FakeMuseum: URLProtocol {
     }
 
     private static func work(_ id: Int64) -> [String: Any] {
-        ["id": id, "title": "Work \(id)", "artist_title": "Artist \(id)", "image_id": "image-\(id)", "is_public_domain": true]
+        [
+            "id": id,
+            "title": "Work \(id)",
+            "artist_title": "Artist \(id)",
+            "image_id": "image-\(id)",
+            "is_public_domain": true,
+        ]
     }
 
     private static func json(_ value: [String: Any]) -> Data? { try? JSONSerialization.data(withJSONObject: value) }

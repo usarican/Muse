@@ -33,6 +33,15 @@ jobs:
         run: ./gradlew detekt ktlintCheck --continue
       - name: Tests
         run: ./gradlew testAndroidHostTest :androidApp:testDebugUnitTest --continue
+      - name: Coverage
+        run: |
+          ./gradlew :koverXmlReport
+          python3 tools/coverage.py --out build/coverage >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage
+          path: build/coverage
+          retention-days: 7
       - name: Android app
         run: ./gradlew :androidApp:assembleDebug
       - name: Keep the reports of a red run
@@ -42,3 +51,54 @@ jobs:
           name: reports-android
           path: "**/build/reports/**"
           retention-days: 7
+
+  # The two jobs below may write, so they run no code of the project. They only read the files of the job above.
+  coverage-comment:
+    name: Coverage on the pull request
+    needs: check
+    # A pull request from a fork gets a token that cannot write.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: coverage
+      - name: Write or update the comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR" --edit-last --create-if-none --body-file coverage.md
+
+  coverage-badge:
+    name: Coverage badge
+    needs: check
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: coverage
+      # The branch "badges" has one commit with one file, which shields.io reads.
+      - name: Replace the badge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # An older push must not write over a newer one.
+          newest=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$newest" != "$GITHUB_SHA" ]; then echo "main has moved on"; exit 0; fi
+          git init -q badges
+          cp coverage.json badges/
+          cd badges
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add coverage.json
+          git commit -q -m "Coverage of $GITHUB_SHA"
+          gh auth setup-git
+          git push -q --force "https://github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/badges

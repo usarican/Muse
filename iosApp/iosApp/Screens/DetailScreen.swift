@@ -58,7 +58,9 @@ private struct DetailContent: View {
                     Button("Share", systemImage: "square.and.arrow.up") { send(.share) }
                     Button { send(.toggleFavorite) } label: {
                         Image(systemName: state.isFavorite ? "heart.fill" : "heart")
-                            .foregroundStyle(state.isFavorite ? MuseTheme.colors.favorite : MuseTheme.colors.textPrimary)
+                            .foregroundStyle(
+                                state.isFavorite ? MuseTheme.colors.favorite : MuseTheme.colors.textPrimary
+                            )
                     }
                     .accessibilityLabel("Favorite, \(artwork.title)")
                     .accessibilityAddTraits(state.isFavorite ? [.isToggle, .isSelected] : .isToggle)
@@ -166,16 +168,27 @@ private struct GuidePanel: View {
                 Text("The Guide can tell you about this work.").museReading()
                 MuseButton(title: String(localized: "Ask the Guide"), style: .guide) { send(.retryGuide) }
             case let .preparing(progress):
-                GuidePreparing(message: String(localized: "Getting the Guide ready. This happens once."), progress: progress)
+                GuidePreparing(
+                    message: String(localized: "Getting the Guide ready. This happens once."),
+                    progress: progress
+                )
             case let .answer(text, isStreaming):
                 GuideAnswer(
                     text: text,
                     isStreaming: isStreaming,
-                    basedOn: String(localized: "Based on the museum’s record: \(state.guideSources.joined(separator: ", "))."),
-                    styles: [String(localized: "Shorter"), String(localized: "Go deeper"), String(localized: "For kids")]
+                    basedOn: String(
+                        localized: "Based on the museum’s record: \(state.guideSources.joined(separator: ", "))."
+                    ),
+                    styles: [
+                        String(localized: "Shorter"),
+                        String(localized: "Go deeper"),
+                        String(localized: "For kids"),
+                    ]
                 ) { send([.answerShorter, .answerDeeper, .answerForKids][$0]) }
             case let .failed(message):
-                GuideFailed(title: String(localized: "The Guide lost its thread"), message: message) { send(.retryGuide) }
+                GuideFailed(title: String(localized: "The Guide lost its thread"), message: message) {
+                    send(.retryGuide)
+                }
             }
         }
         if case .failed = state.guide, state.artwork?.description != nil {
@@ -188,7 +201,9 @@ private struct GuidePanel: View {
     }
 
     private var provenance: String {
-        state.isDemoGuide ? String(localized: "Demo · saved answers") : String(localized: "On device · Apple Intelligence")
+        state.isDemoGuide
+            ? String(localized: "Demo · saved answers")
+            : String(localized: "On device · Apple Intelligence")
     }
 }
 
@@ -270,7 +285,7 @@ private struct DetailSample: View {
                     guideSources: ["title", "date"]
                 )
             ) { _ in }
-            .museTheme()
+                .museTheme()
         }
     }
 }

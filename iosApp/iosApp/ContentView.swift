@@ -47,7 +47,6 @@ struct ContentView: View {
         }
     }
 
-    @ViewBuilder
     private var message: some View {
         ZStack {
             if let message = app.message {
