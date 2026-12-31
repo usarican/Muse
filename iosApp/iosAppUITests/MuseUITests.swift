@@ -20,6 +20,7 @@ final class MuseUITests: XCTestCase {
 
         see(app.tabBars.buttons["Favorites"]).tap()
         openWork(2)
+        see(app.buttons["Back"].firstMatch) // the tile in Favorites has the same heart
         see(heart, isOn: true)
     }
 

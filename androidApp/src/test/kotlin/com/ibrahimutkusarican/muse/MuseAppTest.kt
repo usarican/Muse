@@ -39,6 +39,7 @@ class MuseAppTest {
         openTab("Favorites")
         see(hasText("Saved works open without a connection"))
         see(hasText("Work 2", substring = true)).performClick()
+        see(hasContentDescription("Back")) // the tile in Favorites has the same heart
         see(hasContentDescription("Favorite, Work 2") and isOn())
     }
 
