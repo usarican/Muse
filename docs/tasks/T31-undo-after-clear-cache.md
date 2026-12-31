@@ -9,6 +9,8 @@ The work is no longer a favorite, so clearing the cache deletes its row in `work
 
 Read: `data.md`, `specs/favorites.md`.
 
-- [ ] A failing test first, in `core:data`
-- [ ] Undo brings the work back, also without a connection. So `remove` has to keep what `restore` needs: the domain `Artwork` has not every column of the row
-- [ ] Its images are saved again when there is a connection
+- [x] A failing test first, in `core:data`
+- [x] Undo brings the work back, also without a connection. `RoomFavoritesRepository` keeps the removed rows in memory
+- [x] Its images are saved again when there is a connection: `keepFavoriteImages` follows the favorites
+
+Not tried by hand in the apps.

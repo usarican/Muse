@@ -27,6 +27,19 @@ class UserDataRepositoriesTest {
     }
 
     @Test
+    fun `a removed favorite comes back even if the cache was cleared in between`() = dataTest {
+        artworks.refreshArtwork(1)
+        assertSuccess(favorites.add(1))
+        val before = favorites.observeFavorites(FavoriteSort.Recent).firstValue()
+
+        assertSuccess(favorites.remove(1))
+        assertSuccess(artworks.clearCache())
+        assertSuccess(favorites.restore(before.single()))
+
+        assertEquals(before, favorites.observeFavorites(FavoriteSort.Recent).firstValue())
+    }
+
+    @Test
     fun `a work that is not saved cannot be a favorite`() = dataTest {
         assertEquals(DomainResult.Failure(DataError.Local.Unknown), favorites.add(404))
         assertEquals(false, favorites.observeIsFavorite(404).firstValue())
