@@ -79,13 +79,16 @@ object IosColors : MuseColors {
     val aiTintBorder = ColorToken(light = 0x597A5200, dark = 0x59F2C46D)
 
     /** Ground of `museGlass` where the system's glass is not available: before iOS 26, or built with an older Xcode. */
-    val glassBg = ColorToken(light = 0x99FFFFFF, dark = 0x66242428)
+    val glassBg = ColorToken(light = 0x99FFFFFF, dark = 0x80242428)
 
     /** 1px rim of glass controls. */
     val glassBorder = ColorToken(light = 0x1A000000, dark = 0x38FFFFFF)
 
-    /** Glass that floats directly on artwork. Stays dark in both themes; its icons use [onArt]. */
-    val glassOverArtBg = ColorToken(light = 0x4D141418, dark = 0x4D141418)
+    /**
+     * Glass that floats directly on artwork. Stays dark in both themes; its icons use [onArt]. Dark enough for a
+     * pale work: `GlassContrastTests` in the iOS app measures it.
+     */
+    val glassOverArtBg = ColorToken(light = 0xA3141418, dark = 0xA3141418)
 }
 
 /** Compose. Names follow the Material `ColorScheme` role where there is one. */

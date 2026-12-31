@@ -47,7 +47,7 @@ private struct DiscoverContent: View {
         }
         WorkGrid {
             ForEach(Array(works.enumerated()), id: \.element.id) { index, work in
-                ArtworkTile(title: work.title, byline: work.byline, imageUrl: work.gridImageUrl) {
+                ArtworkTile(id: work.id, title: work.title, byline: work.byline, imageUrl: work.gridImageUrl) {
                     send(.open(work.id))
                 }
                 .onAppear { onAppear(index) }
@@ -95,6 +95,7 @@ private struct DiscoverContent: View {
 private struct TodaysPick: View {
     static let ratio: CGFloat = 1.13
     @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.artworkZoom) private var zoom
     let artwork: Artwork
     let isFavorite: Bool
     /// Nil hides the Guide button.
@@ -103,7 +104,10 @@ private struct TodaysPick: View {
     let onOpen: () -> Void
 
     var body: some View {
-        Button(action: onOpen) {
+        Button {
+            zoom?.opened(from: .todaysPick)
+            onOpen()
+        } label: {
             ZStack {
                 Color.clear.aspectRatio(Self.ratio, contentMode: .fit)
                 // Large text needs a taller card than the image does.
@@ -134,6 +138,7 @@ private struct TodaysPick: View {
             panel(.button).padding(MuseTheme.dimens.space12)
         }
         .foregroundStyle(MuseTheme.colors.onArt)
+        .zoomSource(.todaysPick, id: artwork.id, shape: MuseTheme.shapes.hero)
     }
 
     private var label: some View {
@@ -166,9 +171,11 @@ private struct TodaysPick: View {
                 MuseButton(
                     title: String(localized: "Guide"),
                     systemImage: "sparkles",
-                    style: .guide,
-                    action: onOpenGuide
-                )
+                    style: .guide
+                ) {
+                    zoom?.opened(from: .todaysPick)
+                    onOpenGuide()
+                }
                 .fixedSize()
                 .opacity(part == .button ? 1 : 0)
                 .allowsHitTesting(part == .button)

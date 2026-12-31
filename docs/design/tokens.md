@@ -73,7 +73,7 @@ First look for a role that already has this meaning. Two names for one meaning i
 
 The compiler does not notice a forgotten iOS theme line, only a missing value in step 1.
 
-**3. The test.** A color that carries text, or that text sits on, gets a line in `ContrastTest`. Run `./gradlew :core:design:testAndroidHostTest`.
+**3. The test.** A color that carries text, or that text sits on, gets a line in `ContrastTest`. Run `./gradlew :core:design:testAndroidHostTest`. Glass mixes with what is behind it, so its colors are measured on the screen by `GlassContrastTests` in the iOS app.
 
 **4. The design.** Make the same change in the Muse Design System. If its name differs there, add it to the table above.
 
@@ -87,4 +87,5 @@ Rules that hold everywhere are in [README.md](README.md).
 - **iOS text styles.** `.font(MuseTheme.typography.…)` for most. Three are modifiers, because a font alone cannot do them: `museEyebrow()`, `museSubhead()` (14 pt, which no system style has) and `museReading()` (text of several lines, with the line height of the design).
 - **Glass** is `museGlass(in:overArt:)`. It is the system's glass from iOS 26 on, and a plain ground before.
 - **Motion.** Android animates with `MuseTheme.motion` and asks `MuseTheme.reduceMotion` before anything repeats or zooms. iOS asks `@Environment(\.accessibilityReduceMotion)`.
+- **The zoom into Detail** starts at the image that was tapped: `Modifier.artworkZoom()` on Android, `.zoomSource()` and `.zoomDestination()` on iOS. A new place that opens works gets a `ZoomSource`.
 - **Components** are in `androidApp/…/ui/component/` and `iosApp/iosApp/Components/`. They take plain values and callbacks, not types from `presentation`. Each has previews in light, in dark and with large text.

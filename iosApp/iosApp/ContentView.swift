@@ -36,15 +36,7 @@ struct ContentView: View {
     }
 
     private func stack(_ tab: AppTab, @ViewBuilder root: () -> some View) -> some View {
-        NavigationStack(path: Binding { app.paths[tab] ?? [] } set: { app.paths[tab] = $0 }) {
-            root()
-                .museTheme()
-                .navigationDestination(for: AppRoute.self) { route in
-                    switch route {
-                    case let .detail(id, openGuide): DetailScreen(id: id, openGuide: openGuide).museTheme()
-                    }
-                }
-        }
+        TabStack(path: Binding { app.paths[tab] ?? [] } set: { app.paths[tab] = $0 }, root: root())
     }
 
     private var message: some View {
@@ -58,6 +50,29 @@ struct ContentView: View {
             }
         }
         .animation(.default, value: app.message?.id)
+    }
+}
+
+/// The first screen of a tab, and the works opened from it.
+private struct TabStack<Root: View>: View {
+    @Namespace private var namespace
+    @State private var zoom: ArtworkZoom?
+    @Binding var path: [AppRoute]
+    let root: Root
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            root
+                .museTheme()
+                .navigationDestination(for: AppRoute.self) { route in
+                    switch route {
+                    case let .detail(id, openGuide):
+                        DetailScreen(id: id, openGuide: openGuide).museTheme().zoomDestination(id: id)
+                    }
+                }
+        }
+        .environment(\.artworkZoom, zoom)
+        .onAppear { if zoom == nil { zoom = ArtworkZoom(namespace: namespace) } }
     }
 }
 

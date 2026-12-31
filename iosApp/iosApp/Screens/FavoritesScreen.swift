@@ -11,6 +11,7 @@ struct FavoritesScreen: View {
 private struct FavoritesContent: View {
     let state: FavoritesScreenState
     let send: (FavoritesAction) -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         TabScreen(title: String(localized: "Favorites")) {
@@ -38,6 +39,7 @@ private struct FavoritesContent: View {
             WorkGrid {
                 ForEach(works) { work in
                     ArtworkTile(
+                        id: work.id,
                         title: work.title,
                         byline: work.byline,
                         imageUrl: work.gridImageUrl,
@@ -46,7 +48,7 @@ private struct FavoritesContent: View {
                     ) { send(.open(work.id)) }
                 }
             }
-            .animation(.default, value: works.map(\.id))
+            .animation(reduceMotion ? nil : .default, value: works.map(\.id))
         }
     }
 
