@@ -52,9 +52,25 @@ private struct ZoomStart: ViewModifier {
 }
 
 private struct ZoomEnd: ViewModifier {
-    @Environment(\.artworkZoom) private var zoom
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let id: Int64
+
+    func body(content: Content) -> some View {
+        content.modifier(FixedZoomEnd(id: id, reduceMotion: reduceMotion))
+    }
+}
+
+/// Keeps the first `reduceMotion` for as long as the work is open. Changing the branch would build the screen again,
+/// and its model and the Guide's answer would be lost.
+struct FixedZoomEnd: ViewModifier {
+    @Environment(\.artworkZoom) private var zoom
+    @State private var reduceMotion: Bool
+    private let id: Int64
+
+    init(id: Int64, reduceMotion: Bool) {
+        self.id = id
+        _reduceMotion = State(initialValue: reduceMotion)
+    }
 
     func body(content: Content) -> some View {
         if let zoom, !reduceMotion {
