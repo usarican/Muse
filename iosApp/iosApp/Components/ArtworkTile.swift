@@ -13,7 +13,7 @@ struct ArtworkTile: View {
     var body: some View {
         Button(action: onOpen) {
             VStack(alignment: .leading, spacing: MuseTheme.dimens.space8) {
-                ArtworkImage(url: imageUrl)
+                ArtworkImage(url: imageUrl, canRetry: true)
                     .aspectRatio(1, contentMode: .fit)
                     .clipShape(MuseTheme.shapes.tile)
                 VStack(alignment: .leading, spacing: 0) {

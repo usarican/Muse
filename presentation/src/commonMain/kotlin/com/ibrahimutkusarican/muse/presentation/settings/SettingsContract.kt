@@ -4,6 +4,8 @@ import com.ibrahimutkusarican.muse.core.ai.GuideAvailability
 import com.ibrahimutkusarican.muse.core.domain.ThemeMode
 
 data class SettingsState(
+    /** False until the saved settings were read. Until then the values below are only the defaults. */
+    val isLoaded: Boolean = false,
     val themeMode: ThemeMode = ThemeMode.System,
     val isGuideEnabled: Boolean = true,
     /** False disables the switch and shows the reason. True until the device was asked. */

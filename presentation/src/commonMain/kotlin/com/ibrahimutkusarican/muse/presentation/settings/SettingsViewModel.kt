@@ -56,6 +56,7 @@ class SettingsViewModel(
                     val isUnsupported = availability == GuideAvailability.Unsupported
                     _state.update {
                         it.copy(
+                            isLoaded = true,
                             themeMode = settings.themeMode,
                             isGuideEnabled = settings.isGuideEnabled,
                             isGuideSupported = !(isChecked && settings.isGuideEnabled && isUnsupported),

@@ -27,7 +27,7 @@ Goal: two working days. Day 1 ends with frozen contracts, day 2 builds both UIs 
 | [T14](T14-android-discover-detail.md) | Android Discover and Detail | T9, T13 | agent | ✅ |
 | [T15](T15-android-search-favorites-settings.md) | Android Search, Favorites, Settings | T9, T13, frame of T14 | agent | ✅ |
 | [T16](T16-ios-discover-detail.md) | iOS Discover and Detail | T10, T11, T13 | agent | ✅ |
-| [T17](T17-ios-search-favorites-settings.md) | iOS Search, Favorites, Settings | T10, T11, T13 | agent | ⬜ |
+| [T17](T17-ios-search-favorites-settings.md) | iOS Search, Favorites, Settings | T10, T11, T13 | agent | ✅ |
 | [T18](T18-android-artguide.md) | Android `ArtGuide` with ML Kit | T8 | agent | ✅ |
 | [T19](T19-ios-artguide.md) | iOS `ArtGuide` with Foundation Models | T2 to compile, T8, T11 | agent | ⏸ |
 | **Delivery** | | | | |
