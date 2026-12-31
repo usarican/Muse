@@ -22,7 +22,7 @@ T4 turned the template into these modules. Gradle paths match the names: `core:d
 - **`sharedLogic` stays.** Xcode already imports `SharedLogic`, so keeping it as the umbrella means no Xcode project change.
 - **`sharedUI` is gone.** It was the Compose Multiplatform module. `androidApp` uses Jetpack Compose.
 - **Build setup is in `build-logic`.** Shared modules apply `muse.kmp.library`, the app applies `muse.android.application`. A module's own build file lists only its dependencies.
-- **`sharedLogic` hides what the apps must not use.** `core:ai`, `core:design`, `core:domain` and `presentation` are `api` and exported to Swift. `core:data`, `core:database` and `core:network` are `implementation`, so importing them in `androidApp` does not compile.
+- **`sharedLogic` hides what the apps must not use.** `core:ai`, `core:design`, `core:domain` and `presentation` are `api` and exported to Swift. `core:data`, `core:database` and `core:network` are `implementation`, so importing them in the main sources of `androidApp` does not compile. Only its tests also depend on `core:network`, because `FakeMuseum` implements `ArtworkApi`.
 - **Each module has one Koin module**, such as `networkModule`. Each app adds what only the platform knows: its `ArtGuide`, its `ImageCache`, and an `AppInfo` with the version and whether it is a debug build. `core:domain` has none, because it may not depend on Koin, and `core:design` has nothing to inject.
 - **`paging-common` in the domain is the one exception to "plain Kotlin".** A repository has to return `Flow<PagingData<Artwork>>`, and hiding that type would mean rebuilding it.
 

@@ -35,6 +35,12 @@ class SettingsScreenTest : ScreenTest<SettingsIntent>() {
     }
 
     @Test
+    fun `the cache row tells its size`() {
+        show(loaded.copy(cacheSizeInBytes = 42_000_000))
+        assertShown("Cached artworks", "42 MB")
+    }
+
+    @Test
     fun `the cache is cleared only after a question`() {
         show(loaded)
         click("Clear cache")
@@ -90,6 +96,15 @@ class SettingsScreenTest : ScreenTest<SettingsIntent>() {
         show(loaded.copy(isDemoGuideVisible = true))
         click("Demo Guide")
         assertSent(SettingsIntent.SetDemoGuide(true))
+    }
+
+    @Test
+    fun `the demo Guide says that its answers are saved`() {
+        show(loaded.copy(isDemoGuideVisible = true, isDemoGuideOn = true))
+        assertShown("Demo · saved answers")
+        assertMissing("Gemini Nano, on this phone")
+        click("Demo Guide")
+        assertSent(SettingsIntent.SetDemoGuide(false))
     }
 
     @Test

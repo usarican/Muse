@@ -1,6 +1,12 @@
 package com.ibrahimutkusarican.muse.ui.discover
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasProgressBarRangeInfo
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import androidx.paging.PagingData
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.ibrahimutkusarican.muse.presentation.Content
@@ -72,6 +78,20 @@ class DiscoverScreenTest : ScreenTest<DiscoverIntent>() {
         show(ready.copy(isGuideAvailable = true))
         click("Guide")
         assertEquals(listOf<DiscoverIntent>(DiscoverIntent.OpenGuide(7)), intents)
+    }
+
+    @Test
+    fun `a pull asks for a refresh`() {
+        show(ready)
+        compose.onRoot().performTouchInput { swipeDown() }
+        compose.runOnIdle { assertEquals(listOf<DiscoverIntent>(DiscoverIntent.Refresh), intents) }
+    }
+
+    @Test
+    fun `a refresh shows its progress above the works`() {
+        show(ready.copy(isRefreshing = true))
+        compose.onNode(hasProgressBarRangeInfo(ProgressBarRangeInfo.Indeterminate)).assertIsDisplayed()
+        assertShown("Nighthawks")
     }
 
     @Test
