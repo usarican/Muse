@@ -9,7 +9,7 @@ T4 turned the template into these modules. Gradle paths match the names: `core:d
 | Module | Holds | May depend on |
 | --- | --- | --- |
 | `core:domain` | Models, repository interfaces, use cases, `DataError`, `DomainResult`, `ThemeMode` | nothing but coroutines, kotlinx-datetime and `paging-common` |
-| `core:network` | Ktor client, DTOs, exception → `DataError` | `core:domain` |
+| `core:network` | Ktor client, DTOs, exception → `DataError`, `FakeMuseum` | `core:domain` |
 | `core:database` | Room 3, DAOs, `page_meta` | `core:domain` |
 | `core:data` | Repositories, `RemoteMediator`, mappers, cache age, settings | `core:domain`, `core:network`, `core:database` |
 | `core:ai` | `ArtGuide`, prompts, output checks, fallbacks, `FakeArtGuide`, `SwitchedArtGuide` | `core:domain` |

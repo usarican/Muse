@@ -24,4 +24,6 @@ appId: ${APP_ID}
 - assertVisible: Work 2.*
 - takeScreenshot: 3-favorites
 - tapOn: Work 2.*
+# The tile in Favorites has the same heart. Only Detail has Back.
+- assertVisible: Back
 - assertVisible: Favorite, Work 2

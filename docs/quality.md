@@ -11,7 +11,7 @@
 | iOS UI | XCUITest, `iosApp/iosAppUITests` | The same main ways through the app |
 | Both apps | Maestro, `.maestro/` | One flow for both platforms, run by hand |
 
-- Fakes, not mocks. They live next to the interface they replace, in test sources. `FakeArtGuide` is the exception: it ships in debug builds.
+- Fakes, not mocks. They live next to the interface they replace, in test sources. Two are exceptions, in `commonMain`, so release builds compile them too: `FakeArtGuide`, for the demo Guide of debug builds (and in place of the iOS Guide until T19), and the Kotlin `FakeMuseum`, because debug builds need it for Maestro.
 - Name a test after the behavior: `refresh failure keeps saved works on screen`.
 - Inject the clock and the dispatcher. No `delay` or `sleep` in a test. The Swift tests are the exception: they run the real shared code on its own threads, so they wait with `eventually`. A check that something does not happen waits a fixed `aMoment` instead, which can miss a failure that comes later.
 - The Swift tests run inside the app, which then starts nothing itself. They have their own empty home folder, and `FakeMuseum` answers every request.
