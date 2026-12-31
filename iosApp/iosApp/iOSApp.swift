@@ -7,8 +7,8 @@ enum Main {
         // The unit tests run inside the app and start what they need. The app would answer the Navigator before them.
         if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
             #if DEBUG
-            // The UI tests start the app like this.
-            if ProcessInfo.processInfo.arguments.contains("-fakeMuseum") { FakeMuseum.install() }
+            // The UI tests start the app like this. Maestro writes the argument without a dash.
+            if ProcessInfo.processInfo.arguments.contains("fakeMuseum") { FakeMuseum.install() }
             #endif
             iOSApp.main()
         } else {

@@ -56,7 +56,6 @@ dependencies {
     implementation(libs.material.color.utilities)
     implementation(libs.mlkit.genai.prompt)
 
-    testImplementation(project(":core:network"))
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.uiTest.junit4)
     testImplementation(libs.kotlin.testJunit)

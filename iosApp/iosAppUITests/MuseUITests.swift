@@ -7,7 +7,7 @@ final class MuseUITests: XCTestCase {
 
     override func setUp() async throws {
         continueAfterFailure = false
-        app.launchArguments = ["-fakeMuseum"]
+        app.launchArguments = ["fakeMuseum"]
         app.launch()
     }
 

@@ -29,8 +29,6 @@ class MuseAppTest {
     @get:Rule
     val compose = createAndroidComposeRule<MainActivity>()
 
-    private val museum get() = (compose.activity.application as TestApplication).museum
-
     @Test
     fun `a work from Discover becomes a favorite and is in Favorites`() {
         openWork()

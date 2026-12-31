@@ -1,0 +1,27 @@
+# Discover → Detail → favorite → Favorites, on both platforms.
+# It deletes the data of Muse on the device: clearState.
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+    arguments:
+      fakeMuseum: true
+- extendedWaitUntil:
+    visible: Keep exploring
+    timeout: 30000
+- takeScreenshot: 1-discover
+
+- scrollUntilVisible:
+    element: Work 2.*
+    centerElement: true
+- tapOn: Work 2.*
+- assertVisible: Favorite, Work 2
+- tapOn: Favorite, Work 2
+- takeScreenshot: 2-detail
+- tapOn: Back
+
+- tapOn: Favorites
+- assertVisible: Work 2.*
+- takeScreenshot: 3-favorites
+- tapOn: Work 2.*
+- assertVisible: Favorite, Work 2

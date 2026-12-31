@@ -33,6 +33,7 @@ Versions live in `gradle/libs.versions.toml`. This table says what we chose and 
 | Android AI | ML Kit GenAI Prompt API | 1.0.0 | Gemini Nano on the device; Google's [GenAI terms](https://developers.google.com/ml-kit/genai-terms) apply | T18 |
 | iOS AI | Foundation Models | system | Apple's on-device model | T19 |
 | Android UI tests | Compose UI test on Robolectric | BOM, 4.18.1 | The real screens on the JVM: no emulator, and CI runs them with the other tests | T20 |
+| UI flows on both platforms | Maestro | 2.14.0 | One YAML file for both apps. A tool on the Mac, not a dependency: [ADR 0011](adr/0011-ui-test-tools.md) | T32 |
 | Flow tests | Turbine | 1.2.1 | | T4 |
 | Kotlin lint | detekt, ktlint | 2.0.0-alpha.8, 1.8.0 | detekt finds bugs and complexity, ktlint checks the format | T5 |
 | Swift lint | SwiftFormat, SwiftLint | 0.64.8, 0.65.1 | Format, and bugs and complexity. Versions and checksums are in `tools/swift_lint.sh` | T21 |
