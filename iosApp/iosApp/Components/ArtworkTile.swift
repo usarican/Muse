@@ -2,6 +2,8 @@ import SwiftUI
 
 /// One work in a grid. The heart shows only when `onToggleFavorite` is set.
 struct ArtworkTile: View {
+    @Environment(\.artworkZoom) private var zoom
+    let id: Int64
     let title: String
     /// Artist and date, such as "Edward Hopper · 1942". Nil when both are unknown.
     var byline: String?
@@ -11,11 +13,15 @@ struct ArtworkTile: View {
     let onOpen: () -> Void
 
     var body: some View {
-        Button(action: onOpen) {
+        Button {
+            zoom?.opened(from: .tile)
+            onOpen()
+        } label: {
             VStack(alignment: .leading, spacing: MuseTheme.dimens.space8) {
                 ArtworkImage(url: imageUrl, canRetry: true)
                     .aspectRatio(1, contentMode: .fit)
                     .clipShape(MuseTheme.shapes.tile)
+                    .zoomSource(.tile, id: id, shape: MuseTheme.shapes.tile)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(title).museSubhead(.semibold)
                     if let byline {
@@ -74,8 +80,9 @@ private struct Shimmer: ViewModifier {
 struct ArtworkTileSample: View {
     var body: some View {
         HStack(alignment: .top, spacing: MuseTheme.dimens.space12) {
-            ArtworkTile(title: "Nighthawks", byline: "Edward Hopper · 1942") {}
+            ArtworkTile(id: 1, title: "Nighthawks", byline: "Edward Hopper · 1942") {}
             ArtworkTile(
+                id: 2,
                 title: "Paris Street; Rainy Day",
                 byline: "Gustave Caillebotte · 1877",
                 isFavorite: true,

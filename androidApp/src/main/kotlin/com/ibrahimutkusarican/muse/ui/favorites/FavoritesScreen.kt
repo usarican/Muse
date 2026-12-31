@@ -80,6 +80,7 @@ private fun LazyGridScope.favorites(state: FavoritesState, onIntent: (FavoritesI
     }
     itemsIndexed(state.items, key = { _, artwork -> artwork.id }, contentType = { _, _ -> "work" }) { index, artwork ->
         ArtworkTile(
+            id = artwork.id,
             title = artwork.title,
             byline = artwork.subtitle.ifEmpty { null },
             imageUrl = artwork.gridImageUrl,

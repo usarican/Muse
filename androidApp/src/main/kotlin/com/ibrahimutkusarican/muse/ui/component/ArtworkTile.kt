@@ -29,6 +29,9 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.style.TextOverflow
+import com.ibrahimutkusarican.muse.navigation.ZoomSource
+import com.ibrahimutkusarican.muse.navigation.artworkZoom
+import com.ibrahimutkusarican.muse.navigation.openFrom
 import com.ibrahimutkusarican.muse.theme.MuseTheme
 
 /**
@@ -39,6 +42,7 @@ import com.ibrahimutkusarican.muse.theme.MuseTheme
  */
 @Composable
 fun ArtworkTile(
+    id: Long,
     title: String,
     byline: String?,
     imageUrl: String?,
@@ -48,11 +52,12 @@ fun ArtworkTile(
     isFavorite: Boolean = false,
     onToggleFavorite: (() -> Unit)? = null,
 ) {
+    val shape = tileShape(mirrored)
     Box(modifier) {
         Column(
             modifier = Modifier
                 .clip(MuseTheme.shapes.medium) // the tile's large corner would cut the text
-                .clickable(onClick = onClick, role = Role.Button),
+                .clickable(onClick = openFrom(ZoomSource.Tile, onClick), role = Role.Button),
         ) {
             // No label of its own: the title and the artist right below are read with it.
             ArtworkImage(
@@ -61,7 +66,8 @@ fun ArtworkTile(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(1f)
-                    .clip(tileShape(mirrored)),
+                    .artworkZoom(id, shape, ZoomSource.Tile)
+                    .clip(shape),
                 canRetry = true,
             )
             Column(
@@ -138,8 +144,9 @@ private const val SHIMMER_MILLIS = 900
 @Composable
 private fun ArtworkTilePreview() = PreviewSurface {
     Row(horizontalArrangement = Arrangement.spacedBy(MuseTheme.dimens.space12)) {
-        ArtworkTile("Nighthawks", "Edward Hopper · 1942", imageUrl = "", onClick = {}, modifier = Modifier.weight(1f))
+        ArtworkTile(1, "Nighthawks", "Edward Hopper · 1942", "", onClick = {}, modifier = Modifier.weight(1f))
         ArtworkTile(
+            id = 2,
             title = "Paris Street; Rainy Day",
             byline = "Gustave Caillebotte · 1877",
             imageUrl = "",

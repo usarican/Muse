@@ -146,7 +146,7 @@ private struct SearchContent: View {
         }
         WorkGrid {
             ForEach(Array(works.enumerated()), id: \.element.id) { index, work in
-                ArtworkTile(title: work.title, byline: work.byline, imageUrl: work.gridImageUrl) {
+                ArtworkTile(id: work.id, title: work.title, byline: work.byline, imageUrl: work.gridImageUrl) {
                     send(.open(work.id))
                 }
                 .onAppear { onAppear(index) }

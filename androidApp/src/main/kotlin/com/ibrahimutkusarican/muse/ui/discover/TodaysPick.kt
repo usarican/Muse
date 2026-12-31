@@ -28,6 +28,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.style.TextOverflow
 import com.ibrahimutkusarican.muse.R
+import com.ibrahimutkusarican.muse.navigation.ZoomSource
+import com.ibrahimutkusarican.muse.navigation.artworkZoom
+import com.ibrahimutkusarican.muse.navigation.openFrom
 import com.ibrahimutkusarican.muse.presentation.ArtworkUi
 import com.ibrahimutkusarican.muse.theme.MuseTheme
 import com.ibrahimutkusarican.muse.ui.component.ArtworkImage
@@ -50,12 +53,14 @@ internal fun TodaysPick(
     modifier: Modifier = Modifier,
 ) {
     val dimens = MuseTheme.dimens
+    val shape = MuseTheme.shapes.extraLargeIncreased
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .clip(MuseTheme.shapes.extraLargeIncreased)
+            .artworkZoom(artwork.id, shape, ZoomSource.TodaysPick)
+            .clip(shape)
             .background(MuseTheme.colors.surfaceContainerLow)
-            .clickable(onClick = onOpen, role = Role.Button),
+            .clickable(onClick = openFrom(ZoomSource.TodaysPick, onOpen), role = Role.Button),
     ) {
         ArtworkImage(
             url = artwork.detailImageUrl,
@@ -88,7 +93,13 @@ internal fun TodaysPick(
                 ) {
                     PickTexts(artwork)
                     OnImage(dark = false) {
-                        PickActions(artwork.title, isFavorite, isGuideAvailable, onOpenGuide, onToggleFavorite)
+                        PickActions(
+                            title = artwork.title,
+                            isFavorite = isFavorite,
+                            isGuideAvailable = isGuideAvailable,
+                            onOpenGuide = openFrom(ZoomSource.TodaysPick, onOpenGuide),
+                            onToggleFavorite = onToggleFavorite,
+                        )
                     }
                 }
             }

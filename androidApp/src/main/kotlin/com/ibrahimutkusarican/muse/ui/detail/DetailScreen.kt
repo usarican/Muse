@@ -38,6 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
@@ -51,6 +52,8 @@ import coil3.toBitmap
 import com.ibrahimutkusarican.muse.R
 import com.ibrahimutkusarican.muse.core.ai.GuideAvailability.Failed
 import com.ibrahimutkusarican.muse.core.ai.GuideAvailability.Ready
+import com.ibrahimutkusarican.muse.navigation.aboveArtworkZoom
+import com.ibrahimutkusarican.muse.navigation.artworkZoom
 import com.ibrahimutkusarican.muse.presentation.ArtworkUi
 import com.ibrahimutkusarican.muse.presentation.Content
 import com.ibrahimutkusarican.muse.presentation.UiText
@@ -97,7 +100,7 @@ fun DetailScreen(id: Long, openGuide: Boolean, contentPadding: PaddingValues) {
     }
     var mainColor by remember { mutableStateOf<Color?>(null) }
     ArtworkTheme(mainColor) {
-        DetailContent(state, viewModel::onIntent, onMainColor = { mainColor = it }, contentPadding)
+        DetailContent(id, state, viewModel::onIntent, onMainColor = { mainColor = it }, contentPadding)
         val description = state.artwork?.description
         if (isDescriptionOpen && description != null) {
             DescriptionSheet(description, onClose = { isDescriptionOpen = false })
@@ -115,6 +118,7 @@ private fun Context.share(title: String, url: String) {
 
 @Composable
 private fun DetailContent(
+    id: Long,
     state: DetailState,
     onIntent: (DetailIntent) -> Unit,
     onMainColor: (Color?) -> Unit,
@@ -137,15 +141,25 @@ private fun DetailContent(
                 .padding(sides)
                 .padding(bottom = contentPadding.calculateBottomPadding() + dimens.space24),
         ) {
-            when {
-                content is Content.Error -> LoadFailed(
+            if (content is Content.Error) {
+                LoadFailed(
                     error = content.error,
                     onRetry = { onIntent(DetailIntent.Retry) },
                     modifier = Modifier.padding(top = contentPadding.calculateTopPadding() + dimens.controlLarge),
                 )
-                artwork == null -> DetailSkeleton()
-                else -> {
-                    Picture(artwork, state.isFavorite, { onIntent(DetailIntent.ToggleFavorite) }, onMainColor)
+            } else {
+                // One frame for the skeleton and the image, so that the zoom goes on when the work arrives.
+                Box(Modifier.artworkZoom(id, pictureShape)) {
+                    if (artwork == null) {
+                        Box(Modifier.fillMaxWidth().aspectRatio(PICTURE_RATIO).skeleton(pictureShape))
+                    } else {
+                        Picture(artwork, onMainColor)
+                    }
+                }
+                if (artwork == null) {
+                    TextSkeleton()
+                } else {
+                    Heart(artwork, state.isFavorite) { onIntent(DetailIntent.ToggleFavorite) }
                     Body(artwork, state, onIntent)
                 }
             }
@@ -153,6 +167,7 @@ private fun DetailContent(
         // Stays in reach while the page scrolls.
         Row(
             modifier = Modifier
+                .aboveArtworkZoom()
                 .fillMaxWidth()
                 .padding(sides)
                 .padding(top = contentPadding.calculateTopPadding())
@@ -182,35 +197,38 @@ private fun RoundButton(@DrawableRes icon: Int, label: String, onClick: () -> Un
 }
 
 @Composable
-private fun Picture(
-    artwork: ArtworkUi,
-    isFavorite: Boolean,
-    onToggleFavorite: () -> Unit,
-    onMainColor: (Color?) -> Unit,
-) {
-    val dimens = MuseTheme.dimens
+private fun Picture(artwork: ArtworkUi, onMainColor: (Color?) -> Unit) {
     var loaded by remember { mutableStateOf<coil3.Image?>(null) }
     LaunchedEffect(loaded) { loaded?.let { onMainColor(it.toBitmap().mainColor()) } }
-    Box {
-        ArtworkImage(
-            url = artwork.detailImageUrl,
-            contentDescription = artwork.imageLabel,
-            modifier = Modifier
-                .padding(bottom = dimens.controlLarge / 2) // half of the heart hangs below the image
-                .fillMaxWidth()
-                .aspectRatio(PICTURE_RATIO)
-                .clip(pictureShape),
-            canRetry = true,
-            onSuccess = { loaded = it.result.image },
-        )
-        FavoriteButton(
-            title = artwork.title,
-            isFavorite = isFavorite,
-            onToggle = onToggleFavorite,
-            modifier = Modifier.align(Alignment.BottomEnd).padding(end = dimens.space24),
-            large = true,
-        )
-    }
+    ArtworkImage(
+        url = artwork.detailImageUrl,
+        contentDescription = artwork.imageLabel,
+        modifier = Modifier.fillMaxWidth().aspectRatio(PICTURE_RATIO).clip(pictureShape),
+        canRetry = true,
+        placeholderUrl = artwork.gridImageUrl,
+        onSuccess = { loaded = it.result.image },
+    )
+}
+
+/** Half of it lies on the image above. */
+@Composable
+private fun ColumnScope.Heart(artwork: ArtworkUi, isFavorite: Boolean, onToggle: () -> Unit) {
+    val half = MuseTheme.dimens.controlLarge / 2
+    FavoriteButton(
+        title = artwork.title,
+        isFavorite = isFavorite,
+        onToggle = onToggle,
+        modifier = Modifier
+            .align(Alignment.End)
+            .padding(end = MuseTheme.dimens.space24)
+            .layout { measurable, constraints ->
+                val button = measurable.measure(constraints)
+                val overlap = half.roundToPx()
+                layout(button.width, button.height - overlap) { button.place(0, -overlap) }
+            }
+            .aboveArtworkZoom(),
+        large = true,
+    )
 }
 
 @Composable
@@ -311,14 +329,13 @@ private fun LoadFailed(error: UiText, onRetry: () -> Unit, modifier: Modifier) {
 }
 
 @Composable
-private fun DetailSkeleton() {
+private fun TextSkeleton() {
     val dimens = MuseTheme.dimens
     val label = stringResource(R.string.detail_loading)
     Column(
-        modifier = Modifier.semantics { contentDescription = label },
+        modifier = Modifier.padding(top = dimens.space16).semantics { contentDescription = label },
         verticalArrangement = Arrangement.spacedBy(dimens.space16),
     ) {
-        Box(Modifier.fillMaxWidth().aspectRatio(PICTURE_RATIO).skeleton(pictureShape))
         for (width in listOf(TITLE_WIDTH, BYLINE_WIDTH)) {
             Box(
                 Modifier
@@ -369,7 +386,7 @@ private const val BYLINE_WIDTH = 0.4f
 
 @Composable
 private fun DetailPreview(state: DetailState) = MuseTheme {
-    DetailContent(state, onIntent = {}, onMainColor = {}, contentPadding = PaddingValues())
+    DetailContent(1, state, onIntent = {}, onMainColor = {}, contentPadding = PaddingValues())
 }
 
 private val ready = DetailState(artwork = previewArtwork, content = Content.Ready, isFavorite = true)

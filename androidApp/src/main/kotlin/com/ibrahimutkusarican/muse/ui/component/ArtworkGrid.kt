@@ -91,6 +91,7 @@ fun LazyGridScope.pagedWorks(artworks: LazyPagingItems<ArtworkUi>, onOpen: (Long
             ArtworkTileSkeleton(mirrored = isMirrored(index))
         } else {
             ArtworkTile(
+                id = artwork.id,
                 title = artwork.title,
                 byline = artwork.subtitle.ifEmpty { null },
                 imageUrl = artwork.gridImageUrl,

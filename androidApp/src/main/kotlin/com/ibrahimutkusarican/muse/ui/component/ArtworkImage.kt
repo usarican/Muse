@@ -19,11 +19,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePainter
+import coil3.request.ImageRequest
 import com.ibrahimutkusarican.muse.R
 import com.ibrahimutkusarican.muse.theme.MuseTheme
 
@@ -35,6 +37,7 @@ val LocalImageAttempt = compositionLocalOf { 0 }
  * the list around it, and with a button when [canRetry]: not every list can be refreshed.
  *
  * @param url null for a work without a photo, which is not an error.
+ * @param placeholderUrl another size of the same photo, shown until [url] is there if it is in memory.
  */
 @Composable
 fun ArtworkImage(
@@ -42,17 +45,22 @@ fun ArtworkImage(
     contentDescription: String?,
     modifier: Modifier = Modifier,
     canRetry: Boolean = false,
+    placeholderUrl: String? = null,
     onSuccess: ((AsyncImagePainter.State.Success) -> Unit)? = null,
 ) {
     val attempt = LocalImageAttempt.current
     var isBroken by remember(url) { mutableStateOf(false) }
+    val context = LocalContext.current
+    val model = remember(context, url, placeholderUrl) {
+        ImageRequest.Builder(context).data(url).placeholderMemoryCacheKey(placeholderUrl).build()
+    }
     var load by remember(url) { mutableIntStateOf(0) }
     LaunchedEffect(attempt) { if (isBroken) load++ }
 
     Box(modifier.background(MuseTheme.colors.surfaceContainerLow), contentAlignment = Alignment.Center) {
         key(load) {
             AsyncImage(
-                model = url,
+                model = model,
                 contentDescription = contentDescription,
                 modifier = Modifier.matchParentSize(),
                 onState = { state ->
