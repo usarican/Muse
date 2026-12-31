@@ -6,6 +6,7 @@ import com.ibrahimutkusarican.muse.presentation.MessageCenter
 import com.ibrahimutkusarican.muse.presentation.detail.DetailViewModel
 import com.ibrahimutkusarican.muse.presentation.discover.DiscoverViewModel
 import com.ibrahimutkusarican.muse.presentation.favorites.FavoritesViewModel
+import com.ibrahimutkusarican.muse.presentation.navigation.Navigator
 import com.ibrahimutkusarican.muse.presentation.search.SearchViewModel
 import com.ibrahimutkusarican.muse.presentation.settings.SettingsViewModel
 import kotlinx.coroutines.cancel
@@ -23,6 +24,7 @@ object ViewModelProvider {
     fun settings(): SettingsViewModel = koin.get()
 
     fun messages(): MessageCenter = koin.get()
+    fun navigator(): Navigator = koin.get()
 
     /** Every wrapper calls it in `deinit`. iOS has no ViewModelStore that would do it. */
     fun close(viewModel: ViewModel) = viewModel.viewModelScope.cancel()

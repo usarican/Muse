@@ -38,24 +38,6 @@ struct ArtworkTile: View {
     }
 }
 
-/// An image of the museum that fills its place. Decorative: say what it shows on the view around it.
-struct ArtworkImage: View {
-    let url: String?
-
-    var body: some View {
-        MuseTheme.colors.fill
-            .overlay {
-                AsyncImage(url: url.flatMap(URL.init(string:))) { image in
-                    image.resizable().scaledToFill()
-                } placeholder: {
-                    Color.clear
-                }
-            }
-            .clipped()
-            .accessibilityHidden(true)
-    }
-}
-
 /// Stands in for an `ArtworkTile` while the first page loads. VoiceOver skips it.
 struct ArtworkTileSkeleton: View {
     var body: some View {

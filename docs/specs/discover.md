@@ -37,7 +37,7 @@ sealed interface DiscoverEffect { RefreshList; RetryList }
 
 ## Accepted when
 
-Ticked means seen on Android, on an emulator (T14). T16 checks the same list on iOS.
+Ticked means seen on Android, on an emulator (T14), and on iOS, in a simulator (T16). Not seen on iOS: the skeleton, and a failure other than being offline.
 
 - [x] First launch online shows a skeleton, then content.
 - [x] First launch offline shows the full-screen error, and Try again works once the network is back.
