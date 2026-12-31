@@ -1,0 +1,8 @@
+<resources>
+    <!-- Only for the window at launch, before Compose draws. The color is AndroidColors.background in core:design. -->
+    <color name="window_background">#F8F9FF</color>
+
+    <style name="Theme.Muse" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
+</resources>

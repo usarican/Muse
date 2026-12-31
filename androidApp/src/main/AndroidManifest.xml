@@ -8,8 +8,10 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:theme="@style/Theme.Muse">
+        <!-- Compose follows light and dark by itself. A new activity would flicker. -->
         <activity
+            android:configChanges="uiMode"
             android:exported="true"
             android:name=".MainActivity">
             <intent-filter>

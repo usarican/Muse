@@ -2,6 +2,7 @@ package com.ibrahimutkusarican.muse.core.data
 
 import com.ibrahimutkusarican.muse.core.domain.DataError
 import com.ibrahimutkusarican.muse.core.domain.DomainResult
+import com.ibrahimutkusarican.muse.core.domain.ImageCache
 import com.ibrahimutkusarican.muse.core.network.ArtworkApi
 import com.ibrahimutkusarican.muse.core.network.dto.ArtworkDto
 import com.ibrahimutkusarican.muse.core.network.dto.ArtworkPageDto
@@ -11,6 +12,8 @@ import com.ibrahimutkusarican.muse.core.network.dto.PaginationDto
 import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Instant
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 
 internal const val IIIF_URL = "https://example.org/iiif/2"
 
@@ -66,3 +69,17 @@ internal class FakeArtworkApi(var totalWorks: Int = 100) : ArtworkApi {
 }
 
 internal fun dto(id: Long) = ArtworkDto(id = id, title = "Work $id", imageId = "image-$id")
+
+internal class FakeImageCache : ImageCache {
+    val saved = MutableStateFlow<Set<String>>(emptySet())
+
+    override suspend fun size(keep: Set<String>) = (saved.value - keep).size * IMAGE_SIZE
+
+    override suspend fun clear(keep: Set<String>) = saved.update { it intersect keep }
+
+    override suspend fun save(urls: Set<String>) = saved.update { it + urls }
+
+    companion object {
+        const val IMAGE_SIZE = 1_000L
+    }
+}

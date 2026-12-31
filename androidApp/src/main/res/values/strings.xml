@@ -19,6 +19,88 @@
     <string name="try_again">Try again</string>
     <string name="undo">Undo</string>
 
+    <string name="cancel">Cancel</string>
+    <!-- Read by screen readers in place of a photo that did not load. -->
+    <string name="image_broken">The image didn’t load</string>
+
+    <!-- Search -->
+    <string name="search_placeholder">Describe a painting…</string>
+    <string name="search_title">What would you like to see?</string>
+    <string name="search_intro_smart">Describe a mood, a color or a scene. Muse turns your words into filters.</string>
+    <string name="search_intro">Search by artist, title or subject.</string>
+    <string name="search_provenance">Understood on device · Gemini Nano</string>
+    <string name="search_try">Try</string>
+    <!-- Each one also finds works without the on-device model, where a work must contain every word. -->
+    <string-array name="search_suggestions">
+        <item>water lilies</item>
+        <item>winter landscape</item>
+        <item>portraits in red</item>
+        <item>woman reading</item>
+    </string-array>
+    <string name="search_recent">Recent</string>
+    <string name="search_recent_clear">Clear</string>
+    <string name="search_understood">Understood as</string>
+    <string name="search_understood_demo">Demo · understood as</string>
+    <string name="chip_color">Color</string>
+    <string name="chip_mood">Mood</string>
+    <string name="chip_subject">Subject</string>
+    <string name="chip_period">Period</string>
+    <string name="chip_keyword">Keyword</string>
+    <string name="search_loading">Searching the collection</string>
+    <string name="search_results">Results</string>
+    <string name="search_results_order">Closest matches first</string>
+    <string name="search_empty_title">Nothing found</string>
+    <string name="search_empty_body">Try other words, or fewer of them.</string>
+    <string name="search_empty_title_chips">Nothing matches them all</string>
+    <string name="search_empty_body_chips">Remove a filter to widen the search.</string>
+    <!-- %1$s is the value of a search filter, such as Blue. -->
+    <string name="search_remove_chip">Remove “%1$s”</string>
+    <string name="search_use_keywords">Search by keywords instead</string>
+    <string name="search_error_title">Your search is safe</string>
+    <!-- %1$s is a sentence without a full stop, such as "You’re offline". -->
+    <string name="search_error_body">%1$s. Your words and filters are kept for the next try.</string>
+    <string name="search_browse_favorites">Browse favorites instead</string>
+
+    <!-- Favorites -->
+    <string name="favorites_offline">Saved works open without a connection</string>
+    <string name="sort_recent">Recent</string>
+    <string name="sort_artist">Artist</string>
+    <string name="sort_date">Date</string>
+    <string name="favorites_empty_title">Start your own gallery</string>
+    <string name="favorites_empty_body">Tap the heart on any work to keep it here. Saved works open even without a connection.</string>
+    <string name="favorites_empty_action">Explore Discover</string>
+    <string name="favorites_error_title">Your favorites didn’t load</string>
+
+    <!-- Settings -->
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <!-- %1$s is System, Light or Dark. -->
+    <string name="settings_theme_supporting">%1$s · colors from the artwork</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_guide">On-device Guide</string>
+    <string name="settings_guide_switch">Guide and smart search</string>
+    <string name="settings_guide_supporting">Gemini Nano, on this phone</string>
+    <string name="settings_guide_unsupported">This phone can’t run the on-device model. Everything else works the same.</string>
+    <string name="settings_model">Model</string>
+    <string name="model_ready">Ready</string>
+    <string name="model_downloadable">Downloads when you first open the Guide</string>
+    <!-- %1$s is a percentage, such as 40%. -->
+    <string name="model_downloading">Downloading, %1$s</string>
+    <string name="settings_demo_guide">Demo Guide</string>
+    <string name="settings_demo_guide_supporting">Saved answers instead of a model. Only in debug builds.</string>
+    <string name="settings_storage">Storage</string>
+    <string name="settings_cache">Cached artworks</string>
+    <string name="settings_clear_cache">Clear cache</string>
+    <string name="settings_clear_cache_title">Clear the cache?</string>
+    <string name="settings_clear_cache_body">Your favorites stay, with their images. Other works load again when you’re online.</string>
+    <string name="settings_about">About</string>
+    <string name="about_museum">Data from the Art Institute of Chicago API</string>
+    <string name="about_licenses">Open-source licenses</string>
+    <string name="about_source">Source code on GitHub</string>
+    <string name="about_version">Version</string>
+
     <!-- Discover -->
     <string name="museum_name">Art Institute of Chicago</string>
     <string name="todays_pick">Today’s pick</string>

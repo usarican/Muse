@@ -26,10 +26,10 @@ interface ArtworkRepository {
     /** Loads the work if it is not saved or too old. After a failure, a saved work is still there. */
     suspend fun refreshArtwork(id: Long): DomainResult<Unit, DataError>
 
-    /** About how many bytes [clearCache] would free. Images are not counted: each platform's image library keeps them. */
+    /** About how many bytes [clearCache] would free, with the images. New images alone do not send a new size. */
     fun observeCacheSize(): Flow<DomainResult<Long, DataError.Local>>
 
-    /** Forgets every saved work and list. Favorites and recent searches stay. */
+    /** Forgets every saved work, list and image. Favorites, with their images, and recent searches stay. */
     suspend fun clearCache(): DomainResult<Unit, DataError.Local>
 }
 

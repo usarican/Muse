@@ -44,7 +44,7 @@ Ticked means seen on Android, on an emulator (T14). T16 checks the same list on 
 - [x] A work that was opened before opens offline.
 - [x] The heart changes at once and is still set after a restart.
 - [x] Guide text streams and can be stopped.
-- [ ] All availability states can be reached with `FakeArtGuide`. (Open: a failed download. T15 brings the demo switch.)
+- [x] All availability states can be reached with `FakeArtGuide`. (The demo switch cannot fail. That state was seen with a temporary change, and previews show it.)
 - [ ] Screen readers announce the Guide politely, not token by token. (Open: T22.)
 
 ## Tests

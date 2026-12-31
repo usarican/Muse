@@ -7,6 +7,7 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.map
+import com.ibrahimutkusarican.muse.core.database.FavoriteDao
 import com.ibrahimutkusarican.muse.core.database.PageDao
 import com.ibrahimutkusarican.muse.core.database.WorkDao
 import com.ibrahimutkusarican.muse.core.domain.Artwork
@@ -14,12 +15,15 @@ import com.ibrahimutkusarican.muse.core.domain.ArtworkList
 import com.ibrahimutkusarican.muse.core.domain.ArtworkRepository
 import com.ibrahimutkusarican.muse.core.domain.DataError
 import com.ibrahimutkusarican.muse.core.domain.DomainResult
+import com.ibrahimutkusarican.muse.core.domain.ImageCache
 import com.ibrahimutkusarican.muse.core.domain.SavedList
+import com.ibrahimutkusarican.muse.core.domain.imageUrls
 import com.ibrahimutkusarican.muse.core.network.ArtworkApi
 import kotlin.time.Clock
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
@@ -31,6 +35,8 @@ internal class OfflineFirstArtworkRepository(
     private val api: ArtworkApi,
     private val pageDao: PageDao,
     private val workDao: WorkDao,
+    private val favoriteDao: FavoriteDao,
+    private val images: ImageCache,
     private val clock: Clock,
 ) : ArtworkRepository {
 
@@ -64,7 +70,9 @@ internal class OfflineFirstArtworkRepository(
         workDao.observe(id).distinctUntilChanged().map { it?.toArtwork() }.asResults()
 
     override fun observeCacheSize(): Flow<DomainResult<Long, DataError.Local>> =
-        workDao.observeCacheSize().distinctUntilChanged().asResults()
+        combine(workDao.observeCacheSize(), favoriteImages(), cacheVersion) { texts, keep, _ ->
+            texts + images.size(keep)
+        }.distinctUntilChanged().asResults()
 
     override suspend fun refreshArtwork(id: Long): DomainResult<Unit, DataError> =
         localCall { workDao.observe(id).first() }.then { saved ->
@@ -76,9 +84,15 @@ internal class OfflineFirstArtworkRepository(
         }
 
     override suspend fun clearCache(): DomainResult<Unit, DataError.Local> = localCall {
+        val keep = favoriteImages().first()
         workDao.clearCache()
+        images.clear(keep)
         cacheVersion.update { it + 1 }
     }
+
+    private fun favoriteImages(): Flow<Set<String>> = favoriteDao.observeByRecent()
+        .map { works -> works.flatMapTo(mutableSetOf()) { it.toFavorite().artwork.imageUrls } }
+        .distinctUntilChanged()
 
     private suspend fun loadArtwork(id: Long): DomainResult<Unit, DataError> =
         api.artwork(id).then { response ->
