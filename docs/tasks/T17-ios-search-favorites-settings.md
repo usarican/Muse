@@ -15,4 +15,3 @@ Different from the mockups on purpose:
 
 Open:
 - A screen reader and a real iPhone: T22.
-- No tests for the new Swift code yet: [T29](T29-ios-wrapper-tests.md), which now also has `SearchModel`, `FavoritesModel`, `SettingsModel` and `MuseumImages`.

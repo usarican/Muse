@@ -55,7 +55,7 @@ extension WrapperTests {
 
             favorites.send(.remove(5))
             #expect(await eventually { app.message?.text == "Removed Work 5" })
-            #expect(favorites.state.works?.contains { $0.id == 5 } == false)
+            #expect(await eventually { favorites.state.works?.contains { $0.id == 5 } == false })
             let undo = try #require(app.message)
             #expect(undo.actionTitle != nil)
 

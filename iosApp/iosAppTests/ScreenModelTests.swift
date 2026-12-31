@@ -3,7 +3,8 @@ import Presentation
 import SharedLogic
 import Testing
 
-/// State arrives, and a wrapper that is gone has closed its ViewModel: what is sent to it then has no effect.
+/// State arrives, and a wrapper that is gone has cancelled its tasks and closed its ViewModel: what is sent to it then
+/// has no effect.
 extension WrapperTests {
     @MainActor
     struct ScreenModelTests {
@@ -12,10 +13,12 @@ extension WrapperTests {
             #expect(await eventually { model?.state.artwork?.title == "Work 1" })
             #expect(model?.state.failure == nil)
             let viewModel = try #require(hidden("viewModel", of: model, as: detail.DetailViewModel.self))
+            let tasks = try #require(hidden("tasks", of: model, as: [Task<Void, any Error>].self))
 
             weak var gone = model
             model = nil
             #expect(await eventually { gone == nil })
+            #expect(tasks.allSatisfy(\.isCancelled))
             viewModel.onIntent(intent: detail.DetailIntent.ToggleFavorite.shared)
             await aMoment()
 
@@ -35,12 +38,15 @@ extension WrapperTests {
             var model: DiscoverModel? = DiscoverModel()
             #expect(await eventually { model?.works.count == FakeMuseum.works.count })
             #expect(await eventually { model?.state.phase == .ready && model?.state.todaysPick != nil })
+            await aMoment() // whether it is a favorite arrives after the pick
             let wasFavorite = model?.state.isTodaysPickFavorite
             let viewModel = try #require(hidden("viewModel", of: model, as: discover.DiscoverViewModel.self))
+            let tasks = try #require(hidden("tasks", of: model, as: [Task<Void, any Error>].self))
 
             weak var gone = model
             model = nil
             #expect(await eventually { gone == nil })
+            #expect(tasks.allSatisfy(\.isCancelled))
             viewModel.onIntent(intent: discover.DiscoverIntent.ToggleTodaysPickFavorite.shared)
             await aMoment()
 
@@ -55,10 +61,12 @@ extension WrapperTests {
             try await addFavorite(2)
             #expect(await eventually { model?.state.works?.contains { $0.id == 2 } == true })
             let viewModel = try #require(hidden("viewModel", of: model, as: favorites.FavoritesViewModel.self))
+            let task = try #require(hidden("task", of: model, as: Task<Void, any Error>.self))
 
             weak var gone = model
             model = nil
             #expect(await eventually { gone == nil })
+            #expect(task.isCancelled)
             viewModel.onIntent(intent: favorites.FavoritesIntent.Remove(id: 2))
             await aMoment()
 
@@ -72,10 +80,12 @@ extension WrapperTests {
             model?.send(.setTheme(.dark))
             #expect(await eventually { model?.state.isLoaded == true && model?.state.theme == .dark })
             let viewModel = try #require(hidden("viewModel", of: model, as: settings.SettingsViewModel.self))
+            let tasks = try #require(hidden("tasks", of: model, as: [Task<Void, any Error>].self))
 
             weak var gone = model
             model = nil
             #expect(await eventually { gone == nil })
+            #expect(tasks.allSatisfy(\.isCancelled))
             viewModel.onIntent(intent: settings.SettingsIntent.SetTheme(mode: .Light))
             await aMoment()
 
@@ -117,10 +127,12 @@ extension WrapperTests {
         @Test func closes() async throws {
             var model: SearchModel? = SearchModel()
             let viewModel = try #require(hidden("viewModel", of: model, as: search.SearchViewModel.self))
+            let tasks = try #require(hidden("tasks", of: model, as: [Task<Void, any Error>].self))
 
             weak var gone = model
             model = nil
             #expect(await eventually { gone == nil })
+            #expect(tasks.allSatisfy(\.isCancelled))
             viewModel.onAction(action: search.SearchAction.ChangeQuery(text: "never saved"))
             viewModel.onAction(action: search.SearchAction.Submit.shared)
             await aMoment()

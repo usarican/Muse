@@ -47,7 +47,7 @@ func eventually(_ isTrue: () async throws -> Bool) async -> Bool {
 /// A moment in which something wrong would happen.
 func aMoment() async { try? await Task.sleep(for: .milliseconds(400)) }
 
-/// Reads a private property. The wrappers hide their ViewModel, and the tests look at it after the wrapper is gone.
+/// Reads a private property. The wrappers hide their ViewModel and tasks, and the tests look at them after the wrapper is gone.
 func hidden<Value>(_ name: String, of object: AnyObject?, as _: Value.Type) -> Value? {
     object.flatMap { Mirror(reflecting: $0).children.first { $0.label == name }?.value as? Value }
 }
