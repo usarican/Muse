@@ -28,7 +28,7 @@ No `Effect`: opening a work and browsing Discover go through the [`Navigator`](.
 
 ## Accepted when
 
-Ticked means seen on Android, on an emulator (T15). T17 checks the same list on iOS.
+Ticked means seen on Android, on an emulator (T15), and on iOS, in a simulator (T17).
 
 - [x] A work saved on Detail appears here at once.
 - [x] In airplane mode the list, the images and Detail all open.

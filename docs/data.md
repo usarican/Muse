@@ -129,7 +129,7 @@ Every connection problem that is not a timeout is `NoInternet`, also when the mu
 
 ## Images
 
-Images are not in Room. Each platform's image library loads them and keeps them on disk, and `ImageCache` in `core:domain` is what the shared code knows of it: `size`, `clear` and `save`, each told which URLs belong to favorites. Android has `CoilImageCache`. iOS has none until T17.
+Images are not in Room. Each platform's image library loads them and keeps them on disk, and `ImageCache` in `core:domain` is what the shared code knows of it: `size`, `clear` and `save`, each told which URLs belong to favorites. Android has `CoilImageCache`, iOS has `MuseumImages`, in Swift with Nuke.
 
 - `ArtworkRepository` adds the images to the cache size and to Clear cache.
 - `keepFavoriteImages()` runs as long as the app and saves the images of favorites, so they open offline.

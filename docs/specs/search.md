@@ -43,7 +43,7 @@ sealed interface SearchEffect { RetryList }
 
 ## Accepted when
 
-Ticked means seen on Android, on an emulator (T15). T17 checks the same list on iOS.
+Ticked means seen on Android, on an emulator (T15), and on iOS, in a simulator (T17). Not seen on iOS: a second page of results, and errors other than being offline.
 
 - [x] A sentence becomes chips, and the results match them.
 - [x] Everything works with AI turned off.

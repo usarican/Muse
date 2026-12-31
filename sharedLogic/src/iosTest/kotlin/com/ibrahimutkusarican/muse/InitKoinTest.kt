@@ -1,5 +1,6 @@
 package com.ibrahimutkusarican.muse
 
+import com.ibrahimutkusarican.muse.core.domain.ImageCache
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertNotNull
@@ -13,8 +14,14 @@ class InitKoinTest {
 
     @Test
     fun `initKoin starts Koin`() {
-        initKoin()
+        initKoin(NoImageCache)
 
         assertNotNull(KoinPlatform.getKoinOrNull())
     }
+}
+
+private object NoImageCache : ImageCache {
+    override suspend fun size(keep: Set<String>) = 0L
+    override suspend fun clear(keep: Set<String>) = Unit
+    override suspend fun save(urls: Set<String>) = Unit
 }

@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   check:
-    name: Shared tests on iOS, app build
+    name: Shared tests on iOS, app build and tests
     runs-on: macos-15
     timeout-minutes: 60
     env:
@@ -45,13 +45,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - name: Shared tests in the simulator
         run: ./gradlew iosSimulatorArm64Test --continue
-      - name: iOS app
+      - name: iOS app and its tests
         run: >
-          xcodebuild build
+          xcodebuild test
           -project iosApp/iosApp.xcodeproj
           -scheme iosApp
           -configuration Debug
-          -destination "generic/platform=iOS Simulator"
+          -destination "platform=iOS Simulator,name=iPhone 16"
           ARCHS=arm64
           CODE_SIGNING_ALLOWED=NO
       - name: Keep the reports of a red run

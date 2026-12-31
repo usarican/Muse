@@ -69,8 +69,10 @@ Short messages that must outlive the screen that caused them go through one `Mes
 
 - One `@Observable` wrapper per ViewModel. It reads state with `for await`, sends intents, cancels its task and clears the ViewModel in `deinit`.
 - Swift cannot call reified generics, so ViewModels come from `ViewModelProvider`, not from `get<T>()`.
-- `initKoin()` runs once at launch, in the `init()` of `iOSApp.swift`. T19 makes it receive the Swift `ArtGuide`.
+- `initKoin(imageCache)` runs once at launch, in the `init()` of `iOSApp.swift`. T19 makes it receive the Swift `ArtGuide` too.
 - Kotlin reaches Swift through Swift export: [ADR 0003](adr/0003-swift-interop.md). Read a flow with `asAsyncSequence()` and a sealed type with `sealedType()`.
+- Swift export has gaps that the compiler does not report. Before you read a list of enums or a property called `description`, see `SwiftExportGaps.kt`.
+- `AppModel` follows the `Navigator` and the `MessageCenter`. There is one, made in `iOSApp.swift`.
 - A wrapper ends its ViewModel with `ViewModelProvider.close()`. A paged list comes from `pagedArtworks(viewModel)` and ends with it.
 
 ## What Views may import

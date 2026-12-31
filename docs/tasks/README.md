@@ -26,18 +26,20 @@ Goal: two working days. Day 1 ends with frozen contracts, day 2 builds both UIs 
 | **Screens** | | | | |
 | [T14](T14-android-discover-detail.md) | Android Discover and Detail | T9, T13 | agent | ✅ |
 | [T15](T15-android-search-favorites-settings.md) | Android Search, Favorites, Settings | T9, T13, frame of T14 | agent | ✅ |
-| [T16](T16-ios-discover-detail.md) | iOS Discover and Detail | T10, T11, T13 | agent | ⬜ |
-| [T17](T17-ios-search-favorites-settings.md) | iOS Search, Favorites, Settings | T10, T11, T13 | agent | ⬜ |
+| [T16](T16-ios-discover-detail.md) | iOS Discover and Detail | T10, T11, T13 | agent | ✅ |
+| [T17](T17-ios-search-favorites-settings.md) | iOS Search, Favorites, Settings | T10, T11, T13 | agent | ✅ |
 | [T31](T31-undo-after-clear-cache.md) | Bug: Undo after the cache was cleared | T15 | agent | ✅ |
 | [T18](T18-android-artguide.md) | Android `ArtGuide` with ML Kit | T8 | agent | ✅ |
 | [T19](T19-ios-artguide.md) | iOS `ArtGuide` with Foundation Models | T2 to compile, T8, T11 | agent | ⏸ |
 | **Delivery** | | | | |
 | [T20](T20-ui-tests.md) | UI tests | T14–T17 | me first, then agent | ⬜ |
-| [T21](T21-ios-ci.md) | iOS CI job, coverage | T5, T16 | agent | ⬜ |
+| [T29](T29-ios-wrapper-tests.md) | Test target and tests for the iOS wrappers | T16, T17 | agent | ✅ |
+| [T21](T21-ios-ci.md) | iOS CI job, coverage | T5, T16, T29 | agent | ⬜ |
 | [T22](T22-motion-accessibility.md) | Motion, accessibility, theme check | T14–T17 | me + agent | ⬜ |
 | [T23](T23-readme-demo.md) | README, screenshots, demo video | T14–T19 | me + agent | ⬜ |
 | [T24](T24-release.md) | Release, APK, LinkedIn | T20–T23 | me | ⬜ |
 | [T28](T28-review-loop.md) | Review loop: review, fix, review again | T3 | agent | ✅ |
+| [T30](T30-faster-tasks.md) | Make tasks faster: where the time goes, and what to change | – | me + agent | ⬜ |
 
 ## What can run at the same time
 

@@ -39,7 +39,7 @@ sealed interface DetailEffect { ShareArtwork(title, url); ShowDescription }
 
 ## Accepted when
 
-Ticked means seen on Android, on an emulator (T14). T16 checks the same list on iOS.
+Ticked means seen on Android, on an emulator (T14), and on iOS, in a simulator (T16). Not tried on iOS: the Stop button.
 
 - [x] A work that was opened before opens offline.
 - [x] The heart changes at once and is still set after a restart.

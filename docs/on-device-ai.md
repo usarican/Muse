@@ -83,5 +83,5 @@ sealed interface GuideAnswer {
 ## Testing without the hardware
 
 - **Android emulator:** Gemini Nano does not run there. The real implementation reports `Unsupported`. Debug builds have a switch in Settings that turns on `FakeArtGuide`. It plays a download and then answers. Turning the Guide off shows `Unsupported`, and `Failed` is reached in tests and previews with `show()`. The screen shows a "Demo" label.
-- **iOS Simulator:** uses the Mac's model. Needs Apple silicon, macOS 26 or later and Apple Intelligence turned on. Until then iOS uses `FakeArtGuide` too.
+- **iOS Simulator:** uses the Mac's model. Needs Apple silicon, macOS 26 or later and Apple Intelligence turned on. Until T19 the device's guide on iOS is `Unsupported`, and only the Demo Guide of debug builds answers. Its switch comes with T17.
 - The README says plainly what was and was not tried on a real device.

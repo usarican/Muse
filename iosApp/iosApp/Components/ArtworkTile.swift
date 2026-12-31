@@ -13,7 +13,7 @@ struct ArtworkTile: View {
     var body: some View {
         Button(action: onOpen) {
             VStack(alignment: .leading, spacing: MuseTheme.dimens.space8) {
-                ArtworkImage(url: imageUrl)
+                ArtworkImage(url: imageUrl, canRetry: true)
                     .aspectRatio(1, contentMode: .fit)
                     .clipShape(MuseTheme.shapes.tile)
                 VStack(alignment: .leading, spacing: 0) {
@@ -35,24 +35,6 @@ struct ArtworkTile: View {
                 FavoriteButton(title: title, isFavorite: isFavorite, onToggle: onToggleFavorite)
             }
         }
-    }
-}
-
-/// An image of the museum that fills its place. Decorative: say what it shows on the view around it.
-struct ArtworkImage: View {
-    let url: String?
-
-    var body: some View {
-        MuseTheme.colors.fill
-            .overlay {
-                AsyncImage(url: url.flatMap(URL.init(string:))) { image in
-                    image.resizable().scaledToFill()
-                } placeholder: {
-                    Color.clear
-                }
-            }
-            .clipped()
-            .accessibilityHidden(true)
     }
 }
 
