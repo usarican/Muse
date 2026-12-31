@@ -7,7 +7,7 @@ final class MuseUITests: XCTestCase {
 
     override func setUp() async throws {
         continueAfterFailure = false
-        app.launchArguments = ["-fakeMuseum"]
+        app.launchArguments = ["fakeMuseum"]
         app.launch()
     }
 
@@ -20,6 +20,7 @@ final class MuseUITests: XCTestCase {
 
         see(app.tabBars.buttons["Favorites"]).tap()
         openWork(2)
+        see(app.buttons["Back"].firstMatch) // the tile in Favorites has the same heart
         see(heart, isOn: true)
     }
 

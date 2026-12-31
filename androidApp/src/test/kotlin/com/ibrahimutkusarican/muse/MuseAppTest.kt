@@ -29,8 +29,6 @@ class MuseAppTest {
     @get:Rule
     val compose = createAndroidComposeRule<MainActivity>()
 
-    private val museum get() = (compose.activity.application as TestApplication).museum
-
     @Test
     fun `a work from Discover becomes a favorite and is in Favorites`() {
         openWork()
@@ -41,6 +39,7 @@ class MuseAppTest {
         openTab("Favorites")
         see(hasText("Saved works open without a connection"))
         see(hasText("Work 2", substring = true)).performClick()
+        see(hasContentDescription("Back")) // the tile in Favorites has the same heart
         see(hasContentDescription("Favorite, Work 2") and isOn())
     }
 

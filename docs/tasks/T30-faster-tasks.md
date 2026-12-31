@@ -26,7 +26,7 @@ One agent session on 30 Dec 2026, about 18 hours, mostly T5, T10, T11, T14, T15 
 - [ ] Less waiting: the agent collects its questions and asks them once, before it starts. It says which answer it takes if none comes, and goes on with the next task
 - [ ] Less waiting: agree on what may be merged without asking, for example CI green and nothing left from the second review
 - [ ] Less driving by hand: the states of each screen are UI tests ([T20](T20-ui-tests.md)), so an agent looks only at what it changed
-- [ ] Until then, one script for each platform in `tools/` that opens the app, goes through the screens and saves pictures. Each task wrote its own so far
+- [ ] One Maestro flow that goes through the screens and saves pictures, on both platforms ([ADR 0011](../adr/0011-ui-test-tools.md)). Each task wrote its own script so far
 - [ ] A switch in debug builds for "offline" and "the Guide fails". Both need a temporary code change today
 - [ ] Measure a build with and without the emulator, the simulator and the IDEs open
 - [ ] Measure two tasks again and write the numbers here
