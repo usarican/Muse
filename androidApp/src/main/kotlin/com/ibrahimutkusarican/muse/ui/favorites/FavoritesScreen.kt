@@ -52,7 +52,7 @@ fun FavoritesScreen(contentPadding: PaddingValues) {
 }
 
 @Composable
-private fun FavoritesContent(
+internal fun FavoritesContent(
     state: FavoritesState,
     onIntent: (FavoritesIntent) -> Unit,
     contentPadding: PaddingValues,

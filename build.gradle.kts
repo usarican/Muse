@@ -40,7 +40,7 @@ kover {
 val ktlint = configurations.create("ktlint")
 
 dependencies {
-    // Coverage is one report, here, over the modules of the shared code. androidApp joins with its UI tests (T20).
+    // Coverage is one report, here, over the modules of the shared code. androidApp is not in it.
     subprojects.filter { it.path != ":androidApp" && it.buildFile.exists() }.forEach { kover(it) }
 
     ktlint(libs.ktlint.cli) {

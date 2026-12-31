@@ -2,6 +2,7 @@
 included:
   - iosApp
   - iosAppTests
+  - iosAppUITests
 
 disabled_rules:
   - trailing_comma # SwiftFormat adds them

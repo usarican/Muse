@@ -32,6 +32,7 @@ Versions live in `gradle/libs.versions.toml`. This table says what we chose and 
 | iOS images | Nuke, NukeUI | 12.8.0 | Disk cache, and headers for the image server. 13 needs Xcode 26 and 14 needs Xcode 27 | T16 |
 | Android AI | ML Kit GenAI Prompt API | 1.0.0 | Gemini Nano on the device; Google's [GenAI terms](https://developers.google.com/ml-kit/genai-terms) apply | T18 |
 | iOS AI | Foundation Models | system | Apple's on-device model | T19 |
+| Android UI tests | Compose UI test on Robolectric | BOM, 4.18.1 | The real screens on the JVM: no emulator, and CI runs them with the other tests | T20 |
 | Flow tests | Turbine | 1.2.1 | | T4 |
 | Kotlin lint | detekt, ktlint | 2.0.0-alpha.8, 1.8.0 | detekt finds bugs and complexity, ktlint checks the format | T5 |
 | Swift lint | SwiftFormat, SwiftLint | 0.64.8, 0.65.1 | Format, and bugs and complexity. Versions and checksums are in `tools/swift_lint.sh` | T21 |

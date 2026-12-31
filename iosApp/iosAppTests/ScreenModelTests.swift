@@ -99,11 +99,11 @@ extension WrapperTests {
     struct SearchModelTests {
         @Test func theFieldTakesOverASuggestion() async {
             let model = SearchModel()
-            model.query = "mon"
-            model.send(.search("water lilies"))
+            model.query = "wor"
+            model.send(.search("work 3"))
 
-            #expect(model.query == "water lilies")
-            #expect(await eventually { model.state.phase == .results && model.works.count == FakeMuseum.works.count })
+            #expect(model.query == "work 3")
+            #expect(await eventually { model.state.phase == .results && model.works.map(\.id) == [3] })
         }
 
         @Test func removingTheLastFilterEmptiesTheField() async throws {

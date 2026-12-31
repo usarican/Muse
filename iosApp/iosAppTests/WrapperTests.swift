@@ -22,13 +22,6 @@ struct TestApp {
     let app: AppModel
 
     private init() {
-        // An empty home, so that the tests neither see nor change the data of the app in this simulator.
-        let home = FileManager.default.temporaryDirectory.appending(path: "tests-\(UUID().uuidString)")
-        setenv("CFFIXED_USER_HOME", home.path, 1)
-        precondition(
-            URL.applicationSupportDirectory.path.hasPrefix(home.path),
-            "The tests would use the app's own data"
-        )
         FakeMuseum.install()
         images = MuseumImages(userAgent: "Muse tests")
         initKoin(imageCache: images)

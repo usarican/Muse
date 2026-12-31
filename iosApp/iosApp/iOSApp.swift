@@ -6,6 +6,10 @@ enum Main {
     static func main() {
         // The unit tests run inside the app and start what they need. The app would answer the Navigator before them.
         if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
+            #if DEBUG
+            // The UI tests start the app like this.
+            if ProcessInfo.processInfo.arguments.contains("-fakeMuseum") { FakeMuseum.install() }
+            #endif
             iOSApp.main()
         } else {
             TestHost.main()

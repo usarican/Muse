@@ -1,8 +1,11 @@
+#if DEBUG
 import Foundation
 import os
 import UIKit
 
 /// The museum's servers, without a network. Every request of the app ends here, also those of Ktor.
+///
+/// Part of the app in debug builds, because the UI tests start the app in its own process and cannot reach into it.
 final class FakeMuseum: URLProtocol {
     static let works: ClosedRange<Int64> = 1...6
     static let imageHost = "https://images.test"
@@ -12,7 +15,25 @@ final class FakeMuseum: URLProtocol {
 
     private static let log = OSAllocatedUnfairLock(initialState: [String]())
 
+    /// Call it before anything else. The app then also has an empty home, so that the tests neither see nor change the
+    /// data it has in this simulator.
     static func install() {
+        let home = FileManager.default.temporaryDirectory.appending(path: "tests-\(UUID().uuidString)")
+        // The preferences stay the old ones. Muse keeps nothing there, but iOS does: without them it does not let the
+        // UI tests see the screen.
+        let library = home.appending(path: "Library")
+        do {
+            try FileManager.default.createDirectory(at: library, withIntermediateDirectories: true)
+            try FileManager.default.createSymbolicLink(
+                at: library.appending(path: "Preferences"),
+                withDestinationURL: URL.libraryDirectory.appending(path: "Preferences")
+            )
+        } catch { fatalError("No home for the tests: \(error)") }
+        setenv("CFFIXED_USER_HOME", home.path, 1)
+        precondition(
+            URL.applicationSupportDirectory.path.hasPrefix(home.path),
+            "The tests would use the app's own data"
+        )
         // Ktor and Nuke make their sessions from the default configuration, and ask nobody which one to use.
         guard
             let original = class_getClassMethod(
@@ -57,8 +78,14 @@ final class FakeMuseum: URLProtocol {
         if let id = Int64(url.lastPathComponent) {
             return works.contains(id) ? json(["data": work(id), "config": config]) : nil
         }
-        let pagination = ["total": works.count, "limit": 20, "offset": 0, "total_pages": 1, "current_page": 1]
-        return json(["pagination": pagination, "data": works.map(work), "config": config])
+        let parameters = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
+        // Ktor writes a space as a plus.
+        let query = parameters?.first { $0.name == "q" }?.value?.replacing("+", with: " ")
+        let found = works.map(work).filter { work in
+            query.map { (work["title"] as? String ?? "").localizedCaseInsensitiveContains($0) } ?? true
+        }
+        let pagination = ["total": found.count, "limit": 20, "offset": 0, "total_pages": 1, "current_page": 1]
+        return json(["pagination": pagination, "data": found, "config": config])
     }
 
     private static func work(_ id: Int64) -> [String: Any] {
@@ -89,3 +116,4 @@ private extension URLSessionConfiguration {
         return configuration
     }
 }
+#endif
