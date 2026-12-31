@@ -41,6 +41,10 @@ Goal: two working days. Day 1 ends with frozen contracts, day 2 builds both UIs 
 | [T28](T28-review-loop.md) | Review loop: review, fix, review again | T3 | agent | ✅ |
 | [T30](T30-faster-tasks.md) | Make tasks faster: where the time goes, and what to change | – | me + agent | ⬜ |
 | [T32](T32-maestro.md) | Try Maestro: one UI flow for both platforms | T20 | agent | ✅ |
+| [T33](T33-measure-agent-work.md) | Measure how well the agents work. Discuss first | T30 | me + agent | ⬜ |
+| [T34](T34-rules.md) | Rules for parts of the code. Discuss first | T33 | me + agent | ⬜ |
+| [T35](T35-feature-skill.md) | A skill that builds a feature. Discuss first | T34 | me + agent | ⬜ |
+| [T36](T36-compare-skills.md) | Do the rules and the skill help? | T35 | me + agent | ⬜ |
 
 ## What can run at the same time
 

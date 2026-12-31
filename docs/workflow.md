@@ -9,7 +9,8 @@ Agents write most of the code. I decide, write or approve the specs, and check t
 3. The agent reads `CLAUDE.md`, the task, and the docs the task names. For anything bigger than a few files, `planner` first.
 4. One branch and one PR per task. Branch: `t-6-core-network`, the task number and a short name.
 5. `python3 tools/review_loop.py`: `reviewer` looks at the diff with a clean context, a second agent fixes what it found, and the reviewer looks again. What is still open then comes to me.
-6. I read every line. A line I cannot explain does not get merged.
+6. CI is green on both platforms and nothing is open: the agent merges and tells me. Otherwise it asks.
+7. I read every line. A line I cannot explain becomes a question, or a new task.
 
 ## In parallel
 
@@ -46,4 +47,4 @@ I am finished learning this when I can build a lint and test CI in 30 minutes wi
 | `hooks/format.sh` | After an edit: formats that file with ktlint or SwiftFormat, if installed |
 | `hooks/check.sh` | Before the agent stops: runs detekt, ktlint and the shared tests if Kotlin changed |
 
-Skills come later. After the first finished feature we write them from real code: `kmp-feature`, `swiftui-observable-wrapper`, `write-adr`.
+Rules and skills come next: [T33](tasks/T33-measure-agent-work.md) to [T36](tasks/T36-compare-skills.md).

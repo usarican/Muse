@@ -5,4 +5,4 @@ Replaces the template README.
 - [ ] Screenshots of both platforms in both themes, public domain works only
 - [ ] A short video that shows the Guide
 - [ ] It says what was not tried on a real device
-- [ ] A license file
+- [ ] A license file: Apache 2.0

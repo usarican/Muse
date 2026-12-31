@@ -24,7 +24,7 @@ One agent session on 30 Dec 2026, about 18 hours, mostly T5, T10, T11, T14, T15 
 ## Do
 - [ ] Keep the Mac awake while an agent works: `caffeinate -s` around long commands and in `tools/review_loop.py`, or for the whole session. `-i` alone was not enough. `-s` works only on the charger
 - [ ] Less waiting: the agent collects its questions and asks them once, before it starts. It says which answer it takes if none comes, and goes on with the next task
-- [ ] Less waiting: agree on what may be merged without asking, for example CI green and nothing left from the second review
+- [x] Less waiting: a pull request is merged without asking when CI is green on both platforms and the second review has nothing left. Otherwise the agent asks
 - [ ] Less driving by hand: the states of each screen are UI tests ([T20](T20-ui-tests.md)), so an agent looks only at what it changed
 - [ ] One Maestro flow that goes through the screens and saves pictures, on both platforms ([ADR 0011](../adr/0011-ui-test-tools.md)). Each task wrote its own script so far
 - [ ] A switch in debug builds for "offline" and "the Guide fails". Both need a temporary code change today
