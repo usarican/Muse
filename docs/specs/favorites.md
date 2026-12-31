@@ -21,7 +21,7 @@ No `Effect`: opening a work and browsing Discover go through the [`Navigator`](.
 
 - Reads Room only. No network, no paging.
 - Favorites are never removed by cache cleanup, and their images are kept too. `keepFavoriteImages()` loads both sizes as soon as a work is saved, and tries missing ones again at the next start.
-- Removing one offers Undo, through the [`MessageCenter`](../architecture.md#messages). It still works after the user has left the screen.
+- Removing one offers Undo, through the [`MessageCenter`](../architecture.md#messages). It still works after the user has left the screen, and after the cache was cleared.
 - Empty (`Ready` without items): "Start your own gallery", with a button to Discover.
 - Sort defaults to Recent and is remembered.
 - Recent is last saved first. Artist is A to Z by the name as the museum writes it, so "Vincent van Gogh" is under V. Date is the year of the work, oldest first. Works without an artist or a year come last.

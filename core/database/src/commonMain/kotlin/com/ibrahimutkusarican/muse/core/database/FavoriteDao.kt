@@ -1,7 +1,10 @@
 package com.ibrahimutkusarican.muse.core.database
 
 import androidx.room3.Dao
+import androidx.room3.Insert
+import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
+import androidx.room3.Transaction
 import androidx.room3.Upsert
 import kotlinx.coroutines.flow.Flow
 
@@ -47,6 +50,26 @@ interface FavoriteDao {
     @Upsert
     suspend fun add(favorite: FavoriteEntity)
 
+    /** Returns the work as it was saved, for [restore]. */
+    @Transaction
+    suspend fun remove(workId: Long): WorkEntity? {
+        delete(workId)
+        return work(workId)
+    }
+
+    /** Works also when [work] was deleted in the meantime. If it is still saved, it stays as it is. */
+    @Transaction
+    suspend fun restore(work: WorkEntity, favorite: FavoriteEntity) {
+        insertIfMissing(work)
+        add(favorite)
+    }
+
     @Query("DELETE FROM favorites WHERE workId = :workId")
-    suspend fun remove(workId: Long)
+    suspend fun delete(workId: Long)
+
+    @Query("SELECT * FROM works WHERE id = :id")
+    suspend fun work(id: Long): WorkEntity?
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertIfMissing(work: WorkEntity)
 }
