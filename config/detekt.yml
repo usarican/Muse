@@ -1,0 +1,30 @@
+# Only what differs from detekt's own defaults. ktlint checks the format, so detekt does not.
+complexity:
+  CyclomaticComplexMethod:
+    # A flat `when` over a sealed type is long, not complex.
+    ignoreSimpleWhenEntries: true
+    allowedComplexity: 16
+  TooManyFunctions:
+    # ViewModels and component files have many small functions on purpose.
+    active: false
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+  MatchingDeclarationName:
+    # A file is named after its topic: Dimens.kt, Type.kt, Results.kt.
+    active: false
+
+style:
+  MagicNumber:
+    # Colors, ratios and previews. Sizes come from core:design, which reviews check.
+    active: false
+  MayBeConstant:
+    # Design tokens implement interfaces and are read from Swift.
+    active: false
+  MaxLineLength:
+    active: false
+  ReturnCount:
+    max: 3
+  StringShouldBeRawString:
+    active: false

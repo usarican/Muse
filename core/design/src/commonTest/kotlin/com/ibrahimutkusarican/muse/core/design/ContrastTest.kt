@@ -54,7 +54,14 @@ class ContrastTest {
 
     /** [grounds] go from the top layer down. The last one is opaque. */
     private fun assertReadable(name: String, text: ColorToken, vararg grounds: ColorToken) {
-        for ((theme, pick) in listOf<Pair<String, (ColorToken) -> Long>>("light" to { it.light }, "dark" to { it.dark })) {
+        for ((theme, pick) in listOf<
+            Pair<
+                String,
+                (
+                    ColorToken,
+                ) -> Long,
+                >,
+            >("light" to { it.light }, "dark" to { it.dark })) {
             val ground = grounds.map(pick).reduceRight { top, below -> over(top, below) }
             val ratio = contrast(pick(text), ground)
             assertTrue(ratio >= 4.5, "$name is $ratio:1 in $theme")

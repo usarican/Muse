@@ -5,6 +5,10 @@ import com.ibrahimutkusarican.muse.core.ai.GuideAnswer.Failed
 import com.ibrahimutkusarican.muse.core.ai.GuideAnswer.Text
 import com.ibrahimutkusarican.muse.core.domain.ArtworkRecord
 import com.ibrahimutkusarican.muse.core.domain.SearchIntent
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
@@ -16,10 +20,6 @@ import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.yield
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertNull
-import kotlin.test.assertTrue
 
 class CheckedArtGuideTest {
 

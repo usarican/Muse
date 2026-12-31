@@ -1,12 +1,12 @@
 package com.ibrahimutkusarican.muse.core.database
 
 import app.cash.turbine.test
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.first
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 
 class FavoriteDaoTest {
 

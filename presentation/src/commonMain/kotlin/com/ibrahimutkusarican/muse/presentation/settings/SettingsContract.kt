@@ -21,6 +21,8 @@ data class SettingsState(
 enum class SettingsLink { MuseumApi, Licenses, SourceCode }
 
 sealed interface SettingsIntent {
+    /** Send it whenever the screen comes up: images that were loaded since then change the cache size. */
+    data object RefreshCacheSize : SettingsIntent
     data class SetTheme(val mode: ThemeMode) : SettingsIntent
     data class SetGuideEnabled(val isEnabled: Boolean) : SettingsIntent
     data class SetDemoGuide(val isOn: Boolean) : SettingsIntent

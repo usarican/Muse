@@ -11,6 +11,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class SettingsViewModelTest {
@@ -95,6 +96,19 @@ class SettingsViewModelTest {
 
         assertEquals(0, viewModel.state.value.cacheSizeInBytes)
         assertEquals(listOf<UiText>(UiText.CacheCleared), texts)
+    }
+
+    @Test
+    fun `the cache is measured again when the screen comes up`() = viewModelTest {
+        artworks.readError.value = DataError.Local.Unknown
+        val viewModel = open()
+        assertNull(viewModel.state.value.cacheSizeInBytes)
+
+        artworks.readError.value = null
+        artworks.cacheSize.value = 42_000
+        send(viewModel, SettingsIntent.RefreshCacheSize)
+
+        assertEquals(42_000, viewModel.state.value.cacheSizeInBytes)
     }
 
     @Test

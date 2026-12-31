@@ -21,7 +21,7 @@ data class SearchState(
 )
 sealed interface SearchAction {
     ListChanged(loadStates, itemCount); ChangeQuery(text); Submit; RemoveChip(chip); UseKeywords; Clear
-    ClearRecent; Retry; OpenArtwork(id)
+    ClearRecent; Retry; OpenArtwork(id); BrowseFavorites
 }
 sealed interface SearchEffect { RetryList }
 ```
@@ -37,15 +37,19 @@ sealed interface SearchEffect { RetryList }
 - No results: name the narrowest chip and offer to remove it, or to search by keywords. The narrowest is a guess, in this order: mood, color, period, keyword, subject. Museum records rarely name a mood, and asking the museum again without each chip would cost a request per chip. With one chip left there is none to name.
 - Submitted searches are remembered, typed ones are not. The last 10 are kept on the device.
 - The microphone in the mockup is left out. The system keyboard has dictation.
+- An error offers Try again, and the favorites, which open without a connection.
+- The suggestions at the start have to find works by keywords too, for phones without the model.
 - Results follow the same public domain rule as Discover.
 
 ## Accepted when
 
-- [ ] A sentence becomes chips, and the results match them.
-- [ ] Everything works with AI turned off.
-- [ ] An error keeps the query and the chips.
-- [ ] A slow answer to an old query never replaces a newer one.
-- [ ] Results page like Discover.
+Ticked means seen on Android, on an emulator (T15). T17 checks the same list on iOS.
+
+- [x] A sentence becomes chips, and the results match them.
+- [x] Everything works with AI turned off.
+- [x] An error keeps the query and the chips.
+- [x] A slow answer to an old query never replaces a newer one. (Tested in the ViewModel, not by eye.)
+- [x] Results page like Discover.
 
 ## Tests
 

@@ -84,7 +84,9 @@ fun SettingsRow(
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             RowLayout(title, supporting, Modifier.weight(1f).readableWidth().then(click), leading, trailing)
-            Box(Modifier.padding(horizontal = MuseTheme.dimens.space12, vertical = MuseTheme.dimens.space8)) { button() }
+            Box(
+                Modifier.padding(horizontal = MuseTheme.dimens.space12, vertical = MuseTheme.dimens.space8),
+            ) { button() }
         }
     }
 }

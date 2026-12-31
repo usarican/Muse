@@ -50,20 +50,24 @@ class ArtworkColorsTest {
 
     @Test
     fun `a reddish artwork gives a warm gray and not peach`() {
-        for (dark in listOf(false, true)) for (hue in listOf(35.0, 40.0, 45.0)) {
-            val artwork = Color(TonalPalette.fromHueAndChroma(hue, 60.0).tone(50))
-            val colors = themeColors(dark).withArtwork(artwork, dark)
-            for (color in listOf(colors.primary, colors.primaryContainer).map(::hct)) {
-                // The muted chroma is 10. The rest is rounding.
-                assertTrue(color.chroma < 13, "hue $hue gives chroma ${color.chroma}, dark: $dark")
+        for (dark in listOf(false, true)) {
+            for (hue in listOf(35.0, 40.0, 45.0)) {
+                val artwork = Color(TonalPalette.fromHueAndChroma(hue, 60.0).tone(50))
+                val colors = themeColors(dark).withArtwork(artwork, dark)
+                for (color in listOf(colors.primary, colors.primaryContainer).map(::hct)) {
+                    // The muted chroma is 6. The rest is rounding.
+                    assertTrue(color.chroma < 9, "hue $hue gives chroma ${color.chroma}, dark: $dark")
+                }
             }
         }
     }
 
     private fun forEachArtwork(check: (ThemeColors, String) -> Unit) {
-        for (dark in listOf(false, true)) for (artwork in artworks) {
-            val name = "${artwork.toArgb().toHexString()} in ${if (dark) "dark" else "light"}"
-            check(themeColors(dark).withArtwork(artwork, dark), name)
+        for (dark in listOf(false, true)) {
+            for (artwork in artworks) {
+                val name = "${artwork.toArgb().toHexString()} in ${if (dark) "dark" else "light"}"
+                check(themeColors(dark).withArtwork(artwork, dark), name)
+            }
         }
     }
 

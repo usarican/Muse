@@ -1,10 +1,10 @@
 package com.ibrahimutkusarican.muse
 
-import org.koin.core.context.stopKoin
-import org.koin.mp.KoinPlatform
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertNotNull
+import org.koin.core.context.stopKoin
+import org.koin.mp.KoinPlatform
 
 class InitKoinTest {
 

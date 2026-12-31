@@ -55,6 +55,7 @@ internal class MlKitArtGuide(private val model: NanoModel) : ArtGuide {
     }
 
     /** `DOWNLOADING` is [GuideAvailability.Downloadable] too: [prepare] joins a download that is under way. */
+    @Suppress("TooGenericExceptionCaught") // no exception of ML Kit may reach a ViewModel
     private suspend fun status(): GuideAvailability = try {
         when (model.status()) {
             FeatureStatus.AVAILABLE -> GuideAvailability.Ready

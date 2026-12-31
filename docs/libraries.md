@@ -33,12 +33,11 @@ Versions live in `gradle/libs.versions.toml`. This table says what we chose and 
 | Android AI | ML Kit GenAI Prompt API | 1.0.0 | Gemini Nano on the device; Google's [GenAI terms](https://developers.google.com/ml-kit/genai-terms) apply | T18 |
 | iOS AI | Foundation Models | system | Apple's on-device model | T19 |
 | Flow tests | Turbine | 1.2.1 | | T4 |
-| Kotlin lint | detekt, ktlint | see below | | T5 |
+| Kotlin lint | detekt, ktlint | 2.0.0-alpha.8, 1.8.0 | detekt finds bugs and complexity, ktlint checks the format | T5 |
 | Coverage | Kover | not looked up | | T21 |
 
 ## Check these first
 
-- **detekt.** Stable is 1.23.8, from early 2025. The 2.0 line is still alpha; alpha.7 was built with Kotlin 2.4.10. T5 tries both on this repo and writes down the choice.
 - **Swift export.** Part of Kotlin 2.5.0 and still Beta. Build the iOS app before merging a Kotlin upgrade.
 
 ## Settled in T4
@@ -46,6 +45,11 @@ Versions live in `gradle/libs.versions.toml`. This table says what we chose and 
 - **Gradle stays at 9.9.3.** Kotlin 2.5.0's compatibility table stops at 9.8.1, but the build shows no error and no compatibility warning. The deprecation warnings left come from the Android Gradle Plugin (`Configuration.setVisible`). If odd build errors turn up later, try 9.8.1 first.
 - **KSP 2.3.16 works with Kotlin 2.5.0.** A throwaway Room 3 database with a `Flow` and a `PagingSource` query compiled for Android, `iosArm64` and `iosSimulatorArm64`, and wrote its schema. `room3-paging` needs `@DaoReturnTypeConverters(PagingSourceDaoReturnTypeConverter::class)` on the DAO.
 - **minSdk is 26**, for the ML Kit Prompt API.
+
+## Settled in T5
+
+- **detekt 2.0.0-alpha.8.** Stable 1.23.8 is from early 2025 and older than our Kotlin. The alpha reads the whole repo without a problem. It is a tool of the build and is not in the app, so an alpha is acceptable.
+- **One task for the whole repo.** `detekt` and `ktlintCheck` are set up in the root `build.gradle.kts` and read the sources of every module. Modules know nothing about lint.
 
 ## Settled in T7
 
