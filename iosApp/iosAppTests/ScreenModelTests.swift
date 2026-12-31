@@ -18,7 +18,7 @@ extension WrapperTests {
             weak var gone = model
             model = nil
             #expect(await eventually { gone == nil })
-            #expect(tasks.allSatisfy(\.isCancelled))
+            #expect(tasks.allSatisfy { $0.isCancelled })
             viewModel.onIntent(intent: detail.DetailIntent.ToggleFavorite.shared)
             await aMoment()
 
@@ -46,7 +46,7 @@ extension WrapperTests {
             weak var gone = model
             model = nil
             #expect(await eventually { gone == nil })
-            #expect(tasks.allSatisfy(\.isCancelled))
+            #expect(tasks.allSatisfy { $0.isCancelled })
             viewModel.onIntent(intent: discover.DiscoverIntent.ToggleTodaysPickFavorite.shared)
             await aMoment()
 
@@ -85,7 +85,7 @@ extension WrapperTests {
             weak var gone = model
             model = nil
             #expect(await eventually { gone == nil })
-            #expect(tasks.allSatisfy(\.isCancelled))
+            #expect(tasks.allSatisfy { $0.isCancelled })
             viewModel.onIntent(intent: settings.SettingsIntent.SetTheme(mode: .Light))
             await aMoment()
 
@@ -132,7 +132,7 @@ extension WrapperTests {
             weak var gone = model
             model = nil
             #expect(await eventually { gone == nil })
-            #expect(tasks.allSatisfy(\.isCancelled))
+            #expect(tasks.allSatisfy { $0.isCancelled })
             viewModel.onAction(action: search.SearchAction.ChangeQuery(text: "never saved"))
             viewModel.onAction(action: search.SearchAction.Submit.shared)
             await aMoment()
