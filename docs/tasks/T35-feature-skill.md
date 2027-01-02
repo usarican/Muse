@@ -19,7 +19,7 @@ Read: `workflow.md`, [T34](T34-rules.md).
 Smaller skills only if the same steps come back often: `write-adr`, `add-screen`. `swiftui-observable-wrapper` is probably a rule, not a skill.
 
 ## Do
-- [ ] Decide who writes the first version. `workflow.md` says the first skill is mine
+- [x] Decide who writes the first version: the agent. I read and review every skill before it is merged
 - [ ] Decide where it stops and waits for me
 - [ ] Write it, and move the steps out of `workflow.md` so that they are in one place
 - [ ] Use it for one real task

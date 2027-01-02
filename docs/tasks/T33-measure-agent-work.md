@@ -22,7 +22,7 @@ For each task, a script in `tools/` writes one row:
 Not measured: lines of code, or the number of tasks. Both go up without the work being better.
 
 ## Do
-- [ ] Decide what matters most: my time, quality or speed
+- [x] Decide what matters most: quality and my time. Speed comes after them
 - [ ] The review loop saves its findings
 - [ ] The script, with tests, and the row of each task since T14 as the starting point
 - [ ] Group the findings we already know. What came up twice becomes a candidate for [T34](T34-rules.md)
